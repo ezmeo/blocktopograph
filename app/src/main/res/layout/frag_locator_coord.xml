@@ -25,7 +25,8 @@
                 android:layout_width="wrap_content"
                 android:layout_margin="8dp"
                 android:labelFor="@id/edit_x"
-                android:text="X:" />
+                android:text="X:"
+                android:textColor="#0277BD" />
 
             <EditText
                 android:id="@+id/edit_x"
@@ -34,12 +35,14 @@
                 android:imeOptions="actionNext"
                 android:inputType="numberSigned"
                 android:nextFocusDown="@id/edit_z"
-                android:nextFocusForward="@id/edit_z" />
+                android:nextFocusForward="@id/edit_z"
+                tools:ignore="VisualLintTextFieldSize,VisualLintSystemUi" />
 
             <TextView
                 android:layout_margin="8dp"
                 android:labelFor="@id/edit_z"
-                android:text="Z:" />
+                android:text="Z:"
+                android:textColor="#0277BD" />
 
             <EditText
                 android:id="@+id/edit_z"
@@ -47,7 +50,8 @@
                 android:layout_gravity="fill_horizontal"
                 android:imeActionId="233"
                 android:imeOptions="actionGo"
-                android:inputType="numberSigned" />
+                android:inputType="numberSigned"
+                tools:ignore="VisualLintTextFieldSize" />
 
             <Button
                 android:id="@+id/button_go"
@@ -55,7 +59,7 @@
                 android:layout_column="1"
                 android:layout_gravity="end"
                 android:text="@string/go_loud"
-                android:textColor="@android:color/white" />
+                android:textColor="#0277BD" />
 
         </GridLayout>
 

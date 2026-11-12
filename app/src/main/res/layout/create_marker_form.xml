@@ -1,166 +1,151 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <LinearLayout
-        android:orientation="vertical"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/linearLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <RelativeLayout
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="9dp"
+            android:layout_marginLeft="9dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="9dp"
+            android:layout_marginRight="9dp"
+            android:text="@string/create_marker_info"
+            android:textSize="19sp"
+            android:textStyle="italic"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="VisualLintSystemUi" />
+
+
+        <TextView
+            android:id="@+id/marker_displayname_label"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <TextView
-                android:textSize="19sp"
-                android:layout_margin="10dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/create_marker_info"
-                android:textStyle="italic"/>
-        </RelativeLayout>
-        <RelativeLayout
-            android:id="@+id/marker_displayname_wrap_box"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="Name: "
+            android:textSize="19sp"
+            app:layout_constraintBaseline_toBaselineOf="@+id/marker_displayname_input"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="HardcodedText" />
+
+        <EditText
+            android:id="@+id/marker_displayname_input"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <TextView
-                android:layout_centerVertical="true"
-                android:textSize="19sp"
-                android:layout_marginStart="10dp"
-                android:id="@+id/marker_displayname_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Name: "
-                android:layout_marginLeft="10dp"
-                tools:ignore="HardcodedText" />
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginLeft="14dp"
+            android:ems="12"
+            android:inputType="textNoSuggestions"
+            app:layout_constraintBottom_toTopOf="@+id/marker_iconname_input"
+            app:layout_constraintStart_toStartOf="@+id/marker_iconname_input"
+            tools:ignore="Autofill,LabelFor,RtlHardcoded,SpeakableTextPresentCheck" />
 
-            <EditText
-                android:layout_centerVertical="true"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:inputType="textNoSuggestions"
-                android:ems="12"
-                android:id="@+id/marker_displayname_input"
-                android:layout_marginLeft="10dp"
-                android:layout_toRightOf="@+id/marker_displayname_label"
-                tools:ignore="RtlHardcoded"/>
-        </RelativeLayout>
 
-        <RelativeLayout
-            android:id="@+id/marker_iconname_wrap_box"
+        <TextView
+            android:id="@+id/marker_iconname_label"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <TextView
-                android:layout_centerVertical="true"
-                android:textSize="19sp"
-                android:layout_marginStart="10dp"
-                android:id="@+id/marker_iconname_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Icon: "
-                android:layout_marginLeft="10dp"
-                tools:ignore="HardcodedText" />
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="Icon: "
+            android:textSize="19sp"
+            app:layout_constraintBaseline_toBaselineOf="@+id/marker_iconname_input"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="HardcodedText" />
 
-            <EditText
-                android:layout_centerVertical="true"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:inputType="textNoSuggestions"
-                android:ems="12"
-                android:id="@+id/marker_iconname_input"
-                android:layout_marginLeft="10dp"
-                android:layout_toRightOf="@+id/marker_iconname_label"
-                tools:ignore="RtlHardcoded" />
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:id="@+id/x_wrap_box"
+        <EditText
+            android:id="@+id/marker_iconname_input"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <TextView
-                android:layout_centerVertical="true"
-                android:textSize="19sp"
-                android:layout_marginStart="10dp"
-                android:id="@+id/x_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="x: "
-                android:layout_marginLeft="10dp"
-                tools:ignore="HardcodedText" />
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginLeft="10dp"
+            android:ems="12"
+            android:inputType="textNoSuggestions"
+            app:layout_constraintBottom_toTopOf="@+id/x_input"
+            app:layout_constraintStart_toEndOf="@+id/marker_iconname_label"
+            tools:ignore="Autofill,LabelFor,RtlHardcoded,SpeakableTextPresentCheck" />
 
-            <EditText
-                android:layout_centerVertical="true"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:inputType="numberSigned"
-                android:ems="10"
-                android:id="@+id/x_input"
-                android:layout_marginLeft="10dp"
-                android:layout_toRightOf="@+id/x_label"
-                tools:ignore="RtlHardcoded" />
-        </RelativeLayout>
 
-        <RelativeLayout
-            android:id="@+id/y_wrap_box"
+        <TextView
+            android:id="@+id/x_label"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <TextView
-                android:layout_centerVertical="true"
-                android:textSize="19sp"
-                android:layout_marginStart="10dp"
-                android:id="@+id/y_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="y: "
-                android:layout_marginLeft="10dp"
-                tools:ignore="HardcodedText" />
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="x: "
+            android:textSize="19sp"
+            app:layout_constraintBaseline_toBaselineOf="@+id/x_input"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="HardcodedText" />
 
-            <EditText
-                android:layout_centerVertical="true"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:inputType="numberSigned"
-                android:ems="10"
-                android:id="@+id/y_input"
-                android:layout_marginLeft="10dp"
-                android:layout_toRightOf="@+id/y_label"
-                tools:ignore="RtlHardcoded" />
-        </RelativeLayout>
-
-
-        <RelativeLayout
-            android:id="@+id/z_wrap_box"
+        <EditText
+            android:id="@+id/x_input"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <TextView
-                android:layout_centerVertical="true"
-                android:textSize="19sp"
-                android:layout_marginStart="10dp"
-                android:id="@+id/z_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="z: "
-                android:layout_marginLeft="10dp"
-                tools:ignore="HardcodedText" />
-
-            <EditText
-                android:layout_centerVertical="true"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:inputType="numberSigned"
-                android:ems="10"
-                android:id="@+id/z_input"
-                android:layout_marginLeft="10dp"
-                android:layout_toRightOf="@+id/z_label"
-                tools:ignore="RtlHardcoded" />
-        </RelativeLayout>
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="1dp"
+            android:ems="10"
+            android:inputType="numberSigned"
+            app:layout_constraintBottom_toTopOf="@+id/y_input"
+            app:layout_constraintStart_toStartOf="@+id/y_input"
+            tools:ignore="Autofill,LabelFor,RtlHardcoded,SpeakableTextPresentCheck" />
 
 
-    </LinearLayout>
+        <TextView
+            android:id="@+id/y_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="y: "
+            android:textSize="19sp"
+            app:layout_constraintBaseline_toBaselineOf="@+id/y_input"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="HardcodedText" />
+
+        <EditText
+            android:id="@+id/y_input"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:inputType="numberSigned"
+            app:layout_constraintBottom_toTopOf="@+id/z_input"
+            app:layout_constraintStart_toStartOf="@+id/z_input"
+            tools:ignore="Autofill,LabelFor,RtlHardcoded,SpeakableTextPresentCheck" />
+
+
+        <TextView
+            android:id="@+id/z_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginBottom="11dp"
+            android:text="z: "
+            android:textSize="19sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="HardcodedText" />
+
+        <EditText
+            android:id="@+id/z_input"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="9dp"
+            android:layout_marginLeft="9dp"
+            android:ems="10"
+            android:inputType="numberSigned"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/z_label"
+            tools:ignore="Autofill,LabelFor,RtlHardcoded,SpeakableTextPresentCheck" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

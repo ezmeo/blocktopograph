@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 
 public class WrappedApp extends Application implements Thread.UncaughtExceptionHandler {
 
-    private Thread.UncaughtExceptionHandler mDefaultUEhan;
+    private final Thread.UncaughtExceptionHandler mDefaultUEhan;
 
     private boolean mHasUnsatisfiedLinkErrorActivity;
 

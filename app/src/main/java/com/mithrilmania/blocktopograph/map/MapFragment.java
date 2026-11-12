@@ -1,7 +1,5 @@
 package com.mithrilmania.blocktopograph.map;
 
-import static com.mithrilmania.blocktopograph.map.Biome.getBiome;
-
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -13,10 +11,8 @@ import android.graphics.Bitmap;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.AsyncTask;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
-import android.provider.MediaStore;
 import android.text.Editable;
 import android.util.DisplayMetrics;
 import android.view.GestureDetector;
@@ -54,9 +50,13 @@ import com.mithrilmania.blocktopograph.Log;
 import com.mithrilmania.blocktopograph.R;
 import com.mithrilmania.blocktopograph.World;
 import com.mithrilmania.blocktopograph.WorldActivityInterface;
-import com.mithrilmania.blocktopograph.block.Block;
-import com.mithrilmania.blocktopograph.block.KnownBlockRepr;
-import com.mithrilmania.blocktopograph.block.ListingBlock;
+import com.mithrilmania.blocktopograph.minecraft.Biome;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.Entity;
+import com.mithrilmania.blocktopograph.minecraft.TileEntity;
+import com.mithrilmania.blocktopograph.minecraft.block.Block;
+import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.ListingBlock;
 import com.mithrilmania.blocktopograph.chunk.Chunk;
 import com.mithrilmania.blocktopograph.chunk.ChunkTag;
 import com.mithrilmania.blocktopograph.chunk.NBTChunkData;
@@ -88,7 +88,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -907,7 +906,7 @@ public class MapFragment extends Fragment {
         MapTileView tileView = mBinding.tileView;
         float scale = tileView.getScale();
 
-        //scale the amount of pixels, less pixels per block if zoomed out
+        //scale the amount of pixels, fewer pixels per block if zoomed out
         double pixelsPerBlockW = pixelsPerBlockW_unscaled * scale;
         double pixelsPerBlockL = pixelsPerBlockL_unscaled * scale;
 

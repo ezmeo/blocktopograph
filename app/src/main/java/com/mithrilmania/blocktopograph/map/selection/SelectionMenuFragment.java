@@ -21,7 +21,7 @@ import androidx.fragment.app.FragmentManager;
 
 import com.mithrilmania.blocktopograph.Log;
 import com.mithrilmania.blocktopograph.R;
-import com.mithrilmania.blocktopograph.block.BlockRegistry;
+import com.mithrilmania.blocktopograph.minecraft.block.BlockRegistry;
 import com.mithrilmania.blocktopograph.databinding.FragSelMenuBinding;
 import com.mithrilmania.blocktopograph.map.FloatPaneFragment;
 import com.mithrilmania.blocktopograph.map.edit.ChBiomeFragment;
@@ -102,14 +102,11 @@ public class SelectionMenuFragment extends FloatPaneFragment {
             mSelection.bottom = mSelection.top + tmp;
             mSelectionChangedListener.onSelectionChanged(mSelection);
         }
-        switch (errno) {
-            case -1: {
-                Activity activity = getActivity();
-                if (activity != null)
-                    Toast.makeText(activity,
-                            R.string.map_sel_error_size_one, Toast.LENGTH_SHORT).show();
-                break;
-            }
+        if (errno == -1) {
+            Activity activity = getActivity();
+            if (activity != null)
+                Toast.makeText(activity,
+                        R.string.map_sel_error_size_one, Toast.LENGTH_SHORT).show();
         }
     }
 

@@ -14,7 +14,7 @@ import androidx.fragment.app.FragmentActivity;
 import com.mithrilmania.blocktopograph.Log;
 import com.mithrilmania.blocktopograph.World;
 import com.mithrilmania.blocktopograph.WorldData;
-import com.mithrilmania.blocktopograph.map.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
 import com.mithrilmania.blocktopograph.map.edit.RectEditTarget;
 import com.mithrilmania.blocktopograph.map.renderer.MapRenderer;
 import com.mithrilmania.blocktopograph.util.UiUtil;

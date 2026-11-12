@@ -18,10 +18,17 @@
             然後點擊「創建自定義標記」。
         然後選擇一個標記圖標和一個Y坐標。
         最後在地圖上檢查一下你有沒有成功創建它！</string>
-    <string name="app_help">此應用程式的幫助文件：尚未準備好。\n您可以查看 Github 上的 <a href="https://github.com/rukiroki/blocktopograph">README</a>。\n或者在<a href="https://discord.gg/3FYYfdYUBE">Discord</a>上反饋問題</string>
+    <string name="app_help">此應用程式的幫助文件：尚未準備好。\n您可以查看 Github 上的 <a href="https://github.com/ezmeo/blocktopograph">README</a>。</string>
     <string name="world_seed_prefix">地圖種子碼：</string>
-    <string name="app_about">此應用程式由 <b>Protol Lambda</b>（因他要求已移除連結）創建，並由以下人員貢獻：<a href="https://github.com/MithrilMania">@MithrilMania</a>、<a href="https://github.com/flagmaggot">@flagmaggot</a>、<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>、<a href="https://github.com/MiemieMethod">@MiemieMethod</a>、<a href="https://github.com/LordJunior">@Manuel</a>、<a href="https://github.com/rukiroki">@rukiroki</a>以及 ScrapperBox25、Tcbdxh 等眾多其他人士。\n\n<a href="https://github.com/rukiroki/blocktopograph/releases/latest">下載</a> 於 GitHub。\n\n目前活躍的 GitHub 代碼庫：\n<a href="https://github.com/rukiroki/blocktopograph">github.com/rukiroki/blocktopograph</a>\n歡迎你星標或複製、協助專案，或直接加入你自己的語言支援。\n<b>你的 GitHub 贡獻將受到歡迎！</b>\n更多資訊（包括路線圖、變更記錄與幫助說明）可於 <a href="https://github.com/rukiroki/blocktopograph">GitHub</a> 查閱：\n\n\n請備份您所有珍愛的 MCPE 世界，以防資料損壞！\n注意：由於單一的 NBT 複製區塊損壞，Minecraft 可能無法載入整個世界！\n\n\n此應用程式已針對 MCPE 1.26.x、1.9.x、1.8.x、1.7.x、1.6.x、1.5.x、1.4.x、1.2.x、1.1.x、1.0.x、0.16.x、0.15.x 和 0.14.x 建立並測試過。\n較舊的 MCPE 版本不被支援。\n\n\n\n\n免責聲明\n此應用程式與 Minecraft、Mojang AB 或 Microsoft 無關聯。\n這不是官方應用程式，而是由粉絲製作的。\nMinecraft 是 Mojang AB 的商標。\n請注意：\n• 非官方 Minecraft 產品。未經 Mojang 批准或與其有關聯。\n• 本應用程式以「現有狀態」提供，不附帶任何保證。\n\n\n\n\n已使用的函式庫\n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a>\n• <a href="https://github.com/mithrilmania/TileView">\nTileview，由 mithrilmania 支援的分叉版本</a>\n• <a href="https://github.com/Mojang/leveldb-mcpe">leveldb-mcpe</a>\n使用 <a href="https://github.com/mithrilmania/android-leveldb">\nandroid-leveldb，由 mithrilmania 支援的分叉版本</a></string>
-    <string name="app_changelog" formatted="false">"         版本: <xliff:g example="0.0.1" id="version">%1$s</xliff:g>         <![CDATA[<br/><br/>         2018之前的更新記錄可以到:         <a href="http://blocktopograph.protolambda.com/changelog">             blocktopograph.protolambda.com/changelog         </a>查看。]]>     "</string>
+    <string name="app_about">此應用程式由 <b>Protol Lambda</b>（因他要求已移除連結）創建，並由以下人員貢獻：<a href="https://github.com/MithrilMania">@MithrilMania</a>、<a href="https://github.com/flagmaggot">@flagmaggot</a>、<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>、<a href="https://github.com/MiemieMethod">@MiemieMethod</a>、<a href="https://github.com/LordJunior">@Manuel</a>、<a href="https://github.com/rukiroki">@rukiroki</a>以及 ScrapperBox25、Tcbdxh 等眾多其他人士。\n\n<a href="https://github.com/rukiroki/blocktopograph/releases/latest">下載</a> 於 GitHub。\n\n目前活躍的 GitHub 代碼庫：\n<a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>\n歡迎你星標或複製、協助專案，或直接加入你自己的語言支援。\n<b>你的 GitHub 贡獻將受到歡迎！</b>\n更多資訊（包括路線圖、變更記錄與幫助說明）可於 <a href="https://github.com/ezmeo/blocktopograph">GitHub</a> 查閱：\n\n\n請備份您所有珍愛的 MCPE 世界，以防資料損壞！\n注意：由於單一的 NBT 複製區塊損壞，Minecraft 可能無法載入整個世界！\n\n\n此應用程式已針對 MCPE 0.14.x ~ 26.7x 建立並測試過。\n較舊的 MCPE 版本不被支援。\n\n\n\n\n免責聲明\n此應用程式與 Minecraft、Mojang AB 或 Microsoft 無關聯。\n這不是官方應用程式，而是由粉絲製作的。\nMinecraft 是 Mojang AB 的商標。\n請注意：\n• 非官方 Minecraft 產品。未經 Mojang 批准或與其有關聯。\n• 本應用程式以「現有狀態」提供，不附帶任何保證。\n\n\n\n\n已使用的函式庫\n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a>\n• <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">\nTileview，由 mithrilmania 支援的分叉版本</a>\n• <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a>\n使用 <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">\nandroid-leveldb，由 mithrilmania 支援的分叉版本</a></string>
+    <string name="app_changelog" formatted="false">
+    版本: <xliff:g example="0.0.1" id="version">%1$s</xliff:g>
+    <![CDATA[<br/><br/>         
+    更新記錄可以到:         
+    <a href="https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md"> 
+        https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md 
+    </a>查看。]]>
+    </string>
     <string name="create_marker_info">
         標記圖標：
         • default_marker（默認標記）、blue_marker（藍標記）、green_marker（綠標記）、red_marker（紅標記）
@@ -103,6 +110,7 @@
     <string name="creating_and_saving_chunk_NBT_data">正在創建和保存該區塊的新NBT數據……</string>
     <string name="created_and_saved_chunk_NBT_data">已創建和保存該區塊的新NBT數據！</string>
     <string name="failed_to_create_or_save_chunk_NBT_data">錯誤：創建或保存該區塊的新NBT數據失敗</string>
+    <string name="full_date_format">yyyy/MM/dd hh:mm a</string>
     <string name="error_could_not_open_world_details_lost_track_world">錯誤：無法打開地圖詳情；地圖信息丟失</string>
     <string name="error_could_not_open_world">錯誤：無法打開地圖</string>
     <string name="no_level_data_available">沒有有效的存檔數據</string>
@@ -182,7 +190,6 @@
     <string name="singleplayer_nbt">單機玩家NBT</string>
     <string name="multiplayer_nbt">聯機玩家NBT</string>
     <string name="world_nbt">地圖NBT</string>
-    <string name="overworld">主世界</string>
     <string name="satellite">俯瞰</string>
     <string name="cave">洞穴</string>
     <string name="slime_chunks">史萊姆區塊</string>
@@ -191,9 +198,7 @@
     <string name="foliage_color">植被顏色</string>
     <string name="x_ray">透視</string>
     <string name="light">光照強度</string>
-    <string name="nether">地獄</string>
     <string name="map">地圖</string>
-    <string name="the_end">終末之界</string>
     <string name="map_options">地圖選項</string>
     <string name="toggle_grid">網格開關</string>
     <string name="toggle_entity_markers">實體標記開關</string>
@@ -257,8 +262,8 @@
         -->§r該地圖由<!--
         -->§3Blocktopograph<!--
         -->§r生成。<!--
-        -->§1從Github/bilibili<!--
-        -->§1/Discord獲取，<!--
+        -->§1從Github/Bilibili<!--
+        -->§1獲取，<!--
         -->§5創建你的自定義地圖。<!--
         --><!--
         -->§r生成於<!--
@@ -271,7 +276,7 @@
         -->歡迎~ 喵嗚~<!--
         -->該地圖由Blocktopograph創建，<!--
         -->一款Minecraft的編輯和地圖查看工具。<!--
-        -->從Github/Discord獲取，並創建你的自定義地圖。<!--
+        -->從GitHub/Bilibili獲取，並創建你的自定義地圖。<!--
     --></string>
     <string name="locator_page_player">玩家</string>
     <string name="player_position_desc">在%4$s的(%1$d, %2$d, %3$d)</string>
@@ -435,4 +440,5 @@
     <string name="copy_game_folder_complete_info">遊戲資料夾已成功複製。現在你可以玩遊戲，並使用這個應用程式編輯你創建的所有世界。不過，請不要同時進行兩者。</string>
     <string name="create_world_version_cave">1.18.0~最新</string>
     <string name="nbt_editor_cannot_different_tag_in_liat">這個List标签只能包含 %1$s</string>
+
 </resources>

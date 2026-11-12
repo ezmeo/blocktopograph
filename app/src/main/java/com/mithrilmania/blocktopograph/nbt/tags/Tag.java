@@ -5,12 +5,14 @@ import androidx.annotation.Nullable;
 
 import com.mithrilmania.blocktopograph.nbt.convert.NBTConstants;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.List;
 
 public abstract class Tag<T> implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 7925783664695648371L;
 
     protected String name;
@@ -73,33 +75,21 @@ public abstract class Tag<T> implements Serializable {
 
     @Override
     public boolean equals(@Nullable Object obj) {
-        if (!(obj instanceof Tag)) return false;
-        Tag another = (Tag) obj;
+        if (!(obj instanceof Tag another)) return false;
         if (!name.equals(another.name)) return false;
         if (getType() != another.getType()) return false;
-        switch (getType()) {
-            case COMPOUND:
-                return areCompoundTagsEqual(((CompoundTag) this).value,
-                        ((CompoundTag) another).value);
-            case INT:
-            case BYTE:
-            case LONG:
-            case FLOAT:
-            case SHORT:
-            case DOUBLE:
-            case STRING:
-            case LIST:
-                return value.equals(another.value);
-            case END:
-                return true;
-            case INT_ARRAY:
-                return Arrays.equals(((IntArrayTag) this).value, ((IntArrayTag) another).value);
-            case BYTE_ARRAY:
-                return Arrays.equals(((ByteArrayTag) this).value, ((ByteArrayTag) another).value);
-            case SHORT_ARRAY:
-                return Arrays.equals(((ShortArrayTag) this).value, ((ShortArrayTag) another).value);
-            default:
-                throw new RuntimeException("wtf????");
-        }
+        return switch (getType()) {
+            case COMPOUND -> areCompoundTagsEqual(((CompoundTag) this).value,
+                    ((CompoundTag) another).value);
+            case INT, BYTE, LONG, FLOAT, SHORT, DOUBLE, STRING, LIST -> value.equals(another.value);
+            case END -> true;
+            case INT_ARRAY ->
+                    Arrays.equals(((IntArrayTag) this).value, ((IntArrayTag) another).value);
+            case BYTE_ARRAY ->
+                    Arrays.equals(((ByteArrayTag) this).value, ((ByteArrayTag) another).value);
+            case SHORT_ARRAY ->
+                    Arrays.equals(((ShortArrayTag) this).value, ((ShortArrayTag) another).value);
+            default -> throw new RuntimeException("wtf????");
+        };
     }
 }

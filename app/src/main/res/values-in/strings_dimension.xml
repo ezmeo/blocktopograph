@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dimension_overworld">Overworld</string>
+    <string name="dimension_nether">Rendah</string>
+    <string name="dimension_the_end">Tamat</string>
+</resources>

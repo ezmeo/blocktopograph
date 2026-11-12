@@ -3,7 +3,10 @@ package com.mithrilmania.blocktopograph.map;
 import android.util.LongSparseArray;
 
 import com.mithrilmania.blocktopograph.Log;
-import com.mithrilmania.blocktopograph.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.Entity;
+import com.mithrilmania.blocktopograph.minecraft.TileEntity;
+import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
 import com.mithrilmania.blocktopograph.map.marker.AbstractMarker;
 import com.mithrilmania.blocktopograph.map.marker.CustomNamedBitmapProvider;
 import com.mithrilmania.blocktopograph.util.NamedBitmapProvider;

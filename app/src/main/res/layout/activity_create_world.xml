@@ -6,113 +6,142 @@
     <data>
 
     </data>
-
-    <LinearLayout
+    <com.mithrilmania.blocktopograph.view.MeowScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:layout_height="match_parent"
         android:padding="6dp">
 
-        <com.mithrilmania.blocktopograph.view.MeowScrollView
-            android:id="@+id/scroll"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/help_frame_layers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+
+        <TextView
+            android:id="@+id/textView0"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/create_world_name"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/world_name"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:hint="@string/create_world_default_name"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:textColorHint="#0277BD"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView0"/>
 
-            <RelativeLayout
-                android:id="@+id/help_frame_layers"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+        <TextView
+            android:id="@+id/textView1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/create_world_biome_id"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/world_name" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
+        <include
+            android:id="@+id/biome_view"
+            layout="@layout/include_biome_disp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView1" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/create_world_name" />
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="60dp"
+            android:text="@string/create_world_version"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/biome_view" />
 
-                    <EditText
-                        android:id="@+id/world_name"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="@string/create_world_default_name"
-                        android:inputType="text"
-                        tools:ignore="Autofill" />
+        <RadioGroup
+            android:id="@+id/version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checkedButton="@id/version_cave"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView2">
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/create_world_biome_id" />
+            <RadioButton
+                android:id="@+id/version_cave"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/create_world_version_cave" />
 
-                    <include
-                        android:id="@+id/biome_view"
-                        layout="@layout/include_biome_disp" />
+            <RadioButton
+                android:id="@+id/version_aqua"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/create_world_version_aqua" />
+        </RadioGroup>
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/create_world_version" />
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/linearLayout1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/version">
 
-                    <RadioGroup
-                        android:id="@+id/version"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:checkedButton="@id/version_cave"
-                        android:orientation="horizontal">
-                        <RadioButton
-                            android:id="@+id/version_cave"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/create_world_version_cave" />
-                        <RadioButton
-                            android:id="@+id/version_aqua"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/create_world_version_aqua" />
+            <TextView
+                android:id="@+id/textView3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/create_world_layers"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:layout_editor_absoluteX="0dp"
+                tools:layout_editor_absoluteY="0dp" />
 
-                    </RadioGroup>
+            <ImageView
+                android:id="@+id/help_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/action_help"
+                android:onClick="onClickHelpLayers"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/textView3"
+                app:srcCompat="@drawable/ic_help_black" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/create_world_layers" />
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/frag_layers"
+            android:name="com.mithrilmania.blocktopograph.flat.EditFlatFragment"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/linearLayout1" />
 
-                        <ImageView
-                            android:id="@+id/help_amount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:onClick="onClickHelpLayers"
-                            app:srcCompat="@drawable/ic_help_black" />
 
-                    </LinearLayout>
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="50dp"
+            android:text="@string/create_need_restart"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/frag_layers" />
+        <include
+            android:id="@+id/include1"
+            layout="@layout/common_dialog_activity_posibtn_bar" />
 
-                    <fragment
-                        android:id="@+id/frag_layers"
-                        android:name="com.mithrilmania.blocktopograph.flat.EditFlatFragment"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/create_need_restart" />
-
-                </LinearLayout>
-
-            </RelativeLayout>
-
-        </com.mithrilmania.blocktopograph.view.MeowScrollView>
-
-        <include layout="@layout/common_dialog_activity_posibtn_bar" />
-
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.mithrilmania.blocktopograph.view.MeowScrollView>
 
 </layout>

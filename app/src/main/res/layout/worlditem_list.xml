@@ -10,4 +10,5 @@
     android:layout_marginRight="16dp"
     app:layoutManager="LinearLayoutManager"
     tools:context=".worldlist.WorldItemListActivity"
-    tools:listitem="@layout/worlditem_list_content" />
+    tools:listitem="@layout/worlditem_list_content"
+    tools:ignore="VisualLintSystemUi" />

@@ -1,5 +1,5 @@
 <div align="center">
-<h1>Blocktopograph</h1>
+# Blocktopograph
 
 <p>
 <a href="README.md"><img src="https://img.shields.io/badge/%E7%BF%BB%E8%AF%91-English-blue?logo=googletranslate&logoColor=white" alt="Translate"></a>
@@ -12,8 +12,11 @@
 [@flagmaggot](https://github.com/flagmaggot)、[@oO0oO0oO0o0o00](https://github.com/oO0oO0oO0o0o00)、[@rukiroki](https://github.com/rukiroki) 以及众多社区贡献者（包括翻译工作）共同开发。
 
 ## 介绍
+
 本应用是一个Android端的Minecraft基岩版存档编辑器。
-### 主要功能：
+
+### 主要功能
+
 - 备份与恢复存档。
 - 查看任意版本(0.14至今)存档的卫星图、群系图、高度图、透视、洞穴等，包含实体和方块实体标记。
 - 替换选取内方块、删除区块、更改生态群系等。
@@ -24,9 +27,10 @@
 - 还有更多。
 
 ## 路线图
+
 - [x] 完全恢复原始功能，兼容最新版本。
 - [ ] 添加实体、方块实体和方块列表，支持至最新版本（26.7x）。
-- [ ] 把硬编码在 Java 枚举里的实体、方块实体和方块列表剥离出来。
+- [ ] 兼容附加包添加的自定义方块、物品、实体、方块实体、生物群系、维度。
 - [x] 为大部分资源提供多语言支持。
 - [ ] 为更多资源提供多语言支持。
 - [x] 修复一些遗留 Bug。
@@ -60,23 +64,44 @@
 - [ ] 硬编码生成区域（HSA）和生物生成点显示。
 - [x] 屏幕（地图）截图功能。
 
+- [ ] Easier mob-spawning.
+- [ ] Faster NBT editor
+- [ ] Easy cheats (give, kill, change game-mode)
+- [ ] Redstone support; maptype "redstone circuits", circuits importer
+- [ ] Minecart-track maptype, easy mapping of transportation
+- [ ] Realtime screen-overlay, if Minecraft releases the lock on the save folder when it does nothing.
+- [ ] World import (from .zip, dropbox maybe?)
+- [ ] World export (to .zip, dropbox maybe, other backup/share services?)
+- [ ] Terrain editing (Some basic copy/paste would be nice)
+- [ ] Flat terrain configurator (terrain layer settings)
+- [ ] Structure importer (import MCPC(java version) structures, when MCPE is more up-to-date with MCPC(java version))
+
+Suggestions are welcome!
+
 ## 下载
+
 [>>> 在 GitHub Release 上下载 <<<](https://github.com/ezmeo/blocktopograph/releases/latest)
 
 ## 图库
+
 ### 主世界卫星地图
+
 <img src="arts/scr_001.png" alt="截图" width="640"/>
 
 ### 高度图
+
 <img src="arts/scr_002.png" alt="截图" width="640"/>
 
 ### 下界地图（带标记和网格）
+
 <img src="arts/scr_003.png" alt="截图" width="640"/>
 
 ### 生物群系地图
+
 <img src="arts/scr_004.png" alt="截图" width="640"/>
 
 ## 编译
+
 在 Android Studio 中克隆项目：`文件 -> 新建 -> 从版本控制导入项目 -> Git`
 安装缺失的 SDK 组件，Android Studio 会提供自动修复选项。
 
@@ -106,6 +131,7 @@
     如果没有，请参阅 <http://www.gnu.org/licenses/>。
 
 ## 支持
+
 如需支持，请提交 [GitHub Issue](https://github.com/ezmeo/blocktopograph/issues/new)。
 我们欢迎 Bug 报告、功能请求以及关于使用 Blocktopograph 的问题。
 
@@ -113,4 +139,4 @@
 
 随时欢迎！欢迎为语言支持做出贡献。
 
-[帮助改进翻译](translation.md)。
+[帮助改进翻译](translation.md)

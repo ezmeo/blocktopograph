@@ -24,16 +24,16 @@
         Depois selecione um ícone e a coordenada Y.
         E para finalizar verifique se consegue o encontrar aqui!</string>
 
-    <string name="app_about">Este aplicativo foi criado por <b>Protol Lambda</b> (link removido pois ele solicitou),\ncontribuído por\n<a href="https://github.com/MithrilMania">@MithrilMania</a>,\n<a href="https://github.com/flagmaggot">@flagmaggot</a>,\n<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>,\n<a href="https://github.com/MiemieMethod">@MiemieMethod</a>,\n<a href="https://github.com/LordJunior">@Manuel</a>,\n<a href="https://github.com/rukiroki">@rukiroki</a>\nScrapperBox25, Tcbdxh e muitos outros também. \n\n<a href="https://github.com/rukiroki/blocktopograph/releases/latest">Descarregar</a> no GitHub. \n\nRepositório GitHub atualmente ativo:  \n<a href="https://github.com/rukiroki/blocktopograph">github.com/rukiroki/blocktopograph</a>  \nSinta-se à vontade para dar estrelas ou fazer fork, ajudar no projeto ou simplesmente adicionar suporte à sua própria linguagem.  \n<b>A sua contribuição no GitHub é bem-vinda!</b>  \nMais informações (incluindo o roteiro, histórico de alterações e informações de ajuda) podem ser encontradas em <a href="https://github.com/rukiroki/blocktopograph">Github</a>: \n\n\nPor favor, faça um backup de todos os seus mundos MCPE queridos caso ocorra corrupção de dados! \nNOTA: O Minecraft pode não carregar um mundo inteiro devido a um único chunk NBT corrompido! \n\n\nEste aplicativo foi desenvolvido e testado para MCPE 1.26.x, 1.9.x, 1.8.x, 1.7.x, 1.6.x, 1.5.x, 1.4.x, 1.2.x, 1.1.x, 1.0.x, 0.16.x, 0.15.x e 0.14.x \nAs versões mais antigas do MCPE não são suportadas. \n\n\n\n\nAviso Legal \nEste aplicativo não está afiliado à Minecraft, Mojang AB ou Microsoft. \nEste não é um aplicativo oficial, mas sim um desenvolvido por fãs. \nMinecraft é uma marca registrada da Mojang AB. \nPor favor, observe: \n• NÃO É UM PRODUTO OFICIAL DO MINECRAFT. NÃO APROVADO POR OU ASSOCIADO COM A MOJANG. \nO aplicativo é fornecido \"TÃO COMO ESTÁ\", SEM QUALQUER GARANTIA. \n\n\n\n\nBibliotecas utilizadas \n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n• <a href="https://github.com/mithrilmania/TileView">\nTileview, fork por mithrilmania</a> \n• <a href="https://github.com/Mojang/leveldb-mcpe">leveldb-mcpe</a> \ncom <a href="https://github.com/mithrilmania/android-leveldb">\nandroid-leveldb, fork por mithrilmania</a></string>
+    <string name="app_about">Este aplicativo foi criado por <b>Protol Lambda</b> (link removido pois ele solicitou),\ncontribuído por\n<a href="https://github.com/MithrilMania">@MithrilMania</a>,\n<a href="https://github.com/flagmaggot">@flagmaggot</a>,\n<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>,\n<a href="https://github.com/MiemieMethod">@MiemieMethod</a>,\n<a href="https://github.com/LordJunior">@Manuel</a>,\n<a href="https://github.com/rukiroki">@rukiroki</a>\nScrapperBox25, Tcbdxh e muitos outros também. \n\n<a href="https://github.com/ezmeo/blocktopograph/releases/latest">Descarregar</a> no GitHub. \n\nRepositório GitHub atualmente ativo:  \n<a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>  \nSinta-se à vontade para dar estrelas ou fazer fork, ajudar no projeto ou simplesmente adicionar suporte à sua própria linguagem.  \n<b>A sua contribuição no GitHub é bem-vinda!</b>  \nMais informações (incluindo o roteiro, histórico de alterações e informações de ajuda) podem ser encontradas em <a href="https://github.com/ezmeo/blocktopograph">Github</a>: \n\n\nPor favor, faça um backup de todos os seus mundos MCPE queridos caso ocorra corrupção de dados! \nNOTA: O Minecraft pode não carregar um mundo inteiro devido a um único chunk NBT corrompido! \n\n\nEste aplicativo foi desenvolvido e testado para MCPE 0.14.x ~ 26.7x \nAs versões mais antigas do MCPE não são suportadas. \n\n\n\n\nAviso Legal \nEste aplicativo não está afiliado à Minecraft, Mojang AB ou Microsoft. \nEste não é um aplicativo oficial, mas sim um desenvolvido por fãs. \nMinecraft é uma marca registrada da Mojang AB. \nPor favor, observe: \n• NÃO É UM PRODUTO OFICIAL DO MINECRAFT. NÃO APROVADO POR OU ASSOCIADO COM A MOJANG. \nO aplicativo é fornecido \"TÃO COMO ESTÁ\", SEM QUALQUER GARANTIA. \n\n\n\n\nBibliotecas utilizadas \n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n• <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">\nTileview, fork por mithrilmania</a> \n• <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \ncom <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">\nandroid-leveldb, fork por mithrilmania</a></string>
 
-    <string name="app_help">A documentação de ajuda para este aplicativo: Ainda não está pronta.\nVocê pode conferir o <a href="https://github.com/rukiroki/blocktopograph">README</a> no Github.\nOu envie feedback sobre problemas no <a href="https://discord.gg/3FYYfdYUBE">Discord</a></string>
+    <string name="app_help">A documentação de ajuda para este aplicativo: Ainda não está pronta.\nVocê pode conferir o <a href="https://github.com/ezmeo/blocktopograph">README</a> no Github.</string>
 
     <string name="app_changelog" formatted="false">
         Version: <xliff:g example="0.0.1" id="version">%1$s</xliff:g>
         <![CDATA[<br/><br/>
-        Changelog completo pode ser encontrado em (desatualizado):
-        <a href="http://blocktopograph.protolambda.com/changelog">
-            blocktopograph.protolambda.com/changelog
+        Changelog completo pode ser encontrado em:
+        <a href="https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md">
+            https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md
         </a>]]>
     </string>
 
@@ -121,6 +121,7 @@
         Criado e salvo novos dados NBT do chunk!</string>
     <string name="failed_to_create_or_save_chunk_NBT_data">
         Erro: Falha ao criar/salvar novos dados NBT dos chunks atuais.</string>
+    <string name="full_date_format">dd/MM/yyyy hh:mm a</string>
     <string name="error_could_not_open_world_details_lost_track_world">
         Erro: Não é possível abrir dados do mundo; Perda do caminho do mundo.</string>
     <string name="error_could_not_open_world">Erro: Não é possível abrir o mundo.</string>
@@ -175,7 +176,7 @@
     <string name="sub_tags_only_add_compound_list">
         Error: sub-tags can only be added to compound tags and list tags.</string>
     <string name="no_data_changed_nothing_to_save">
-        Nenhum dado foi alterado, nada para salvar...</string>
+        Nenhum dado foi alterado, nada para salvar…</string>
     <string name="confirm_nbt_editor_changes">
         Você realmente deseja salvar suas alterações?</string>
     <string name="failed_find_player">Falha ao localizar jogador.</string>
@@ -211,7 +212,6 @@
     <string name="singleplayer_nbt">NBTs de jogador único</string>
     <string name="multiplayer_nbt">NBTs de multiplayer</string>
     <string name="world_nbt">NBTs do mundo</string>
-    <string name="overworld">Overworld</string>
     <string name="satellite">Satélite</string>
     <string name="cave">Caverna</string>
     <string name="slime_chunks">Chunks de Slime</string>
@@ -220,9 +220,7 @@
     <string name="foliage_color">Natureza</string>
     <string name="x_ray">X-Ray</string>
     <string name="light">Iluminação</string>
-    <string name="nether">Nether</string>
     <string name="map">Mapa</string>
-    <string name="the_end">Fim</string>
     <string name="map_options">Opções do mapa</string>
     <string name="toggle_grid">Mudar grade</string>
     <string name="toggle_entity_markers">Interruptor de marcação de entidade</string>
@@ -269,10 +267,10 @@
     <string name="create_world_version">Versão:</string>
     <string name="create_world_layers">Camadas:</string>
     <string name="error_general">Erro desconhecido.</string>
-    <string name="general_please_wait">Por favor, aguarde...</string>
+    <string name="general_please_wait">Por favor, aguarde…</string>
     <string name="edit_layer_amount">Quantidade:</string>
     <string name="edit_layer_amount_constrait">O número total de todas as camadas deve ser pelo menos 0 e no máximo %1$d.</string>
-    <string name="edit_flat_add_layer_title">Adicionar uma camada...</string>
+    <string name="edit_flat_add_layer_title">Adicionar uma camada…</string>
     <string name="edit_flat_edit_layer_title">Editar</string>
     <string name="pick_block_title">Selecionar um bloco</string>
     <string name="general_done">Concluído.</string>
@@ -331,7 +329,7 @@
     <string name="map_picer_selection_too_large">Seleção muito grande</string>
     <string name="map_picer_selection_too_large_detail">Your selected area is too large:(%3$dx%4$d). Width and height should both be within %1$d blocks, and the area should be within %2$d block²s.</string>
     <string name="map_edit_func_picer">Gerar imagem</string>
-    <string name="picer_preview_generating">Gerando pré-visualização...</string>
+    <string name="picer_preview_generating">Gerando pré-visualização…</string>
     <string name="map_locator_player_pos_unknown">Posição desconhecida</string>
     <string name="toggle_tile_entity_markers">Interruptor de marcação de entidade de bloco</string>
     <string name="filter_tile_entity_markers">Filtrar marcadores de entidade de bloco</string>
@@ -357,7 +355,7 @@
     <string name="block">bloco</string>
     <string name="height">altura</string>
     <string name="db_occupied">Este mundo está ocupado por outros programas.</string>
-    <string name="picer_progress_copying">Copiando, espere...</string>
+    <string name="picer_progress_copying">Copiando, espere…</string>
     <string name="tip_dont_edit_with_play">Se você abrir este editor enquanto estiver jogando, isso fará com que o jogo não consiga salvar e pode até resultar na corrupção do arquivo de salvamento. Por favor, não faça isso. Se você insistir em fazê-lo, faça backup do mundo antes de prosseguir.</string>
     <string name="no_permission">Sem permissão</string>
     <string name="dont_show_again_btn">Não mostrar novamente</string>
@@ -371,7 +369,7 @@
 -->\n§rCriado por<!--
 -->\n§3Blocktopograph<!--
 -->\n<!--
--->\n§1Obtenha no Github ou Discord<!--
+-->\n§1Obtenha no GitHub ou Bilibili<!--
 -->\n§5e crie seu<!--
 -->\n§5próprio mundo personalizado!<!--
 -->\n<!--
@@ -380,7 +378,7 @@
 --></string>
     <string name="create_world_extra_file_name">Criado por Blocktopograph.txt</string>
     <string name="add_world_list_directory">Adicionar Diretório de Lista de Palavras</string>
-    <string name="remark_here">Observação aqui...</string>
+    <string name="remark_here">Observação aqui…</string>
     <string name="listpath_is_not_exist">Não foi possível ler o caminho</string>
     <string name="open_auto_backup_page">Ir para backup</string>
     <string name="add_world_list_directory_done">Caminho: %1$s\nObservação: %2$s</string>

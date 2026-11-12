@@ -14,9 +14,10 @@
         android:layout_centerHorizontal="true"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:contentDescription="@string/marker_info"
         app:srcCompat="@drawable/ic_place"
         android:id="@+id/marker_icon"
-        android:layout_alignParentLeft="true" />
+        />
 
     <TextView
         android:id="@+id/marker_name"
@@ -29,9 +30,8 @@
         android:layout_marginTop="32dp"
         android:textStyle="bold"
         tools:text="markerName"
-        android:layout_marginLeft="32dp"
         android:layout_toEndOf="@id/marker_icon"
-        android:layout_toRightOf="@id/marker_icon" />
+        tools:ignore="VisualLintSystemUi" />
 
     <TextView
         android:id="@+id/marker_xz"
@@ -50,7 +50,6 @@
         android:textStyle="italic"
         android:paddingLeft="10dp"
         android:paddingRight="10dp"
-        android:layout_alignParentRight="true"
-        android:layout_alignLeft="@+id/marker_name" />
+        />
 
 </RelativeLayout>

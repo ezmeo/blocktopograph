@@ -11,6 +11,7 @@
         android:id="@+id/icon"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/size_large"
+        android:contentDescription="@string/nbt_editor"
         app:srcCompat="@drawable/ic_tag_root"
         android:layout_marginStart="@dimen/size_small"/>
 
@@ -19,10 +20,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/margin_start_small"
-        android:layout_marginLeft="10dp"
         android:textSize="@dimen/text_midium"
         android:textStyle="bold"
-        tools:text="Root" />
+        tools:text="Root"
+        tools:ignore="VisualLintSystemUi" />
 
 
 </LinearLayout>

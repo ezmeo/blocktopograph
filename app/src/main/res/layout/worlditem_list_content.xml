@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:baselineAligned="false"
     android:orientation="horizontal"
     android:padding="8dp">
 
@@ -47,13 +48,15 @@
                 android:textAppearance="?attr/textAppearanceListItem"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                tools:text="worldName" />
+                tools:text="worldName"
+                tools:ignore="VisualLintSystemUi" />
 
             <TextView
                 android:id="@+id/world_mark"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                tools:text="worldMark" />
+                tools:text="worldMark"
+                tools:ignore="VisualLintSystemUi" />
 
 
         </LinearLayout>
@@ -78,7 +81,6 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="5dp"
                 android:layout_toEndOf="@+id/world_size"
-                android:layout_toRightOf="@+id/world_size"
                 android:textAppearance="?attr/textAppearanceListItem"
                 tools:text="Creative" />
 
@@ -88,7 +90,6 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="5dp"
                 android:layout_toEndOf="@+id/world_gamemode"
-                android:layout_toRightOf="@+id/world_gamemode"
                 android:textAppearance="?attr/textAppearanceListItem"
                 tools:text="01/02/1234" />
         </RelativeLayout>
@@ -98,12 +99,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="5dp"
-            android:layout_marginLeft="5dp"
             android:textAppearance="?attr/textAppearanceListItem"
             android:textColor="#555"
             android:textSize="@dimen/labels_text_size"
             android:textStyle="italic"
-            tools:text="/storage/emulated/0/games/com.mojang/minecraftWorlds/xBgAAAnsAQA=/level.dat" />
+            tools:text="/storage/emulated/0/games/com.mojang/minecraftWorlds/Njc2NzY3Njc=/level.dat" />
 
     </LinearLayout>
 

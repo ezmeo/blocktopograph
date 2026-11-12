@@ -9,7 +9,8 @@
     android:divider="?android:attr/dividerHorizontal"
     android:orientation="horizontal"
     android:showDividers="middle"
-    tools:context=".worldlist.WorldItemListActivity">
+    tools:context=".worldlist.WorldItemListActivity"
+    tools:ignore="VisualLintSystemUi">
 
     <!--
     This layout is a two-pane layout for the WorldItems
@@ -17,8 +18,7 @@
     
     -->
 
-    <androidx.recyclerview.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
+    <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/worlditem_list"
         android:name="com.mithrilmania.minecraftstudio.WorldItemListFragment"
         android:layout_width="@dimen/item_width"

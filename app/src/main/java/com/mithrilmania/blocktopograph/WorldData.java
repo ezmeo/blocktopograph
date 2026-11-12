@@ -1,33 +1,25 @@
 package com.mithrilmania.blocktopograph;
 
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
 import android.os.Build;
 import android.util.LruCache;
-import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
 import com.litl.leveldb.DB;
 import com.litl.leveldb.Iterator;
-import com.mithrilmania.blocktopograph.block.BlockRegistry;
+import com.mithrilmania.blocktopograph.minecraft.block.BlockRegistry;
 import com.mithrilmania.blocktopograph.chunk.Chunk;
 import com.mithrilmania.blocktopograph.chunk.ChunkTag;
 import com.mithrilmania.blocktopograph.chunk.NBTChunkData;
 import com.mithrilmania.blocktopograph.chunk.Version;
-import com.mithrilmania.blocktopograph.map.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.RandomAccessFile;
 import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
-import java.nio.channels.FileChannel;
-import java.nio.channels.FileLock;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 /**

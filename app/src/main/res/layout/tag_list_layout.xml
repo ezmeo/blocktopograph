@@ -10,21 +10,25 @@
         android:id="@+id/expand_indicator"
         android:layout_width="@dimen/size_small"
         android:layout_height="@dimen/size_small"
+        android:contentDescription="@string/expand"
         android:src="@drawable/baseline_arrow_forward_ios_24" />
+
     <ImageView
         android:id="@+id/icon"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/size_large"
-        app:srcCompat="@drawable/ic_tag_list"/>
+        android:contentDescription="@string/list_tag"
+        app:srcCompat="@drawable/ic_tag_list"
+        tools:ignore="ImageContrastCheck" />
 
     <TextView
         android:id="@+id/tag_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/margin_start_small"
-        android:layout_marginLeft="10dp"
         android:textSize="@dimen/text_midium"
-        tools:text="Tag name here" />
+        tools:text="Tag name here"
+        tools:ignore="VisualLintSystemUi" />
     <TextView
         android:id="@+id/tag_value"
         android:layout_width="wrap_content"

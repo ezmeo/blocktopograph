@@ -2,7 +2,7 @@ package com.mithrilmania.blocktopograph.flat;
 
 import androidx.annotation.Nullable;
 
-import com.mithrilmania.blocktopograph.block.ListingBlock;
+import com.mithrilmania.blocktopograph.minecraft.block.ListingBlock;
 
 import java.io.Serializable;
 import java.util.Set;

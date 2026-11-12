@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 
 import com.mithrilmania.blocktopograph.databinding.DialogPickBiomeBinding;
 import com.mithrilmania.blocktopograph.databinding.ItemPickBiomeBinding;
-import com.mithrilmania.blocktopograph.map.Biome;
+import com.mithrilmania.blocktopograph.minecraft.Biome;
 import com.mithrilmania.blocktopograph.util.UiUtil;
 
 import androidx.annotation.NonNull;

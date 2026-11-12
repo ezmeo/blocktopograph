@@ -5,11 +5,13 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 
 import com.mithrilmania.blocktopograph.Log;
-import com.mithrilmania.blocktopograph.WorldActivity;
 import com.mithrilmania.blocktopograph.WorldActivityInterface;
 import com.mithrilmania.blocktopograph.chunk.Chunk;
 import com.mithrilmania.blocktopograph.chunk.NBTChunkData;
 import com.mithrilmania.blocktopograph.map.marker.AbstractMarker;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.Entity;
+import com.mithrilmania.blocktopograph.minecraft.TileEntity;
 import com.mithrilmania.blocktopograph.nbt.tags.CompoundTag;
 import com.mithrilmania.blocktopograph.nbt.tags.FloatTag;
 import com.mithrilmania.blocktopograph.nbt.tags.IntTag;

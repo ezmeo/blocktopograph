@@ -3,7 +3,7 @@ apply plugin: 'com.android.library'
 android {
     namespace = 'com.litl.leveldb'
     compileSdkVersion rootProject.compileSdkVersion
-    ndkVersion = '28.2.13676358'
+    ndkVersion = rootProject.ndkVersion
 
     defaultConfig {
         minSdkVersion rootProject.minSdkVersion

@@ -3,10 +3,10 @@ package com.mithrilmania.blocktopograph.chunk.terrain;
 import androidx.annotation.NonNull;
 
 import com.mithrilmania.blocktopograph.WorldData;
-import com.mithrilmania.blocktopograph.block.Block;
-import com.mithrilmania.blocktopograph.block.BlockRegistry;
-import com.mithrilmania.blocktopograph.block.KnownBlockRepr;
-import com.mithrilmania.blocktopograph.map.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.block.Block;
+import com.mithrilmania.blocktopograph.minecraft.block.BlockRegistry;
+import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
 
 import java.nio.ByteBuffer;
 

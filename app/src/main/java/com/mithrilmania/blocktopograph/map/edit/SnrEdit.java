@@ -2,7 +2,7 @@ package com.mithrilmania.blocktopograph.map.edit;
 
 import androidx.annotation.NonNull;
 
-import com.mithrilmania.blocktopograph.block.Block;
+import com.mithrilmania.blocktopograph.minecraft.block.Block;
 import com.mithrilmania.blocktopograph.chunk.Chunk;
 
 

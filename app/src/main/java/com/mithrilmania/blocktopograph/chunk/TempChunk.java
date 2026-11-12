@@ -1,13 +1,5 @@
 package com.mithrilmania.blocktopograph.chunk;
 
-import com.mithrilmania.blocktopograph.Log;
-import com.mithrilmania.blocktopograph.WorldData;
-import com.mithrilmania.blocktopograph.chunk.terrain.TerrainChunkData;
-import com.mithrilmania.blocktopograph.map.Dimension;
-
-import java.lang.ref.WeakReference;
-import java.util.concurrent.atomic.AtomicReferenceArray;
-
 
 public class TempChunk {
 

@@ -63,7 +63,8 @@
                     android:text="@string/worldlist_detail_world_name"
                     android:textIsSelectable="true"
                     android:textSize="17sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    tools:ignore="VisualLintSystemUi" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -161,7 +162,8 @@
                     android:layout_margin="5dp"
                     android:text="@{seed}"
                     android:textIsSelectable="true"
-                    android:textSize="17sp" />
+                    android:textSize="17sp"
+                    tools:ignore="SpeakableTextPresentCheck" />
 
                 <TextView
                     android:layout_width="100dp"
@@ -183,7 +185,8 @@
                     android:layout_margin="5dp"
                     android:text="@{path}"
                     android:textIsSelectable="true"
-                    android:textSize="17sp" />
+                    android:textSize="17sp"
+                    tools:ignore="SpeakableTextPresentCheck" />
 
             </GridLayout>
 
@@ -200,7 +203,9 @@
                     android:gravity="start"
                     android:padding="16dp"
                     android:text="@string/backup_amp_restore"
-                    android:textAllCaps="false" />
+                    android:textAllCaps="false"
+                    android:textColor="#0277BD"
+                    tools:ignore="VisualLintButtonSize" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -212,14 +217,16 @@
                         style="?android:attr/buttonBarButtonStyle"
                         android:layout_width="0dp"
                         android:layout_height="48dp"
-                        android:layout_weight="1" />
+                        android:layout_weight="1"
+                        tools:ignore="SpeakableTextPresentCheck,VisualLintButtonSize" />
 
                     <Button
                         android:id="@+id/button_right"
                         style="?android:attr/buttonBarButtonStyle"
                         android:layout_width="0dp"
                         android:layout_height="48dp"
-                        android:layout_weight="1" />
+                        android:layout_weight="1"
+                        tools:ignore="SpeakableTextPresentCheck,VisualLintButtonSize" />
 
                 </LinearLayout>
             </LinearLayout>
@@ -233,6 +240,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="top|end"
             android:layout_margin="@dimen/fab_margin"
+            android:contentDescription="@string/open"
             app:srcCompat="@drawable/ic_action_arrow_right" />
 
 

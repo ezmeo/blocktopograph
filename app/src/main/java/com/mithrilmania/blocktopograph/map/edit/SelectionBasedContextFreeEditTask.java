@@ -11,10 +11,10 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 
 import com.mithrilmania.blocktopograph.R;
-import com.mithrilmania.blocktopograph.block.BlockRegistry;
-import com.mithrilmania.blocktopograph.block.KnownBlockRepr;
-import com.mithrilmania.blocktopograph.block.ListingBlock;
-import com.mithrilmania.blocktopograph.map.Biome;
+import com.mithrilmania.blocktopograph.minecraft.block.BlockRegistry;
+import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.ListingBlock;
+import com.mithrilmania.blocktopograph.minecraft.Biome;
 import com.mithrilmania.blocktopograph.map.MapFragment;
 import com.mithrilmania.blocktopograph.util.UiUtil;
 

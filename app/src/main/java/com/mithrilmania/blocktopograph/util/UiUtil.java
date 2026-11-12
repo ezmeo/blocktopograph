@@ -19,14 +19,11 @@ import androidx.core.graphics.ColorUtils;
 import androidx.databinding.DataBindingUtil;
 
 import com.google.android.material.snackbar.Snackbar;
-import com.mithrilmania.blocktopograph.Log;
 import com.mithrilmania.blocktopograph.R;
-import com.mithrilmania.blocktopograph.block.KnownBlockRepr;
-import com.mithrilmania.blocktopograph.block.ListingBlock;
+import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.ListingBlock;
 import com.mithrilmania.blocktopograph.databinding.GeneralWaitBinding;
-import com.mithrilmania.blocktopograph.map.Biome;
-
-import java.util.WeakHashMap;
+import com.mithrilmania.blocktopograph.minecraft.Biome;
 
 
 public final class UiUtil {

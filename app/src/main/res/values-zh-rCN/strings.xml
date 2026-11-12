@@ -18,15 +18,15 @@
             然后点击“创建自定义标记”。
         然后选择一个标记图标和一个Y坐标。
         最后在地图上检查一下你有没有成功创建它！</string>
-    <string name="app_help">本应用的帮助文档：还未准备好。\n你可以去Github查看<a href="https://github.com/rukiroki/blocktopograph">README</a>。\n或者在<a href="https://pd.qq.com/s/1byp80uw8">频道</a>上反馈问题。</string>
+    <string name="app_help">本应用的帮助文档：还未准备好。\n你可以去Github查看<a href="https://github.com/ezmeo/blocktopograph">README</a>。</string>
     <string name="world_seed_prefix">世界种子：</string>
-    <string name="app_about">"\n        本应用由<b>Proto Lambda</b>（应其要求，已移除链接）原创，<a href="https://github.com/MithrilMania">@MithrilMania</a>、<a href="https://github.com/flagmaggot">@flagmaggot</a>、<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>、<a href="https://github.com/MiemieMethod">@MiemieMethod</a>、<a href="https://github.com/LordJunior">@Manuel</a>、<a href="https://github.com/rukiroki">@rukiroki</a>和其他人参与更新和维护。感谢群友们提供的帮助和反馈。\n\n\n        可以在Github的项目<a href="https://github.com/rukiroki/blocktopograph/releases/latest">release页面</a>下载。\n\n\n        有账号的可以点一下Star~\n\n        <i>欢迎在Github查看源代码，并参与更新维护（包括增强翻译）：</i>\n\n        <a href="https://github.com/rukiroki/blocktopograph">github.com/rukiroki/blocktopograph</a>\n        \n使用前请备份你的重要存档，以免发生意外。一点小问题都可能导致Minecraft无法加载整个存档→_→\n        \n本应用支持MCPE 0.14至1.26（当前）的存档格式，更旧或者更新的版本【可能】不完全兼容。\n        \n        <i>免责声明</i>\n\n        <b>此应用程序与Minecraft、Mojang AB或Microsoft无关。</b>\n\n        这不是一个官方的而是一个饭制的APP。\n\n        Minecraft是Mojang的一个商标。\n\n        请注意：\n\n            &#8226; 【这不是一个官方的MINECRAFT产品。并未经MOJANG批准并且与其无关。】\n\n            &#8226; 【该APP“按原样”提供，不提供任何形式的保证。】\n\n        \n<i>使用的库</i>\n\n        &#8226; <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n\n        &#8226; <a href="https://github.com/mithrilmania/TileView">\n                    Tileview，mithrilmania的版本库分支</a> \n\n        &#8226; <a href="https://github.com/Mojang/leveldb-mcpe">leveldb-mcpe</a> \n\n            with <a href="https://github.com/mithrilmania/android-leveldb">\n                    android-leveldb，mithrilmania的版本库分支</a> \n\n        \n\n    "</string>
+    <string name="app_about">"\n        本应用由<b>Proto Lambda</b>（应其要求，已移除链接）原创，<a href="https://github.com/MithrilMania">@MithrilMania</a>、<a href="https://github.com/flagmaggot">@flagmaggot</a>、<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>、<a href="https://github.com/MiemieMethod">@MiemieMethod</a>、<a href="https://github.com/LordJunior">@Manuel</a>、<a href="https://github.com/rukiroki">@rukiroki</a>和其他人参与更新和维护。感谢群友们提供的帮助和反馈。\n\n\n        可以在Github的项目<a href="https://github.com/ezmeo/blocktopograph/releases">release页面</a>下载。\n\n\n        有账号的可以点一下Star~\n\n        <i>欢迎在Github查看源代码，并参与更新维护（包括增强翻译）：</i>\n\n        <a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>\n        \n使用前请备份你的重要存档，以免发生意外。一点小问题都可能导致Minecraft无法加载整个存档→_→\n        \n本应用支持MCPE 0.14至26.70（当前）的存档格式，更旧或者更新的版本【可能】不完全兼容。\n        \n        <i>免责声明</i>\n\n        <b>此应用程序与Minecraft、Mojang AB和Microsoft无关。</b>\n\n        这不是一个官方的而是一个社区制作的APP。\n\n        Minecraft是Mojang的一个商标。\n\n        请注意：\n\n            • 【这不是一个官方的MINECRAFT产品。并未经MOJANG批准并且与其无关。】\n\n            • 【该APP“按原样”提供，不提供任何形式的保证。】\n\n        \n<i>使用的库</i>\n\n        • <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n\n        • <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">\n                    Tileview，mithrilmania的版本库分支</a> \n\n        • <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \n\n            和 <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">\n                    android-leveldb，mithrilmania的版本库分支</a> \n\n        \n\n    "</string>
     <string name="app_changelog" formatted="false">
         版本: <xliff:g example="0.0.1" id="version">%1$s</xliff:g>
         <![CDATA[<br/><br/>
-        2018之前的更新记录可以到:
-        <a href="http://blocktopograph.protolambda.com/changelog">
-            blocktopograph.protolambda.com/changelog
+        更新记录可以到:
+        <a href="https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md">
+            https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md
         </a>查看。]]>
     </string>
     <string name="create_marker_info">
@@ -105,6 +105,7 @@
     <string name="creating_and_saving_chunk_NBT_data">正在创建和保存该区块的新NBT数据……</string>
     <string name="created_and_saved_chunk_NBT_data">已创建和保存该区块的新NBT数据！</string>
     <string name="failed_to_create_or_save_chunk_NBT_data">错误：创建或保存该区块的新NBT数据失败</string>
+    <string name="full_date_format">yyyy/MM/dd hh:mm a</string>
     <string name="error_could_not_open_world_details_lost_track_world">错误：无法打开世界详情；世界信息丢失</string>
     <string name="error_could_not_open_world">错误：无法打开世界</string>
     <string name="no_level_data_available">没有有效的存档数据</string>
@@ -184,7 +185,6 @@
     <string name="singleplayer_nbt">单机玩家NBT</string>
     <string name="multiplayer_nbt">联机玩家NBT</string>
     <string name="world_nbt">世界NBT</string>
-    <string name="overworld">主世界</string>
     <string name="satellite">俯瞰</string>
     <string name="cave">洞穴</string>
     <string name="slime_chunks">史莱姆区块</string>
@@ -193,9 +193,7 @@
     <string name="foliage_color">植被颜色</string>
     <string name="x_ray">透视</string>
     <string name="light">光照强度</string>
-    <string name="nether">下界</string>
     <string name="map">地图</string>
-    <string name="the_end">末路之地</string>
     <string name="map_options">地图选项</string>
     <string name="toggle_grid">网格开关</string>
     <string name="toggle_entity_markers">实体标记开关</string>
@@ -259,7 +257,7 @@
         -->\n§3Blocktopograph<!--
         -->\n§r生成。<!--
         -->\n§1从Github/b站<!--
-        -->\n§1/QQ群聊/Discord获取，<!--
+        -->\n§1/QQ群获取，<!--
         -->\n§5创建你的自定义世界。<!--
         -->\n<!--
         -->\n§r生成于<!--
@@ -272,7 +270,7 @@
         -->欢迎~ 喵呜~<!--
         -->\n该世界由Blocktopograph创建，<!--
         -->\n一款Minecraft的编辑和地图查看工具。<!--
-        -->\n从Github/b站/QQ群聊/Discord获取，并创建你的自定义世界。<!--
+        -->\n从Github/b站/QQ群获取，并创建你的自定义世界。<!--
     --></string>
     <string name="locator_page_player">玩家</string>
     <string name="player_position_desc">在%4$s的(%1$d, %2$d, %3$d)</string>
@@ -436,4 +434,6 @@
     <string name="copy_game_folder_complete_info">游戏文件夹已复制完成，现在可以在游戏中游玩和使用此应用编辑你创建过的所有世界了。但是不要同时这样做。</string>
     <string name="create_world_version_cave">1.18.0至今</string>
     <string name="nbt_editor_cannot_different_tag_in_liat">这个List标签只能包含%1$s</string>
+    <string name="expand">展开</string>
+
 </resources>

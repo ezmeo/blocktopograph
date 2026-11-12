@@ -9,7 +9,7 @@ import androidx.annotation.Nullable;
 
 import com.litl.leveldb.Iterator;
 import com.mithrilmania.blocktopograph.chunk.Chunk;
-import com.mithrilmania.blocktopograph.map.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
 import com.mithrilmania.blocktopograph.map.MarkerManager;
 import com.mithrilmania.blocktopograph.nbt.convert.DataConverter;
 import com.mithrilmania.blocktopograph.nbt.convert.LevelDataConverter;
@@ -25,6 +25,7 @@ import com.mithrilmania.blocktopograph.util.math.DimensionVector3;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -34,6 +35,7 @@ public class World implements Serializable {
 
     // The World (just a WorldData handle) is serializable, this is the tag used in the android workflow
     public static final String ARG_WORLD_SERIALIZED = "world_ser";
+    @Serial
     private static final long serialVersionUID = 792709417041090031L;
 
     public static final String KEY_HAS_ERROR = "hasError";
@@ -93,7 +95,7 @@ public class World implements Serializable {
         if (worldName == null) return null;
         //return worldname, without special color codes
         // (character prefixed by the section-sign character)
-        return worldName.replaceAll("\u00A7.", "");
+        return worldName.replaceAll("§.", "");
     }
 
     public long getWorldSeed() {

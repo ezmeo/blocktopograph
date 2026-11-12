@@ -20,7 +20,7 @@ import androidx.fragment.app.DialogFragment;
 import com.mithrilmania.blocktopograph.BiomeSelectDialog;
 import com.mithrilmania.blocktopograph.R;
 import com.mithrilmania.blocktopograph.databinding.FragChBiomeBinding;
-import com.mithrilmania.blocktopograph.map.Biome;
+import com.mithrilmania.blocktopograph.minecraft.Biome;
 import com.mithrilmania.blocktopograph.map.selection.SelectionMenuFragment;
 import com.mithrilmania.blocktopograph.util.UiUtil;
 

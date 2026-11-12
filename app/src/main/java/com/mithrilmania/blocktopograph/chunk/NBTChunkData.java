@@ -1,10 +1,9 @@
 package com.mithrilmania.blocktopograph.chunk;
 
 import com.mithrilmania.blocktopograph.Log;
-import com.mithrilmania.blocktopograph.World;
 import com.mithrilmania.blocktopograph.WorldActivity;
 import com.mithrilmania.blocktopograph.WorldData;
-import com.mithrilmania.blocktopograph.map.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
 import com.mithrilmania.blocktopograph.nbt.convert.DataConverter;
 import com.mithrilmania.blocktopograph.nbt.tags.CompoundTag;
 import com.mithrilmania.blocktopograph.nbt.tags.IntTag;

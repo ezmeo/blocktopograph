@@ -3,8 +3,8 @@ package com.mithrilmania.blocktopograph.chunk;
 import androidx.annotation.NonNull;
 
 import com.mithrilmania.blocktopograph.WorldData;
-import com.mithrilmania.blocktopograph.block.Block;
-import com.mithrilmania.blocktopograph.map.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.block.Block;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
 
 
 public final class VoidChunk extends Chunk {

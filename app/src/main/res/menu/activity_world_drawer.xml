@@ -65,7 +65,7 @@
     </group>
 
     <group android:checkableBehavior="none">
-        <item android:title="@string/overworld">
+        <item android:title="@string/dimension_overworld">
             <menu>
                 <item
                     android:id="@+id/nav_overworld_satellite"
@@ -108,7 +108,7 @@
     </group>
 
     <group android:checkableBehavior="none">
-        <item android:title="@string/nether">
+        <item android:title="@string/dimension_nether">
             <menu>
                 <item
                     android:id="@+id/nav_nether_map"
@@ -131,7 +131,7 @@
     </group>
 
     <group android:checkableBehavior="none">
-        <item android:title="@string/the_end">
+        <item android:title="@string/dimension_the_end">
             <menu>
                 <item
                         android:id="@+id/nav_end_satellite"

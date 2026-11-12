@@ -2,7 +2,7 @@
 .metadata
 .settings
 *~
-
+temp*
 
 # Gradle files
 .gradle/

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dimension_overworld">Overworld</string>
+    <string name="dimension_nether">The Nether</string>
+    <string name="dimension_the_end">The End</string>
+    <string name="dimension_unknown">Unknown Dimension</string>
+</resources>

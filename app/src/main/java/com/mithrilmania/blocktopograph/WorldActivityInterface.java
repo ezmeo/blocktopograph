@@ -3,7 +3,7 @@ package com.mithrilmania.blocktopograph;
 import android.view.ViewGroup;
 
 import com.mithrilmania.blocktopograph.chunk.NBTChunkData;
-import com.mithrilmania.blocktopograph.map.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
 import com.mithrilmania.blocktopograph.map.marker.AbstractMarker;
 import com.mithrilmania.blocktopograph.map.renderer.MapType;
 import com.mithrilmania.blocktopograph.nbt.EditableNBT;

@@ -4,7 +4,8 @@ import android.annotation.SuppressLint;
 import android.widget.TextView;
 import androidx.databinding.BindingAdapter;
 
-import com.mithrilmania.blocktopograph.block.ListingBlock;
+import com.mithrilmania.blocktopograph.minecraft.Biome;
+import com.mithrilmania.blocktopograph.minecraft.block.ListingBlock;
 
 public class BindingAdapters {
 

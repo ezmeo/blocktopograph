@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import android.widget.ImageView;
 
 import com.mithrilmania.blocktopograph.R;
-import com.mithrilmania.blocktopograph.map.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
 import com.mithrilmania.blocktopograph.util.NamedBitmapProvider;
 import com.mithrilmania.blocktopograph.util.NamedBitmapProviderHandle;
 import com.mithrilmania.blocktopograph.util.math.Vector3;

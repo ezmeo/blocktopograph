@@ -11,11 +11,11 @@
     <ImageView
         android:id="@+id/entry_img"
         android:layout_alignParentStart="true"
-        android:layout_alignParentLeft="true"
         android:layout_centerVertical="true"
         android:layout_centerHorizontal="true"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:contentDescription="@string/map"
         app:srcCompat="@drawable/ic_place" />
 
     <TextView
@@ -29,9 +29,8 @@
         android:layout_marginTop="32dp"
         android:textStyle="bold"
         tools:text="entry text"
-        android:layout_marginLeft="32dp"
         android:layout_toEndOf="@id/entry_img"
-        android:layout_toRightOf="@id/entry_img" />
+        tools:ignore="VisualLintSystemUi" />
 
     <CheckBox
         android:id="@+id/entry_check"
@@ -40,6 +39,6 @@
         android:layout_centerVertical="true"
         android:layout_centerHorizontal="true"
         android:layout_alignParentEnd="true"
-        android:layout_alignParentRight="true" />
+        tools:ignore="VisualLintSystemUi" />
 
 </RelativeLayout>

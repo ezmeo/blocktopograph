@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dimension_overworld">Основное измерение</string>
+    <string name="dimension_nether">Незер</string>
+    <string name="dimension_the_end">Эндер мир</string>
+</resources>

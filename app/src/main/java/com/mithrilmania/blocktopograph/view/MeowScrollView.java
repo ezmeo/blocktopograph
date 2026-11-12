@@ -1,5 +1,6 @@
 package com.mithrilmania.blocktopograph.view;
 
+import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.content.Context;
 import android.os.Build;
@@ -42,7 +43,7 @@ public class MeowScrollView extends ScrollView {
     }
 
     private void init() {
-        Class clazz = ScrollView.class;
+        Class<ScrollView> clazz = ScrollView.class;
         try {
             Field edgeGlowField = clazz.getDeclaredField("mEdgeGlowTop");
             edgeGlowField.setAccessible(true);

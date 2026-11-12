@@ -9,7 +9,6 @@ public interface NamedBitmapProvider {
 
     @NonNull
     String getBitmapDisplayName();
-
     @NonNull
     String getBitmapDataName();
 

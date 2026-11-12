@@ -1,8 +1,10 @@
 package com.mithrilmania.blocktopograph.util.math;
+import java.io.Serial;
 import java.io.Serializable;
 
 public class Vector3<T extends Number> implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = -3210132514862185790L;
 
 

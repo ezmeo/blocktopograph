@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android">
 
     <data>
 
@@ -21,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/map_sel_menu_sel"
-            android:textColor="@color/color_float_grey" />
+            tools:ignore="VisualLintSystemUi,TextContrastCheck" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -31,7 +32,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/map_sel_from_seg_1" />
+                android:text="@string/map_sel_from_seg_1"
+                tools:ignore="TextContrastCheck" />
 
             <EditText
                 android:id="@+id/from_x_text"
@@ -39,14 +41,17 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="0.5"
                 android:imeOptions="actionNext"
+                android:importantForAutofill="no"
                 android:inputType="numberSigned"
                 android:nextFocusForward="@id/from_y_text"
-                android:text="@{selection==null ? null : Integer.toString(selection.left)}" />
+                android:text="@{selection==null ? null : Integer.toString(selection.left)}"
+                tools:ignore="LabelFor,VisualLintTextFieldSize,SpeakableTextPresentCheck" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/map_sel_from_seg_2" />
+                android:text="@string/map_sel_from_seg_2"
+                tools:ignore="TextContrastCheck" />
 
             <EditText
                 android:id="@+id/from_y_text"
@@ -54,14 +59,17 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="0.5"
                 android:imeOptions="actionNext"
+                android:importantForAutofill="no"
                 android:inputType="numberSigned"
                 android:nextFocusForward="@id/range_w_text"
-                android:text="@{selection==null ? null : Integer.toString(selection.top)}" />
+                android:text="@{selection==null ? null : Integer.toString(selection.top)}"
+                tools:ignore="LabelFor,VisualLintTextFieldSize,SpeakableTextPresentCheck" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/map_sel_from_seg_3" />
+                android:text="@string/map_sel_from_seg_3"
+                tools:ignore="TextContrastCheck" />
 
         </LinearLayout>
 
@@ -78,7 +86,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/map_sel_range_seg_1" />
+                android:text="@string/map_sel_range_seg_1"
+                tools:ignore="TextContrastCheck" />
 
             <EditText
                 android:id="@+id/range_w_text"
@@ -86,14 +95,17 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="0.5"
                 android:imeOptions="actionNext"
+                android:importantForAutofill="no"
                 android:inputType="number"
                 android:nextFocusForward="@id/range_h_text"
-                android:text="@{selection==null ? null : Integer.toString(selection.right - selection.left)}" />
+                android:text="@{selection==null ? null : Integer.toString(selection.right - selection.left)}"
+                tools:ignore="LabelFor,SpeakableTextPresentCheck,VisualLintTextFieldSize" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/map_sel_range_seg_2" />
+                android:text="@string/map_sel_range_seg_2"
+                tools:ignore="TextContrastCheck" />
 
             <EditText
                 android:id="@+id/range_h_text"
@@ -102,8 +114,10 @@
                 android:layout_weight="0.5"
                 android:imeActionId="233"
                 android:imeOptions="actionGo"
+                android:importantForAutofill="no"
                 android:inputType="number"
-                android:text="@{selection==null ? null : Integer.toString(selection.bottom - selection.top)}" />
+                android:text="@{selection==null ? null : Integer.toString(selection.bottom - selection.top)}"
+                tools:ignore="LabelFor,SpeakableTextPresentCheck,VisualLintTextFieldSize" />
 
             <Button
                 android:id="@+id/apply_button"
@@ -118,7 +132,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/map_sel_menu_op"
-            android:textColor="@color/color_float_grey" />
+            tools:ignore="TextContrastCheck" />
 
         <GridLayout
             android:layout_width="match_parent"
@@ -133,7 +147,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start"
-                android:text="@string/map_edit_func_lampshade" />
+                android:text="@string/map_edit_func_lampshade"
+                tools:ignore="TextContrastCheck" />
 
             <TextView
                 android:id="@+id/func_snr"
@@ -141,7 +156,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:text="@string/map_edit_func_snr" />
+                android:text="@string/map_edit_func_snr"
+                tools:ignore="TextContrastCheck" />
 
             <TextView
                 android:id="@+id/func_dchunk"
@@ -149,7 +165,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start"
-                android:text="@string/map_edit_func_dchunk" />
+                android:text="@string/map_edit_func_dchunk"
+                tools:ignore="TextContrastCheck" />
 
             <TextView
                 android:id="@+id/func_chbiome"
@@ -157,7 +174,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:text="@string/map_edit_func_chbiome" />
+                android:text="@string/map_edit_func_chbiome"
+                tools:ignore="TextContrastCheck" />
 
             <TextView
                 android:id="@+id/func_picer"
@@ -165,7 +183,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start"
-                android:text="@string/map_edit_func_picer" />
+                android:text="@string/map_edit_func_picer"
+                tools:ignore="TextContrastCheck" />
 
         </GridLayout>
 
@@ -173,7 +192,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/map_sel_warn_backup"
-            android:textColor="@color/color_float_grey" />
+            tools:ignore="TextContrastCheck" />
 
     </LinearLayout>
 

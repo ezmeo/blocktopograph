@@ -1,14 +1,14 @@
-//TODO add a TOC
+# Contributors
 
-# Original author
+## Original author
 
-*Proto Lambda*\(Link removed as he asked to\)
+*Proto Lambda* (Link removed as he asked to)
 
-# Maintainer(s)
+## Maintainers
 
 Order by joined date.
 
-*Proto Lambda*\(Link removed as he asked to\) (Inactive & Do Not Disturb)
+*Proto Lambda* (Link removed as he asked to) (Inactive & Do Not Disturb)
 
 [@MithrilMania](https://github.com/MithrilMania) (Half Active)
 
@@ -16,11 +16,11 @@ Order by joined date.
 
 [@rukiroki](https://github.com/rukiroki) (Active)
 
-# Main contributors
+## Main contributors
 
 Order by joined date.
 
-*Proto Lambda*\(Link removed as he asked to\)
+*Proto Lambda* (Link removed as he asked to)
 
 [@MithrilMania](https://github.com/MithrilMania)
 
@@ -30,7 +30,7 @@ Order by joined date.
 
 [@rukiroki](https://github.com/rukiroki)
 
-# Contributors
+## Other Contributors
 
 Order by joined date.
 
@@ -38,8 +38,10 @@ Order by joined date.
 
 [@Manuel](https://github.com/LordJunior) for Brazilian Portuguese translation.
 
+*Tcbdxh* for ? (commit 1d7de3e7fe203f0c6587d9f07c95a2fc5bedbdd5)
+
 *ScrapperBox25* for Indonesian translation.
 
-*Tcbdxh*
+[@Max-RM](https://github.com/Max-RM) for Russian translation.
 
 And many others.

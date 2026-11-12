@@ -20,12 +20,12 @@ import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
 
 import com.litl.leveldb.DB;
-import com.mithrilmania.blocktopograph.block.ListingBlock;
+import com.mithrilmania.blocktopograph.minecraft.block.ListingBlock;
 import com.mithrilmania.blocktopograph.databinding.ActivityCreateWorldBinding;
 import com.mithrilmania.blocktopograph.flat.EditFlatFragment;
 import com.mithrilmania.blocktopograph.flat.FlatLayers;
 import com.mithrilmania.blocktopograph.flat.Layer;
-import com.mithrilmania.blocktopograph.map.Biome;
+import com.mithrilmania.blocktopograph.minecraft.Biome;
 import com.mithrilmania.blocktopograph.nbt.InventoryHolder;
 import com.mithrilmania.blocktopograph.nbt.ItemTag;
 import com.mithrilmania.blocktopograph.nbt.Keys;

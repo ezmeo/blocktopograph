@@ -153,10 +153,10 @@ public class BackupActivity extends AppCompatActivity implements CompoundButton.
     private static class MeowAdapter extends RecyclerView.Adapter<MeowAdapter.MeowHolder> {
 
         @NonNull
-        private Consumer<Backup> mRestorer;
+        private final Consumer<Backup> mRestorer;
 
         @NonNull
-        private Consumer<Backup> mDeleter;
+        private final Consumer<Backup> mDeleter;
 
         @Nullable
         private Backup[] data;
@@ -193,7 +193,7 @@ public class BackupActivity extends AppCompatActivity implements CompoundButton.
         private class MeowHolder extends RecyclerView.ViewHolder {
 
             @NonNull
-            private ItemBackupBinding mBinding;
+            private final ItemBackupBinding mBinding;
 
             MeowHolder(@NonNull ItemBackupBinding binding) {
                 super(binding.getRoot());

@@ -11,26 +11,29 @@
         android:id="@+id/icon"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/size_large"
+        android:layout_marginStart="@dimen/size_small"
+        android:contentDescription="@string/int_tag"
         app:srcCompat="@drawable/ic_tag_int"
-        android:layout_marginStart="@dimen/size_small"/>
+        tools:ignore="ImageContrastCheck" />
 
     <TextView
         android:id="@+id/tag_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/margin_start_small"
-        android:layout_marginLeft="10dp"
         android:textSize="@dimen/text_midium"
-        tools:text="Tag name here" />
+        tools:text="Tag name here"
+        tools:ignore="VisualLintSystemUi" />
 
     <EditText
         android:id="@+id/intField"
         android:layout_width="188dp"
         android:layout_height="40dp"
         android:layout_marginStart="10dp"
-        android:layout_marginLeft="10dp"
-        android:textSize="@dimen/text_small"
         android:ems="6"
-        android:inputType="numberSigned" />
+        android:importantForAutofill="no"
+        android:inputType="numberSigned"
+        android:textSize="@dimen/text_small"
+        tools:ignore="LabelFor,VisualLintSystemUi,SpeakableTextPresentCheck" />
 
 </LinearLayout>

@@ -17,20 +17,20 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="x: "
-            android:layout_marginLeft="10dp"
-            tools:ignore="HardcodedText" />
+            tools:ignore="HardcodedText,VisualLintSystemUi" />
 
         <EditText
-            android:layout_centerVertical="true"
+            android:id="@+id/x_input"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
-            android:inputType="numberSigned"
-            android:ems="10"
-            android:id="@+id/x_input"
             android:layout_marginLeft="10dp"
             android:layout_toRightOf="@+id/x_label"
-            tools:ignore="RtlHardcoded" />
+            android:ems="10"
+            android:importantForAutofill="no"
+            android:inputType="numberSigned"
+            tools:ignore="LabelFor,RtlHardcoded,SpeakableTextPresentCheck,VisualLintSystemUi" />
     </RelativeLayout>
 
     <RelativeLayout
@@ -45,20 +45,20 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="z: "
-            android:layout_marginLeft="10dp"
             tools:ignore="HardcodedText" />
 
         <EditText
-            android:layout_centerVertical="true"
+            android:id="@+id/z_input"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
-            android:inputType="numberSigned"
-            android:ems="10"
-            android:id="@+id/z_input"
             android:layout_marginLeft="10dp"
             android:layout_toRightOf="@+id/z_label"
-            tools:ignore="RtlHardcoded" />
+            android:ems="10"
+            android:importantForAutofill="no"
+            android:inputType="numberSigned"
+            tools:ignore="LabelFor,RtlHardcoded,SpeakableTextPresentCheck" />
     </RelativeLayout>
 
 

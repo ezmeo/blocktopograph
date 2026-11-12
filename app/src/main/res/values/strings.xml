@@ -26,16 +26,16 @@
         Then choose a marker icon and a Y-coordinate.
         And then check if you can find it here!</string>
 
-    <string name="app_about">"\n        This app is created by <b>Protol Lambda</b> (Link removed as he asked to),\n        contributed by<a href="https://github.com/MithrilMania">@MithrilMania</a>,<a href="https://github.com/flagmaggot">@flagmaggot</a>,<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>,<a href="https://github.com/MiemieMethod">@MiemieMethod</a>,<a href="https://github.com/LordJunior">@Manuel</a>,<a href="https://github.com/rukiroki">@rukiroki</a>ScrapperBox25, Tcbdxh and many others as well.\n\n\n        <a href="https://github.com/rukiroki/blocktopograph/releases/latest">Download</a> on Github.\n\n\n        Current active github repository:\n        <a href="https://github.com/rukiroki/blocktopograph">github.com/rukiroki/blocktopograph</a>\n        Feel free to star or fork, help with the project or simply add your own language support.\n        <b>Your github contribution is welcomed!</b>\n        More information (including the roadmap, changelog and help-information) can be found at <a href="https://github.com/rukiroki/blocktopograph">Github</a>:\n\n        \n\n        Please make a backup of all your loved MCPE worlds in case of data-corruption!\n\n        NOTE: Minecraft might not load a whole world because of a single corrupt chunk of NBT!\n\n        \n\n            This app is built and tested for MCPE 1.26.x 1.9.x, 1.8.x, 1.7.x, 1.6.x, 1.5.x, 1.4.x, 1.2.x, 1.1.x, 1.0.x, 0.16.x, 0.15.x, and 0.14.x\n\n            Older MCPE versions are not supported.\n\n        \n\n        \n\n        <i>Disclaimer</i>\n\n        <b>This app is not affiliated with Minecraft, Mojang AB or Microsoft.</b>\n\n        This is not an official but a fan made app.\n\n        Minecraft is a trademark of Mojang AB.\n\n        Please note:\n\n            &#8226; NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG.\n\n            &#8226; THE APP IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND.\n\n        \n\n        \n\n        <i>Used libraries</i>\n\n        &#8226; <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n\n        &#8226; <a href="https://github.com/mithrilmania/TileView">\n                    Tileview, fork by mithrilmania</a> \n\n        &#8226; <a href="https://github.com/Mojang/leveldb-mcpe">leveldb-mcpe</a> \n\n            with <a href="https://github.com/mithrilmania/android-leveldb">\n                    android-leveldb, fork by mithrilmania</a> \n\n\n        "</string>
+    <string name="app_about">"\n        This app is created by <b>Proto Lambda</b> (Link removed as he asked to),\n        contributed by<a href="https://github.com/MithrilMania">@MithrilMania</a>,<a href="https://github.com/flagmaggot">@flagmaggot</a>,<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>,<a href="https://github.com/MiemieMethod">@MiemieMethod</a>,<a href="https://github.com/LordJunior">@Manuel</a>,<a href="https://github.com/rukiroki">@rukiroki</a>ScrapperBox25, Tcbdxh and many others as well.\n\n\n        <a href="https://github.com/ezmeo/blocktopograph/releases/latest">Download</a> on GitHub.\n\n\n        Current active GitHub repository:\n        <a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>\n        Feel free to star or fork, help with the project or simply add your own language support.\n        <b>Your GitHub contribution is welcomed!</b>\n        More information (including the roadmap, changelog and help-information) can be found at <a href="https://github.com/ezmeo/blocktopograph">Github</a>:\n\n        \n\n        Please make a backup of all your loved MCPE worlds in case of data-corruption!\n\n        NOTE: Minecraft might not load a whole world because of a single corrupt chunk of NBT!\n\n        \n\n            This app is built and tested for MCPE 0.14.x ~ 26.7x;\n\n            Older MCPE versions are not supported.\n\n        \n\n        \n\n        <i>Disclaimer</i>\n\n        <b>This app is not affiliated with Minecraft, Mojang AB or Microsoft.</b>\n\n        This is not an official but a fan made app.\n\n        Minecraft is a trademark of Mojang AB.\n\n        Please note:\n\n            • NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG.\n\n            • THE APP IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND.\n\n        \n\n        \n\n        <i>Used libraries</i>\n\n        • <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n\n        • <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">\n                    Tileview, fork by mithrilmania</a> \n\n        • <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \n\n            with <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">\n                    android-leveldb, fork by mithrilmania</a> \n\n\n        "</string>
 
-    <string name="app_help">The help documentation for this application: Not yet ready.\nYou can check the <a href="https://github.com/rukiroki/blocktopograph">README</a> on Github.\nor\nChat on <a href="https://discord.gg/3FYYfdYUBE">Discord</a></string>
+    <string name="app_help">The help documentation for this application: Not yet ready.\nYou can check the <a href="https://github.com/ezmeo/blocktopograph">README</a> on Github.</string>
 
     <string name="app_changelog" formatted="false">
         Version: <xliff:g example="0.0.1" id="version">%1$s</xliff:g>
         <![CDATA[<br/><br/>
-        Full changelog can be found at (out of date):
-        <a href="http://blocktopograph.protolambda.com/changelog">
-            blocktopograph.protolambda.com/changelog
+        Full changelog can be found at:
+        <a href="https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md">
+            https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md
         </a>]]>
     </string>
 
@@ -47,8 +47,8 @@
     <string name="create_marker_info">
         Marker icons:\n
         &#8226; default_marker, blue_marker, green_marker, red_marker \n
-        &#8226; Entity data-names (case sensitive) \n
-        &#8226; Block data-names (case sensitive) \n
+        &#8226; Entity data-names (case-sensitive) \n
+        &#8226; Block data-names (case-sensitive) \n
     </string>
 
     <!-- New as of *The Translation Update* -->
@@ -125,7 +125,7 @@
         Created and saved new NBT chunk data!</string>
     <string name="failed_to_create_or_save_chunk_NBT_data">
         Error: failed to create/save the new NBT chunk data.</string>
-    <string name="full_date_format" translatable="false">dd/MM/yyyy hh:mm a</string>
+    <string name="full_date_format">dd/MM/yyyy hh:mm a</string>
     <string name="error_could_not_open_world_details_lost_track_world">
         Error: could not open world details; lost track of world.</string>
     <string name="error_could_not_open_world">Error: could not open world.</string>
@@ -216,7 +216,6 @@
     <string name="singleplayer_nbt">Singleplayer NBT</string>
     <string name="multiplayer_nbt">Multiplayer NBT</string>
     <string name="world_nbt">World NBT</string>
-    <string name="overworld">Overworld</string>
     <string name="satellite">Satellite</string>
     <string name="cave">Cave</string>
     <string name="slime_chunks">Slime-chunks</string>
@@ -225,9 +224,7 @@
     <string name="foliage_color">Foliage color</string>
     <string name="x_ray">X-Ray</string>
     <string name="light">Light</string>
-    <string name="nether">Nether</string>
     <string name="map">Map</string>
-    <string name="the_end">The End</string>
     <string name="map_options">Map options</string>
     <string name="toggle_grid">Toggle grid</string>
     <string name="toggle_entity_markers">Toggle markers/Entity</string>
@@ -274,10 +271,10 @@
     <string name="create_world_version">Version:</string>
     <string name="create_world_layers">Layers:</string>
     <string name="error_general">Unknown Error.</string>
-    <string name="general_please_wait">Please wait...</string>
+    <string name="general_please_wait">Please wait…</string>
     <string name="edit_layer_amount">Amount:</string>
     <string name="edit_layer_amount_constrait">The total number of all layers should be at least 0 and at most %1$d.</string>
-    <string name="edit_flat_add_layer_title">Add a layer...</string>
+    <string name="edit_flat_add_layer_title">Add a layer…</string>
     <string name="edit_flat_edit_layer_title">Edit</string>
     <string name="pick_block_title">Pick a block</string>
     <string name="edit_flat_help">
@@ -298,7 +295,7 @@
         -->\n§rCreated by<!--
         -->\n§3Blocktopograph<!--
         -->\n<!--
-        -->\n§1Get from Github or Discord<!--
+        -->\n§1Get from GitHub or Bilibili<!--
         -->\n§5and create your<!--
         -->\n§5own customized world!<!--
         -->\n<!--
@@ -307,13 +304,13 @@
     --></string>
     <string name="create_world_book_recipe_header">World recipe:\n</string>
     <string name="create_world_book_recipe_format" translatable="false">§r%1$dx §b%2$s\n</string>
-    <string name="create_world_book_recipe_many">"  §r..And more"</string>
+    <string name="create_world_book_recipe_many">"  §r… And more"</string>
     <string name="create_world_extra_file_name">"by_Blocktopograph.txt"</string>
     <string name="create_world_extra_file_text"><!--         -->Welcome~ Meow~<!--         --> The world was created by Blocktopograph,<!--         -->
-        an Minecraft world editor and terrain viewer.<!--         --> Get from Github and create your own customized world!<!--     --></string>
+        a Minecraft world editor and terrain viewer.<!--         --> Get from GitHub and create your own customized world!<!--     --></string>
     <string name="locator_page_player">Players</string>
     <string name="player_position_desc">At (%1$d, %2$d, %3$d) of %4$s</string>
-    <string name="gps_advanced_locator">Advanced Locator...</string>
+    <string name="gps_advanced_locator">Advanced Locator…</string>
     <string name="locator_page_marker">Markers</string>
     <string name="locator_page_coor">Coordinate</string>
     <string name="gps_picer">Get full picture\nof world</string>
@@ -351,7 +348,7 @@
     <string name="map_sel_error_size_one">Width and height shall be at least 1.</string>
     <string name="map_sel_menu_op">Operations</string>
     <string name="map_edit_func_lampshade">Lampshade Torches</string>
-    <string name="map_edit_lampshade_note">This would add glass shades to torches in selected area. Worlds of Minecraft Bedrock 1.4.x or higher are supported. We advice you to back up your world before any modification in Blocktopograph.</string>
+    <string name="map_edit_lampshade_note">This would add glass shades to torches in selected area. Worlds of Minecraft Bedrock 1.4.x or higher are supported. We advise you to back up your world before any modification in Blocktopograph.</string>
     <string name="map_edit_snr_find_in">Find in</string>
     <string name="map_edit_snr_bg">Background</string>
     <string name="map_edit_snr_fg">Foreground</string>
@@ -364,7 +361,7 @@
     <string name="map_edit_snr_and_long">Foreground and background</string>
     <string name="map_edit_func_snr">Find &amp; Replace</string>
     <string name="map_edit_snr_ignore_subtype">Ignore sub-types</string>
-    <string name="map_edit_snr_help_background">Simple find and replace can be done ignoring background slot. Since Minecraft BE 1.4.x, background slots are used to store water coexisting with other blocks, however they can be used to place any block. For advanced map makers you can really make good use of the feature.</string>
+    <string name="map_edit_snr_help_background">Simple find and replace can be done ignoring background slot. Since Minecraft BE 1.4.x, background slots are used to store water coexisting with other blocks, however they can be used to place any block. For advanced mapmakers you can really make good use of the feature.</string>
     <string name="map_sel_warn_backup">ALWAYS MAKE A BACKUP BEFORE PROCEED!</string>
     <string name="create_world_biome_id">Biome:</string>
     <string name="create_world_biome_hint">Numeric ID of biome, 21 by default</string>
@@ -378,8 +375,8 @@
     <string name="map_smart_notice_too_many_markers_message">There\'re too many markers on your screen, e.g. mobs. You can turn them off by clicking \"toggle markers\" in the slide drawer, or set a marker filter.</string>
     <string name="map_uioption_open_drawer">Open drawer</string>
     <string name="general_got_it">Got it</string>
-    <string name="privacy_promo_title" translatable="false">Privacy Policy</string>
-    <string name="privacy_promo_text" translatable="false"><!--
+    <string name="privacy_promo_title">Privacy Policy</string>
+    <string name="privacy_promo_text"><!--
         -->Hello friend,\n\n<!--
         -->For a better experience, while using our Service, I may require you to provide us with <!--
         -->certain information, including but not limited to general information about your opened <!--
@@ -395,8 +392,8 @@
         -->at <a href="https://sites.google.com/view/rbq2012-blocktopograph-privacy"><!--
         -->Blocktopograph Privacy Policy</a><!--
      --></string>
-    <string name="privacy_promo_accept_btn" translatable="false">Accept></string>
-    <string name="privacy_promo_reject_btn" translatable="false">Quit</string>
+    <string name="privacy_promo_accept_btn">Accept></string>
+    <string name="privacy_promo_reject_btn">Quit</string>
     <string name="biome_pick_title">Pick A Biome</string>
     <string name="map_edit_func_chbiome">Change Biome</string>
     <string name="map_edit_chbiome_for">For</string>
@@ -410,11 +407,11 @@
     <string name="map_picer_selection_too_large">Selection Too Large</string>
     <string name="map_picer_selection_too_large_detail">Your selected area is too large:(%3$dx%4$d). Width and height should both be within %1$d blocks, and the area should be within %2$d block²s.</string>
     <string name="map_edit_func_picer">Generate Picture</string>
-    <string name="picer_preview_generating">Generating Preview...</string>
+    <string name="picer_preview_generating">Generating Preview…</string>
     <string name="map_locator_player_pos_unknown">Position unknown</string>
     <string name="map_dblclick_notice">Tap screen twice to open the drawer.</string>
-    <string name="some_thing_went_wrong">Something Went Wrong...</string>
-    <string name="unsatisfied_link_error_explain">Sorry, something went wrong so that you would not be able to use this app. In brief, a magic part of the app is missing. \\nHave you received the app (apk file) from some one else that has previously installed the app? Then the app was optimized for that person\'s device only, even though you have the same model of device it will not work. Try uninstall and reinstall from Google Play Store may solve it. You can also download full version of the app from GitHub or other sources. In this case you may also need to remove this version of the app. Sorry for the inconvenience but this is definitely caused by your bad habit of not downloading from the right place.\\nIf it\'s not the situation then we have no idea.</string>
+    <string name="some_thing_went_wrong">Something Went Wrong…</string>
+    <string name="unsatisfied_link_error_explain">Sorry, something went wrong so that you would not be able to use this app. In brief, a magic part of the app is missing. \\nHave you received the app (apk file) from someone else that has previously installed the app? Then the app was optimized for that person\'s device only, even though you have the same model of device it will not work. Try to uninstall and reinstall from Google Play Store may solve it. You can also download full version of the app from GitHub or other sources. In this case you may also need to remove this version of the app. Sorry for the inconvenience but this is definitely caused by your bad habit of not downloading from the right place.\\nIf it\'s not the situation then we have no idea.</string>
     <string name="close">Close</string>
     <string name="backup_amp_restore"><![CDATA[Backup & Restore]]></string>
     <string name="create_new_backup">Create new backup</string>
@@ -432,7 +429,7 @@
     <string name="general_delete">Delete</string>
     <string name="backup_delete_caption">Deleting Backup</string>
     <string name="backup_delete_warn">You are deleting the backup. Make sure you picked the right one.</string>
-    <string name="auto_backup_caption">Auto Backup In Progress...</string>
+    <string name="auto_backup_caption">Auto Backup In Progress…</string>
     <string name="auto_backup_name">[Auto]</string>
     <string name="world_name_broken">Broken World</string>
     <string name="world_mark_international">[MCPE]</string>
@@ -460,7 +457,7 @@
     <string name="block">Block</string>
     <string name="height">Height</string>
     <string name="db_occupied">This world is occupied by other programs.</string>
-    <string name="picer_progress_copying">Copying, wait...</string>
+    <string name="picer_progress_copying">Copying, wait…</string>
     <string name="tip_dont_edit_with_play">If you open this editor while playing the game, it will cause the game to fail to save and even result in the corruption of the save file. Please do not do this. If you insist on doing so, please back up the world before proceeding.</string>
     <string name="no_permission">No Permission</string>
     <string name="dont_show_again_btn">Don\'t show again</string>
@@ -470,7 +467,7 @@
     <string name="nbt_file_saved">Saved to \"Downloads\" directory.</string>
     <string name="warn_edit_biome">This function will forcibly downgrade the three-dimensional biomes involved to two-dimensional ones, which may overwrite some underground biomes such as lush caves, caverns, and dark domains. \nAre you sure you want to proceed?</string>
     <string name="add_world_list_directory">Add World List Directory</string>
-    <string name="remark_here">Remark here...</string>
+    <string name="remark_here">Remark here…</string>
     <string name="listpath_is_not_exist">Unable to read the path</string>
     <string name="open_auto_backup_page">Go to backup</string>
     <string name="add_world_list_directory_done">Path: %1$s\nRemark: %2$s</string>
@@ -493,4 +490,16 @@
     <string name="biome_null">Null</string>
     <string name="create_world_version_cave">1.18.0~latest</string>
     <string name="nbt_editor_cannot_different_tag_in_liat">This ListTag can only contain %1$s</string>
+    <string name="expand">Expand</string>
+    <string name="boolean_tag">Boolean Tag</string>
+    <string name="byte_tag">Byte Tag</string>
+    <string name="compound_tag">Compound Tag</string>
+    <string name="double_tag">Double Tag</string>
+    <string name="float_tag">Float Tag</string>
+    <string name="int_tag">Integer Tag</string>
+    <string name="list_tag">List Tag</string>
+    <string name="long_tag">Long Integer Tag</string>
+    <string name="short_tag">Short Integer Tag</string>
+    <string name="string_tag">String Tag</string>
+
 </resources>

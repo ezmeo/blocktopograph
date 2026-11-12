@@ -5,7 +5,7 @@ We would like you to help translate the app into your spoken language.
 Well, before we get started, you may want to learn a bit about the `xml` file format which our translation files use.
 You can just think it as an ordinary text file so you can skip the section if it bored you.
 
-# XML File Format
+## XML File Format
 
 To be simple, you are only supposed to translate texts between a `<string>` and `</string>` things. Suppose the English version is:
 
@@ -34,11 +34,11 @@ You may want an advanced text editor like [Notepad++](https://notepad-plus-plus.
 
 ## Confirm Existing Translation
 
-Right click [here](https://github.com/ezmeo/blocktopograph/tree/main/app/src/main/res) and open in new tab.
+[Right click here](https://github.com/ezmeo/blocktopograph/tree/main/app/src/main/res) and open in new tab.
 In the list of folders you can see folders with names like "values-[xx]" where [xx] would be language or locale code,
 e.g. "zh-rCN" for "Chinese Simplified (Mainland China)" and "ru" for "Russian". For a list of such thing, just google.
 If there is a folder for your language then within the folder there would be a `strings.xml` within,
-which is a translation file of your language. 
+which is a translation file of your language.
 
 If any translation should be improved,
 you can either :
@@ -63,4 +63,3 @@ Note that :
 2. Better clarify what language it is in, and if it's newly created.
 
 Ahh, no one will be looking at this, right?
-Maybe.

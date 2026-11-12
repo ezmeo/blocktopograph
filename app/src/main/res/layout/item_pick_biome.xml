@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
 
         <variable
             name="biome"
-            type="com.mithrilmania.blocktopograph.map.Biome" />
+            type="com.mithrilmania.blocktopograph.minecraft.Biome" />
 
     </data>
 
@@ -22,7 +23,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="3dp"
-            android:layout_marginLeft="3dp"
+            android:contentDescription="@string/biomes"
             app:srcCompat="@drawable/ic_action_map_b" />
 
         <TextView
@@ -30,7 +31,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1.0"
             android:maxLines="2"
-            biomeInfo="@{biome}" />
+            biomeInfo="@{biome}"
+            tools:ignore="VisualLintSystemUi" />
 <!--            android:text="@{biome==null ? null : biome.name+` (`+biome.id+`)`}" />-->
 
 

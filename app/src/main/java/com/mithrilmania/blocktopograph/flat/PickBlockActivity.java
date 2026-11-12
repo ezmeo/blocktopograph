@@ -17,7 +17,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.mithrilmania.blocktopograph.R;
-import com.mithrilmania.blocktopograph.block.ListingBlock;
+import com.mithrilmania.blocktopograph.minecraft.block.ListingBlock;
 import com.mithrilmania.blocktopograph.databinding.DialogPickBlockBinding;
 import com.mithrilmania.blocktopograph.databinding.ItemPickBlockBinding;
 import com.mithrilmania.blocktopograph.util.UiUtil;

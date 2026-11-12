@@ -30,7 +30,7 @@ import com.mithrilmania.blocktopograph.WorldActivity;
 import com.mithrilmania.blocktopograph.WorldData;
 import com.mithrilmania.blocktopograph.backup.WorldBackups;
 import com.mithrilmania.blocktopograph.databinding.WorlditemDetailBinding;
-import com.mithrilmania.blocktopograph.test.MainTestActivity;
+//import com.mithrilmania.blocktopograph.test.MainTestActivity;
 import com.mithrilmania.blocktopograph.util.IoUtil;
 import com.mithrilmania.blocktopograph.util.UiUtil;
 
@@ -528,12 +528,12 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
         int pos = mSequence.length - 1;
         System.arraycopy(mSequence, 1, mSequence, 0, pos);
         mSequence[pos] = code;
-        if (Arrays.equals(mSequence, SEQ_TEST)) {
-            startActivity(
-                    new Intent(getActivity(), MainTestActivity.class)
-                            .putExtra(World.ARG_WORLD_SERIALIZED, mWorld)
-            );
-        }
+//        if (Arrays.equals(mSequence, SEQ_TEST)) {
+//            startActivity(
+//                    new Intent(getActivity(), MainTestActivity.class)
+//                            .putExtra(World.ARG_WORLD_SERIALIZED, mWorld)
+//            );
+//        }
     }
 
     @SuppressLint("NonConstantResourceId")
@@ -549,7 +549,6 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
         else if (id == R.id.button_backup) {
             startActivity(new Intent(getActivity(), BackupActivity.class).putExtra(World.ARG_WORLD_SERIALIZED, mWorld));
         }
-        else throw new RuntimeException();
     }
 }
 

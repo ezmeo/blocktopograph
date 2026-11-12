@@ -751,7 +751,7 @@ public class EditorFragment extends Fragment {
             TextView tagName = tagView.findViewById(R.id.tag_name);
             tagName.setText(tag.getName());
 
-            if (layoutID== R.layout.tag_boolean_layout) {
+            if (layoutID == R.layout.tag_boolean_layout) {
                     final CheckBox checkBox = tagView.findViewById(R.id.checkBox);
                     final ByteTag byteTag = (ByteTag) tag;
                     checkBox.setChecked(byteTag.getValue() == (byte) 1);
@@ -935,7 +935,7 @@ public class EditorFragment extends Fragment {
                             stringTag.setValue(s.toString());
                         }
                     });
-                }else{throw new RuntimeException();}
+                }
 
 
 

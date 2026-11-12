@@ -1,5 +1,5 @@
 <div align="center">
-<h1>Blocktopograph</h1>
+# Blocktopograph
 
 <p>
 <a href="README_zh.md"><img src="https://img.shields.io/badge/%E7%BF%BB%E8%AF%91-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-blue?logo=googletranslate&logoColor=white" alt="翻译"></a>
@@ -8,13 +8,15 @@
 
 </div>
 
-By *Proto Lambda*\(Link removed, as he asked to\), [@MithrilMania](https://github.com/MithrilMania),
+By *Proto Lambda* (Link removed, as he asked to), [@MithrilMania](https://github.com/MithrilMania),
 [@flagmaggot](https://github.com/flagmaggot) [@oO0oO0oO0o0o00](https://github.com/oO0oO0oO0o0o00) [@rukiroki](https://github.com/rukiroki) and many other community contributors, including translation.  
 
 ## Introduction
+
 This application is a Minecraft Bedrock Edition save‑editor for Android.
 
 ### Main Features
+
 - Backup and restore saves.
 - View satellite maps, biome maps, height maps, perspective views, caves, etc., for any version (0.14 to present) of a save, including entity and block‑entity markers.
 - Replace selected blocks, delete chunks, change biomes, and more.
@@ -25,9 +27,10 @@ This application is a Minecraft Bedrock Edition save‑editor for Android.
 - And many more features.
 
 ## Roadmap
+
 - [x] Fully restore the original functionality to be compatible with the latest version.
 - [ ] Add entities, block entities, and the block list up to the latest version (26.7x).
-- [ ] Separate entities, block entities and block lists from hardcoded java enums.
+- [ ] Improve compatibility for custom blocks, items, entities, block entities, biomes, dimensions from addons.
 - [x] Provide multilingual support for the majority of resources.
 - [ ] Provide multilingual support for more resources.
 - [x] Fix some legacy bugs.
@@ -61,26 +64,47 @@ This application is a Minecraft Bedrock Edition save‑editor for Android.
 - [ ] Hardcoded Spawning Area (HSA) region and mob‑spawn point display.
 - [x] Screen (map) capture feature.
 
+- [ ] Easier mob-spawning.
+- [ ] Faster NBT editor
+- [ ] Easy cheats (give, kill, change game-mode)
+- [ ] Redstone support; maptype "redstone circuits", circuits importer
+- [ ] Minecart-track maptype, easy mapping of transportation
+- [ ] Realtime screen-overlay, if Minecraft releases the lock on the save folder when it does nothing.
+- [ ] World import (from .zip, dropbox maybe?)
+- [ ] World export (to .zip, dropbox maybe, other backup/share services?)
+- [ ] Terrain editing (Some basic copy/paste would be nice)
+- [ ] Flat terrain configurator (terrain layer settings)
+- [ ] Structure importer (import MCPC(java version) structures, when MCPE is more up-to-date with MCPC(java version))
+
+Suggestions are welcome!
+
 ## Download
+
 [>>> Download on GitHub Release <<<](https://github.com/ezmeo/blocktopograph/releases)
 
 ## Gallery
+
 ### Overworld satellite map.
+
 <img src="arts/scr_001.png" alt="screenshot" width="640"/>
 
 ### Height map.
+
 <img src="arts/scr_002.png" alt="screenshot" width="640"/>
 
 ### Nether map with markers and grid.
+
 <img src="arts/scr_003.png" alt="screenshot" width="640"/>
 
 ### Biome map.
+
 <img src="arts/scr_004.png" alt="screenshot" width="640"/>
 
 ## Build
 
-Clone project in Android Studio: `File -> New -> Project from Version Control -> Git`  
-Install missing SDK components. Android Studio would give you the auto-fix options.  
+Clone project in Android Studio: `File -> New -> Project from Version Control -> Git`
+
+Install missing SDK components. Android Studio would give you the auto-fix options.
 
 ## LICENSE
 
@@ -114,10 +138,11 @@ LICENSE-head:
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 ## Support
+
 For support, please open a [GitHub issue](https://github.com/ezmeo/blocktopograph/issues/new). We welcome bug reports, feature requests, and questions about using blocktopograph.
 
 ## Contributing
 
 Always welcome! Contribute to language support.
 
-[Help improve translation](translation.md).
+[Help improve translation](translation.md)

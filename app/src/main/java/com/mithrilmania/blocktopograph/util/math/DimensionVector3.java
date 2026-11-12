@@ -1,9 +1,12 @@
 package com.mithrilmania.blocktopograph.util.math;
 
-import com.mithrilmania.blocktopograph.map.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
+
+import java.io.Serial;
 
 public class DimensionVector3<T extends Number> extends Vector3<T> {
 
+    @Serial
     private static final long serialVersionUID = -3309069719341319245L;
 
     /**

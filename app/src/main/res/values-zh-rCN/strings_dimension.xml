@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dimension_overworld">主世界</string>
+    <string name="dimension_nether">下界</string>
+    <string name="dimension_the_end">末路之地</string>
+    <string name="dimension_unknown">未知维度</string>
+</resources>

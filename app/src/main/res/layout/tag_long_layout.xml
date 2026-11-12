@@ -11,6 +11,7 @@
         android:id="@+id/icon"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/size_large"
+        android:contentDescription="@string/long_tag"
         app:srcCompat="@drawable/ic_tag_long"
         android:layout_marginStart="@dimen/size_small"/>
 
@@ -19,18 +20,19 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/margin_start_small"
-        android:layout_marginLeft="10dp"
         android:textSize="@dimen/text_midium"
-        tools:text="Tag name here" />
+        tools:text="Tag name here"
+        tools:ignore="VisualLintSystemUi" />
 
     <EditText
         android:id="@+id/longField"
         android:layout_width="320dp"
         android:layout_height="40dp"
         android:layout_marginStart="10dp"
-        android:layout_marginLeft="10dp"
+        android:importantForAutofill="no"
         android:textSize="@dimen/text_small"
         android:ems="12"
-        android:inputType="numberSigned" />
+        android:inputType="numberSigned"
+        tools:ignore="LabelFor,VisualLintSystemUi" />
 
 </LinearLayout>

@@ -1,0 +1,122 @@
+{
+	
+	"texture_name": "atlas.items",
+	"texture_data": {
+		"compound": {
+			"textures": [
+				"textures/items/compounds/salt",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_yellow",
+				"textures/items/compounds/jar_black",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_light_grey",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_clear",
+				"textures/items/compounds/jar_black",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_brown",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_clear",
+				"textures/items/compounds/garbage",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/jar_blue",
+				"textures/items/compounds/jar_white",
+				"textures/items/compounds/beaker_blue",
+				"textures/items/compounds/glue",
+				"textures/items/compounds/beaker_white",
+				"textures/items/compounds/beaker_black",
+				"textures/items/compounds/beaker_white",
+				"textures/items/compounds/beaker_yellow",
+				"textures/items/compounds/beaker_white",
+				"textures/items/compounds/beaker_yellow",
+				"textures/items/compounds/beaker_black",
+				"textures/items/compounds/beaker_clear",
+				"textures/items/compounds/beaker_clear",
+				"textures/items/compounds/beaker_clear",
+				"textures/items/compounds/flask_blue"
+			]
+		},
+		"ice_bomb": {
+			"textures": "textures/items/ice_bomb"
+		},
+		"bleach": {
+			"textures": "textures/items/bleach"
+		},
+		"rapid_fertilizer": {
+			"textures": "textures/items/rapid_fertilizer"
+		},
+		"balloon": {
+			"textures": "textures/items/balloon"
+		},
+		"medicine": {
+			"textures": [
+				"textures/items/medicine_blindness",
+				"textures/items/medicine_nausea",
+				"textures/items/medicine_poison",
+				"textures/items/medicine_weakness"
+			]
+		},
+		"sparkler": {
+			"textures": [
+				"textures/items/sparkler_blue_off",
+				"textures/items/sparkler_green_off",
+				"textures/items/sparkler_orange_off",
+				"textures/items/sparkler_purple_off",
+				"textures/items/sparkler_red_off",
+				"textures/items/sparkler_blue",
+				"textures/items/sparkler_green",
+				"textures/items/sparkler_orange",
+				"textures/items/sparkler_purple",
+				"textures/items/sparkler_red"
+			]
+		},
+        
+        "blank_disc": {
+			"textures": "textures/items/blank_disc"
+		},
+		"track_disc": {
+			"textures": "textures/items/track_disc"
+		},
+		"track_disc_dyed": {
+			"textures": "textures/items/track_disc_dyed"
+		},
+		"pmp_closed_white": {
+			"textures": "textures/items/pmp_closed_white"
+		},
+		"pmp_closed_dyed": {
+			"textures": "textures/items/pmp_closed_dyed"
+		},
+		"pocket_jukebox_open_front": {
+			"textures": "textures/items/pmp_undyed_open_front"
+		},
+		"pocket_jukebox_open_back": {
+			"textures": "textures/items/pmp_undyed_open_back"
+		},
+		"pocket_jukebox": {
+			"textures": [
+				"textures/items/pmp_undyed",
+				"textures/items/pmp_undyed_open",
+				"textures/items/pmp_undyed_open_back",
+				"textures/items/pmp_undyed_open_front"
+			]
+		},
+		"pocket_jukebox_dyed": {
+			"textures": "textures/items/pmp_closed_dyed"
+		},
+		"pocket_jukebox_dyed_open_back": {
+			"textures": "textures/items/pmp_open_back"
+		},
+		"pocket_jukebox_dyed_open_front": {
+			"textures": "textures/items/pmp_open_front"
+		}
+	}
+}

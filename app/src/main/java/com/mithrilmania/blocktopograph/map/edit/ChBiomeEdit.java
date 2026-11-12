@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.mithrilmania.blocktopograph.chunk.Chunk;
-import com.mithrilmania.blocktopograph.map.Biome;
+import com.mithrilmania.blocktopograph.minecraft.Biome;
 
 
 public class ChBiomeEdit implements EditTarget.RandomAccessEdit {

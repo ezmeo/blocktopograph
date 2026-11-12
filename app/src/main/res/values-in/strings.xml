@@ -12,16 +12,16 @@
     <string name="no_sdcard_access">Tidak bisa membuka dunia, tidak ada akses baca / tulis di penyimpanan! Coba mulai ulang aplikasi dan terima permintaan izin baca / tulis.</string>
     <string name="no_custom_markers_title">Tidak ada spidol khusus!</string>
     <string name="no_custom_markers">Belum ada spidol khusus! \ n Anda dapat membuatnya dengan mengetuk tempat pada peta di mana Anda ingin penanda, lalu ketuk \ "Buat penanda khusus \". Kemudian pilih ikon penanda dan koordinat Y. Dan kemudian periksa apakah Anda dapat menemukannya di sini!</string>
-    <string name="app_about">Aplikasi ini dibuat oleh <b>Protol Lambda</b> (tautan dihapus karena permintaannya),  \ndibantu oleh  \n<a href="https://github.com/MithrilMania">@MithrilMania</a>,  \n<a href="https://github.com/flagmaggot">@flagmaggot</a>,  \n<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>,  \n<a href="https://github.com/MiemieMethod">@MiemieMethod</a>,  \n<a href="https://github.com/LordJunior">@Manuel</a>,  \n<a href="https://github.com/rukiroki">@rukiroki</a>,  \nScrapperBox25, Tcbdxh, dan banyak lainnya. \n\nUnduh di Github. \n\nRepository GitHub aktif saat ini:  \n<a href="https://github.com/rukiroki/blocktopograph">github.com/rukiroki/blocktopograph</a>  \nSilakan beri bintang atau fork, bantu proyek ini, atau sekadar tambahkan dukungan bahasa Anda sendiri.  \n<b>Kontribusi Anda di GitHub sangat disambut!</b>  \nInformasi lebih lanjut (termasuk roadmap, log perubahan, dan informasi bantuan) dapat ditemukan di <a href="https://github.com/rukiroki/blocktopograph">Github</a>: \n\n\nSilakan buat cadangan semua dunia MCPE kesayangan Anda jika terjadi kerusakan data! \nCATATAN: Minecraft mungkin tidak dapat memuat seluruh dunia karena satu chunk NBT yang rusak! \n\n\nAplikasi ini dibangun dan diuji untuk MCPE 1.26.x, 1.9.x, 1.8.x, 1.7.x, 1.6.x, 1.5.x, 1.4.x, 1.2.x, 1.1.x, 1.0.x, 0.16.x, 0.15.x, dan 0.14.x \nVersi MCPE yang lebih lama tidak didukung. \n\n\n\n\nPenafian \nAplikasi ini tidak terkait dengan Minecraft, Mojang AB, atau Microsoft. \nIni bukan aplikasi resmi, melainkan aplikasi yang dibuat oleh penggemar. \nMinecraft adalah merek dagang Mojang AB. \nHarap diperhatikan: \n• BUKAN PRODUK RESMI MINECRAFT. TIDAK DISETUJUI DARI ATAU BERBANDING DENGAN MOJANG. \nAPLIKASI DIBAGUNKAN \"SEBAGAIMANA ADANYA\", TANPA JAMINAN APA SAJA. \n\n\n\n\nPerpustakaan yang digunakan \n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n• <a href="https://github.com/mithrilmania/TileView">\nTileview, fork oleh mithrilmania</a> \n&#8226; <a href="https://github.com/Mojang/leveldb-mcpe">leveldb-mcpe</a> \ndengan <a href="https://github.com/mithrilmania/android-leveldb">\nandroid-leveldb, fork oleh mithrilmania</a></string>
-    <string name="app_help">Dokumentasi bantuan untuk aplikasi ini: Belum siap. Anda dapat memeriksa <a href="https://github.com/rukiroki/blocktopograph">README</a> di Github.\nAtau memberikan masukan masalah di <a href="https://discord.gg/3FYYfdYUBE">Discord</a></string>
-    <string name="app_changelog" formatted="false"> Versi:<ns0:g example="0.0.1" id="version">%1$s</ns0:g> &lt;br/&gt;&lt;br/&gt; Full changelog can be found at (out of date): &lt;a href="http://blocktopograph.protolambda.com/changelog"&gt; blocktopograph.protolambda.com/changelog &lt;/a&gt; </string>
+    <string name="app_about">Aplikasi ini dibuat oleh <b>Protol Lambda</b> (tautan dihapus karena permintaannya),  \ndibantu oleh  \n<a href="https://github.com/MithrilMania">@MithrilMania</a>,  \n<a href="https://github.com/flagmaggot">@flagmaggot</a>,  \n<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>,  \n<a href="https://github.com/MiemieMethod">@MiemieMethod</a>,  \n<a href="https://github.com/LordJunior">@Manuel</a>,  \n<a href="https://github.com/rukiroki">@rukiroki</a>,  \nScrapperBox25, Tcbdxh, dan banyak lainnya. \n\nUnduh di Github. \n\nRepository GitHub aktif saat ini:  \n<a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>  \nSilakan beri bintang atau fork, bantu proyek ini, atau sekadar tambahkan dukungan bahasa Anda sendiri.  \n<b>Kontribusi Anda di GitHub sangat disambut!</b>  \nInformasi lebih lanjut (termasuk roadmap, log perubahan, dan informasi bantuan) dapat ditemukan di <a href="https://github.com/ezmeo/blocktopograph">Github</a>: \n\n\nSilakan buat cadangan semua dunia MCPE kesayangan Anda jika terjadi kerusakan data! \nCATATAN: Minecraft mungkin tidak dapat memuat seluruh dunia karena satu chunk NBT yang rusak! \n\n\nAplikasi ini dibangun dan diuji untuk MCPE 0.14.x ~ 26.7x \nVersi MCPE yang lebih lama tidak didukung. \n\n\n\n\nPenafian \nAplikasi ini tidak terkait dengan Minecraft, Mojang AB, atau Microsoft. \nIni bukan aplikasi resmi, melainkan aplikasi yang dibuat oleh penggemar. \nMinecraft adalah merek dagang Mojang AB. \nHarap diperhatikan: \n• BUKAN PRODUK RESMI MINECRAFT. TIDAK DISETUJUI DARI ATAU BERBANDING DENGAN MOJANG. \nAPLIKASI DIBAGUNKAN \"SEBAGAIMANA ADANYA\", TANPA JAMINAN APA SAJA. \n\n\n\n\nPerpustakaan yang digunakan \n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n• <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">\nTileview, fork oleh mithrilmania</a> \n• <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \ndengan <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">\nandroid-leveldb, fork oleh mithrilmania</a></string>
+    <string name="app_help">Dokumentasi bantuan untuk aplikasi ini: Belum siap. Anda dapat memeriksa <a href="https://github.com/ezmeo/blocktopograph">README</a> di Github.</string>
+    <string name="app_changelog" formatted="false"> Versi:<ns0:g example="0.0.1" id="version">%1$s</ns0:g> <br/><br/> Full changelog can be found at: <a href="https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md"> https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md </a> </string>
     <string name="world_seed_prefix">Benih dunia:</string>
-    <string name="map_water_mark" translatable="false">Blocktopograph</string>
+
     <string name="create_marker_info"> Ikon penanda: \ n • default_marker, blue_marker, green_marker, red_marker \ n • Nama data entitas (peka huruf besar kecil) \ n • Blok nama-data (peka huruf besar kecil) \ n</string>
     <string name="reloaded_world_list">Daftar dunia yang dimuat ulang.</string>
     <string name="could_not_find_worlds">Tidak dapat menemukan dunia apa pun!</string>
     <string name="no_read_write_access">Tidak ada akses baca / tulis ke dunia.</string>
-    <string name="storage_path_here">Jalur penyimpanan di sini ...</string>
+    <string name="storage_path_here">Jalur penyimpanan di sini …</string>
     <string name="open_world_custom_path">Buka dunia dengan jalur khusus</string>
     <string name="open">Buka</string>
     <string name="report_path_and_previous_search" formatted="false"> Jalanmu:<ns0:g example="/storage/emulated/0/games/com.mojang/minecraftWorlds/worldName" id="file_path">%1$s</ns0:g>\n \n Already searched for world folders in <ns0:g example="/storage/emulated/0/games/com.mojang/minecraftWorlds/" id="file_path">%2$s</ns0:g></string>
@@ -64,10 +64,10 @@
     <string name="failed_to_load_x" formatted="false"> Gagal untuk memuat<ns0:g example="some data" id="some_data">%1$s</ns0:g>. </string>
     <string name="nbt_editor">Editor NBT</string>
     <string name="data_does_not_exist_for_chunk_ask_if_create"> Jenis data ini belum ada untuk potongan ini. Perlu ada terlebih dahulu, apakah Anda ingin membuatnya?</string>
-    <string name="creating_and_saving_chunk_NBT_data"> Membuat dan menyimpan data chunk NBT baru ...</string>
+    <string name="creating_and_saving_chunk_NBT_data"> Membuat dan menyimpan data chunk NBT baru …</string>
     <string name="created_and_saved_chunk_NBT_data"> Membuat dan menyimpan data chunk NBT baru!</string>
     <string name="failed_to_create_or_save_chunk_NBT_data"> Kesalahan: gagal membuat / menyimpan data chunk NBT baru.</string>
-    <string name="full_date_format" translatable="false">dd/MM/yyyy hh:mm a</string>
+    <string name="full_date_format">dd/MM/yyyy hh:mm a</string>
     <string name="error_could_not_open_world_details_lost_track_world"> Kesalahan: tidak bisa membuka detail dunia; kehilangan jejak dunia.</string>
     <string name="error_could_not_open_world">Kesalahan: tidak bisa membuka dunia.</string>
     <string name="no_level_data_available">tidak ada data level yang tersedia</string>
@@ -77,7 +77,7 @@
     <string name="worldlist_detail_last_played">Putar terakhir:</string>
     <string name="worldlist_detail_world_seed">Benih dunia:</string>
     <string name="worldlist_detail_file_path">Jalur file:</string>
-    <string name="loading_world">Memuat dunia ...</string>
+    <string name="loading_world">Memuat dunia …</string>
     <string name="x_is_invalid" formatted="false"> \ "<ns0:g example="something" id="something_invalid">%1$s</ns0:g>\" is invalid!</string>
     <string name="edit_cancel">Membatalkan</string>
     <string name="edit_copy">Salinan</string>
@@ -91,7 +91,7 @@
     <string name="edit_root_remove_all">Hapus semua tag NBT</string>
     <string name="cannot_edit_root_NBT_tag">Tidak dapat mengedit tag NBT root.</string>
     <string name="root_NBT_options">Rooting opsi NBT</string>
-    <string name="hint_tag_name_here">Beri tag nama di sini ...</string>
+    <string name="hint_tag_name_here">Beri tag nama di sini …</string>
     <string name="create_nbt_tag">Buat tag NBT</string>
     <string name="create">Membuat</string>
     <string name="clipboard_is_empty">Papan klip kosong!</string>
@@ -121,7 +121,7 @@
     <string name="something_at_xyz_dim_float" formatted="false"> <ns0:g example="Steve" id="something_name">%1$s</ns0:g> (<ns0:g example="123.45" id="x_coordinate">%2$.1f</ns0:g>, <ns0:g example="42.122333" id="y_coordinate">%3$.1f</ns0:g>, <ns0:g example="-123.987" id="z_coordinate">%4$.1f</ns0:g>)</string>
     <string name="something_at_xyz_dim_int" formatted="false"> <ns0:g example="Steve" id="something_name">%1$s</ns0:g> at, (<ns0:g example="123.45" id="x_coordinate">%2$d</ns0:g>, <ns0:g example="42.122333" id="y_coordinate">%3$d</ns0:g>, <ns0:g example="-123.987" id="z_coordinate">%4$d</ns0:g>)</string>
     <string name="no_map_available">Tidak ada peta.</string>
-    <string name="searching_for_players">Mencari penanda ...</string>
+    <string name="searching_for_players">Mencari penanda …</string>
     <string name="failed_to_retrieve_player_data">Gagal mengambil data pemain.</string>
     <string name="go_to_player">Pergi ke pemain</string>
     <string name="go_loud">Pergi!</string>
@@ -129,14 +129,13 @@
     <string name="teleported_player_to_xyz_dimension">Teleport pemain ke:</string>
     <string name="marker_is_not_removable">Marker ini tidak dimaksudkan untuk dihapus!</string>
     <string name="sub_chunk">Sub-chunk</string>
-    <string name="choose_subchunk">Pilih sub-chunk (0 ...):</string>
+    <string name="choose_subchunk">Pilih sub-chunk (0 …):</string>
     <string name="filter_entity_markers">Memfilter tanda entitas</string>
     <string name="show_map">Tampilkan peta</string>
     <string name="select_world">Pilih dunia</string>
     <string name="singleplayer_nbt">Singleplayer NBT</string>
     <string name="multiplayer_nbt">Multiplayer NBT</string>
     <string name="world_nbt">NBT dunia</string>
-    <string name="overworld">Overworld</string>
     <string name="satellite">Satelit</string>
     <string name="cave">Gua</string>
     <string name="slime_chunks">Potongan lendir</string>
@@ -145,9 +144,7 @@
     <string name="foliage_color">Warna dedaunan</string>
     <string name="x_ray">Sinar-X</string>
     <string name="light">Cahaya</string>
-    <string name="nether">Rendah</string>
     <string name="map">Peta</string>
-    <string name="the_end">Tamat</string>
     <string name="map_options">Opsi peta</string>
     <string name="toggle_grid">Matikan kisi</string>
     <string name="toggle_entity_markers">Saklar Penanda Entitas</string>
@@ -181,10 +178,10 @@
     <string name="create_world_version">Versi:</string>
     <string name="create_world_layers">Lapisan:</string>
     <string name="error_general">Kesalahan yang tidak diketahui.</string>
-    <string name="general_please_wait">Tunggu sebentar...</string>
+    <string name="general_please_wait">Tunggu sebentar…</string>
     <string name="edit_layer_amount">Jumlah:</string>
     <string name="edit_layer_amount_constrait">Jumlah dari semua lapisan harus paling sedikit 0 dan paling banyak %1$d.</string>
-    <string name="edit_flat_add_layer_title">Tambahkan lapisan ...</string>
+    <string name="edit_flat_add_layer_title">Tambahkan lapisan …</string>
     <string name="edit_flat_edit_layer_title">Edit</string>
     <string name="pick_block_title">Pilih satu blok</string>
     <string name="edit_flat_help"> "1. Seret ikon blokir untuk mengurutkan. \ N" "2. Klik item apa saja untuk diedit. \ N" "3. Klik tombol \" Tambah \ "untuk menambahkan layer. \ N" "4. Geser ke kiri untuk menghapus. " "."</string>
@@ -194,15 +191,15 @@
     <string name="create_need_restart">Setelah membuat, dunia akan muncul di Minecraft setelah memulai kembali gim.</string>
     <string name="title_test_page">Halaman Uji</string>
     <string name="create_world_book_title">Meow ~</string>
-    <string name="create_world_book_page_0">" n§cSelamat Datang ~ Meow ~  n§rDiciptakan oleh  n§3Blocktopograph  n  n§1Dapatkan dari Github atau Discord  n§5dan buat  n§5dan buat duniamu yang disesuaikan !   n   n§rWorld dihasilkan di   n§d %1$s "</string>
+    <string name="create_world_book_page_0">"\n§cSelamat Datang ~ Meow ~ \n§rDiciptakan oleh \n§3Blocktopograph \n \n§1Dapatkan dari GitHub atau Bilibili\n§5dan buat \n§5dan buat duniamu yang disesuaikan !  \n  \n§rWorld dihasilkan di  \n§d %1$s "</string>
     <string name="create_world_book_recipe_header">Resep dunia: \ n</string>
-    <string name="create_world_book_recipe_format" translatable="false">§r%1$dx §b%2$s\n</string>
+
     <string name="create_world_book_recipe_many">"§R..Dan lainnya"</string>
     <string name="create_world_extra_file_name">"by_Blocktopograph.txt"</string>
     <string name="create_world_extra_file_text">"Selamat datang ~ Meow ~" "\ nDunia diciptakan oleh Blocktopograph," "\ editor dunia Minecraft dan penampil medan."</string>
     <string name="locator_page_player">Pemain</string>
     <string name="player_position_desc">Di (%1$d, %2$d, %3$d) dari %4$s</string>
-    <string name="gps_advanced_locator">Pencari Lokasi Lanjut ...</string>
+    <string name="gps_advanced_locator">Pencari Lokasi Lanjut …</string>
     <string name="locator_page_marker">Spidol</string>
     <string name="locator_page_coor">Koordinat</string>
     <string name="gps_picer">Dapatkan gambar lengkap dari dunia</string>
@@ -267,10 +264,6 @@
     <string name="map_smart_notice_too_many_markers_message">Terlalu banyak spidol di layar Anda, mis. massa. Anda dapat mematikannya dengan mengklik \ "toggle marker \" di laci slide, atau atur filter marker.</string>
     <string name="map_uioption_open_drawer">Laci terbuka</string>
     <string name="general_got_it">Oke</string>
-    <string name="privacy_promo_title" translatable="false">Privacy Policy</string>
-    <string name="privacy_promo_text" translatable="false">Hello friend,\n\nFor a better experience, while using our Service, I may require you to provide us with certain information, including but not limited to general information about your opened Minecraft worlds, including versions, seeds; and device/OS related statistics collected by Firebase automatically, which might be (indirectly) personally identifiable, technically.\n\nLink to privacy policy of third party service providers used by the app:\n<a href="https://www.google.com/policies/privacy/">Google Play Services</a>\n<a href="https://firebase.google.com/policies/analytics">Firebase Analytics</a>\n<a href="http://try.crashlytics.com/terms/privacy-policy.pdf">Crashlytics</a>\n\nAll collected data would only be processed on secured services provided by those publicly trusted providers online.\n\nFull privacy policy is available at <a href="https://sites.google.com/view/rbq2012-blocktopograph-privacy">Blocktopograph Privacy Policy</a></string>
-    <string name="privacy_promo_accept_btn" translatable="false">Accept&gt;</string>
-    <string name="privacy_promo_reject_btn" translatable="false">Quit</string>
     <string name="biome_pick_title">Pilih A Biome</string>
     <string name="map_edit_func_chbiome">Ubah Bioma</string>
     <string name="map_edit_chbiome_for">Untuk</string>
@@ -284,7 +277,7 @@
     <string name="map_picer_selection_too_large">Seleksi Terlalu Besar</string>
     <string name="map_picer_selection_too_large_detail">Area yang Anda pilih terlalu besar:(%3$dx%4$d). Lebar dan tinggi harus dalam %1$d blok, dan area harus dalam %2$d blok²s.</string>
     <string name="map_edit_func_picer">Hasilkan Gambar</string>
-    <string name="picer_preview_generating">Membuat Pratinjau ...</string>
+    <string name="picer_preview_generating">Membuat Pratinjau …</string>
     <string name="map_locator_player_pos_unknown">Posisi tidak diketahui</string>
     <string name="toggle_tile_entity_markers">Sakelar tanda entitas blok</string>
     <string name="filter_tile_entity_markers">Penyaringan tanda entitas blok</string>
@@ -310,7 +303,7 @@
     <string name="block">kotak</string>
     <string name="height">ketinggian</string>
     <string name="db_occupied">Dunia ini diduduki oleh program lain.</string>
-    <string name="picer_progress_copying">Menyalin, tunggu...</string>
+    <string name="picer_progress_copying">Menyalin, tunggu…</string>
     <string name="tip_dont_edit_with_play">Jika Anda membuka editor ini saat bermain game, hal itu akan menyebabkan game gagal disimpan dan bahkan dapat mengakibatkan kerusakan pada file penyimpanan. Mohon jangan melakukan ini. Jika Anda tetap ingin melakukannya, harap buat cadangan dunia sebelum melanjutkan.</string>
     <string name="no_permission">Tidak ada izin</string>
     <string name="dont_show_again_btn">Jangan tampil lagi</string>
@@ -320,7 +313,7 @@
     <string name="nbt_file_saved">Disimpan ke direktori \"Downloads\".</string>
     <string name="warn_edit_biome">Fungsi ini akan memaksa menurunkan tingkat bioma tiga dimensi yang terlibat menjadi dua dimensi, yang mungkin menimpa beberapa bioma bawah tanah seperti gua rimbun, cavern, dan domain gelap. \nApakah Anda yakin ingin melanjutkan?</string>
     <string name="add_world_list_directory">Tambah Direktori Daftar Dunia</string>
-    <string name="remark_here">Catatan di sini...</string>
+    <string name="remark_here">Catatan di sini…</string>
     <string name="listpath_is_not_exist">Tidak dapat membaca jalur</string>
     <string name="open_auto_backup_page">Pergi ke cadangan</string>
     <string name="add_world_list_directory_done">Jalur: %1$s\nCatatan: %2$s</string>

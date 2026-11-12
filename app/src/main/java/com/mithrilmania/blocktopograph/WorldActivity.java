@@ -3,7 +3,6 @@ package com.mithrilmania.blocktopograph;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -12,17 +11,21 @@ import android.text.Editable;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import androidx.core.view.GravityCompat;
+import androidx.core.view.ViewCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.FragmentManager;
@@ -30,12 +33,11 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
-import com.litl.leveldb.Iterator;
 import com.mithrilmania.blocktopograph.chunk.NBTChunkData;
 import com.mithrilmania.blocktopograph.databinding.ActivityWorldBinding;
-import com.mithrilmania.blocktopograph.map.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
 import com.mithrilmania.blocktopograph.map.MapFragment;
-import com.mithrilmania.blocktopograph.map.TileEntity;
+import com.mithrilmania.blocktopograph.minecraft.TileEntity;
 import com.mithrilmania.blocktopograph.map.marker.AbstractMarker;
 import com.mithrilmania.blocktopograph.map.renderer.MapType;
 import com.mithrilmania.blocktopograph.nbt.EditableNBT;
@@ -43,20 +45,18 @@ import com.mithrilmania.blocktopograph.nbt.EditorFragmentNew;
 import com.mithrilmania.blocktopograph.nbt.convert.DataConverter;
 import com.mithrilmania.blocktopograph.nbt.convert.LevelDataConverter;
 import com.mithrilmania.blocktopograph.nbt.convert.NBTConstants;
-import com.mithrilmania.blocktopograph.nbt.tags.ByteTag;
 import com.mithrilmania.blocktopograph.nbt.tags.CompoundTag;
 import com.mithrilmania.blocktopograph.nbt.tags.LongTag;
 import com.mithrilmania.blocktopograph.nbt.tags.Tag;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class WorldActivity extends AppCompatActivity
         implements NavigationView.OnNavigationItemSelectedListener, WorldActivityInterface {
@@ -91,9 +91,15 @@ public class WorldActivity extends AppCompatActivity
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             getWindow().getDecorView().setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        }
+        else {
+            WindowInsetsController controller = getWindow().getInsetsController();
+            assert controller != null;
+            controller.hide(WindowInsets.Type.navigationBars());
+            controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
         }
         // immersive fullscreen for Android Kitkat and higher
 //        if (hasFocus && Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
@@ -257,6 +263,13 @@ public class WorldActivity extends AppCompatActivity
         TileEntity.loadIcons(getAssets());
 
         Log.d(this, "World activity created");
+
+        onBackInvoked(true,new Runnable(){
+            @Override
+            public void run() {
+                ExitWarningDialog();
+            }
+        });
     }
 
 
@@ -295,7 +308,8 @@ public class WorldActivity extends AppCompatActivity
         try {
             this.world.pause();
         } catch (WorldData.WorldDBException e) {
-            e.printStackTrace();
+            //e.printStackTrace();
+            Log.e(this, Objects.requireNonNull(e.getMessage()));
         }
 
         Log.d(this, "World activity paused");
@@ -315,8 +329,16 @@ public class WorldActivity extends AppCompatActivity
         Log.d(this, "World activity destroyed...");
     }
 
-    @Override
-    public void onBackPressed() {
+    public void onBackInvoked(Boolean isEnabled, final Runnable callback) {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(isEnabled) {
+            @Override
+            public void handleOnBackPressed() {
+                callback.run();
+            }
+        });
+    }
+
+    public void ExitWarningDialog() {
         DrawerLayout drawer = mBinding.drawerLayout;
         assert drawer != null;
         if (drawer.isDrawerOpen(GravityCompat.START)) {
@@ -364,7 +386,6 @@ public class WorldActivity extends AppCompatActivity
         }
     }
 
-    @SuppressWarnings("StatementWithEmptyBody")
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         // Handle navigation view item clicks here.

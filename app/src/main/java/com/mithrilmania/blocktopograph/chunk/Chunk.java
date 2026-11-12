@@ -1,18 +1,15 @@
 package com.mithrilmania.blocktopograph.chunk;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import com.mithrilmania.blocktopograph.Log;
-import com.mithrilmania.blocktopograph.World;
 import com.mithrilmania.blocktopograph.WorldData;
-import com.mithrilmania.blocktopograph.block.Block;
-import com.mithrilmania.blocktopograph.block.KnownBlockRepr;
-import com.mithrilmania.blocktopograph.map.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.block.Block;
+import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.Dimension;
 
 import java.io.IOException;
 import java.lang.ref.WeakReference;
-import java.util.Arrays;
 import java.util.List;
 
 public abstract class Chunk {

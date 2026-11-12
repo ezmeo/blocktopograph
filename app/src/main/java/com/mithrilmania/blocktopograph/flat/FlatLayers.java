@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.mithrilmania.blocktopograph.Log;
 import com.mithrilmania.blocktopograph.R;
-import com.mithrilmania.blocktopograph.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
 
 import org.json.JSONArray;
 import org.json.JSONException;

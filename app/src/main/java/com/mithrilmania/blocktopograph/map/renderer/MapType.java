@@ -52,7 +52,7 @@ public enum MapType implements DetailLevelManager.LevelType {
     END_BIOME(new BiomeRenderer()),
 
     END_BLOCK_LIGHT(new BlockLightRenderer());
-
+    // TODO THE SIFT MAPS
     //REDSTONE //TODO redstone circuit mapping
     //TRAFFIC //TODO traffic mapping (land = green, water = blue, gravel/stone/etc. = gray, rails = yellow)
 
