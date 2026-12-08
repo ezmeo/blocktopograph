@@ -44,7 +44,6 @@ import com.mithrilmania.blocktopograph.nbt.tags.Tag;
 import com.unnamed.b.atv.model.TreeNode;
 import com.unnamed.b.atv.view.AndroidTreeView;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -68,7 +67,7 @@ public class EditorFragment extends Fragment {
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 
 
@@ -164,40 +163,7 @@ public class EditorFragment extends Fragment {
                                                 linearLayout.addView(spinner);
 
                                                 //wrap layout in alert
-                                                AlertDialog.Builder alert = new AlertDialog.Builder(activity);
-                                                alert.setTitle(R.string.create_nbt_tag);
-                                                alert.setView(linearLayout);
-
-                                                //alert can create a new tag
-                                                alert.setPositiveButton(R.string.create, new DialogInterface.OnClickListener() {
-                                                    public void onClick(DialogInterface dialog, int whichButton) {
-
-                                                        //new tag name
-                                                        Editable newNameEditable = nameText.getText();
-                                                        String newName = (newNameEditable == null || newNameEditable.toString().equals("")) ? null : newNameEditable.toString();
-
-                                                        //new tag type
-                                                        int spinnerIndex = spinner.getSelectedItemPosition();
-                                                        NBTConstants.NBTType nbtType = NBTConstants.NBTType.editorOptions_asType[spinnerIndex];
-
-                                                        //create new tag
-                                                        Tag newTag = NBTConstants.NBTType.newInstance(newName, nbtType);
-
-                                                        //add tag to nbt
-                                                        nbt.addRootTag(newTag);
-                                                        tree.addNode(node, new TreeNode(new ChainTag(null, newTag)).setViewHolder(new NBTNodeHolder(nbt, activity)));
-
-                                                        nbt.setModified();
-
-                                                    }
-                                                });
-
-                                                //or alert is cancelled
-                                                alert.setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener() {
-                                                    public void onClick(DialogInterface dialog, int whichButton) {
-                                                        Log.d(this, "NBT tag creation cancelled");
-                                                    }
-                                                });
+                                                AlertDialog.Builder alert = wrapLayoutInAlert(linearLayout, nameText, spinner);
 
                                                 alert.show();
 
@@ -223,24 +189,20 @@ public class EditorFragment extends Fragment {
                                                 alert.setTitle(R.string.confirm_delete_all_nbt_tags);
 
                                                 //alert can create a new tag
-                                                alert.setPositiveButton(R.string.delete_loud, new DialogInterface.OnClickListener() {
+                                                alert.setPositiveButton(R.string.delete_loud, (dialog2, whichButton) -> {
 
-                                                    public void onClick(DialogInterface dialog, int whichButton) {
-
-                                                        List<TreeNode> children = new ArrayList<>(node.getChildren());
-                                                        //new tag name
-                                                        for (TreeNode child : children) {
-                                                            tree.removeNode(child);
-                                                            Object childValue = child.getValue();
-                                                            if (childValue instanceof ChainTag)
-                                                                nbt.removeRootTag(((ChainTag) childValue).self);
-                                                        }
-                                                        nbt.setModified();
+                                                    List<TreeNode> children = new ArrayList<>(node.getChildren());
+                                                    //new tag name
+                                                    for (TreeNode child : children) {
+                                                        tree.removeNode(child);
+                                                        Object childValue = child.getValue();
+                                                        if (childValue instanceof ChainTag)
+                                                            nbt.removeRootTag(((ChainTag) childValue).self);
                                                     }
-
+                                                    nbt.setModified();
                                                 });
 
-                                                //or alert is cancelled
+                                                //or alert is canceled
                                                 alert.setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener() {
                                                     public void onClick(DialogInterface dialog, int whichButton) {
                                                         Log.d(this, "NBT tag creation cancelled");
@@ -258,6 +220,43 @@ public class EditorFragment extends Fragment {
                                     } catch (Exception e) {
                                         showMsg(R.string.failed_to_do_NBT_change);
                                     }
+                                }
+
+                                @NonNull
+                                private AlertDialog.Builder wrapLayoutInAlert(LinearLayout linearLayout, EditText nameText, Spinner spinner) {
+                                    AlertDialog.Builder alert = new AlertDialog.Builder(activity);
+                                    alert.setTitle(R.string.create_nbt_tag);
+                                    alert.setView(linearLayout);
+
+                                    //alert can create a new tag
+                                    alert.setPositiveButton(R.string.create, (dialog1, whichButton) -> {
+
+                                        //new tag name
+                                        Editable newNameEditable = nameText.getText();
+                                        String newName = (newNameEditable == null || newNameEditable.toString().isEmpty()) ? null : newNameEditable.toString();
+
+                                        //new tag type
+                                        int spinnerIndex = spinner.getSelectedItemPosition();
+                                        NBTConstants.NBTType nbtType = NBTConstants.NBTType.editorOptions_asType[spinnerIndex];
+
+                                        //create new tag
+                                        Tag newTag = NBTConstants.NBTType.newInstance(newName, nbtType);
+
+                                        //add tag to nbt
+                                        nbt.addRootTag(newTag);
+                                        tree.addNode(node, new TreeNode(new ChainTag(null, newTag)).setViewHolder(new NBTNodeHolder(nbt, activity)));
+
+                                        nbt.setModified();
+
+                                    });
+
+                                    //or alert is canceled
+                                    alert.setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener() {
+                                        public void onClick(DialogInterface dialog, int whichButton) {
+                                            Log.d(this, "NBT tag creation cancelled");
+                                        }
+                                    });
+                                    return alert;
                                 }
 
                             });
@@ -278,7 +277,6 @@ public class EditorFragment extends Fragment {
                                     Toast.makeText(activity, msg, Toast.LENGTH_LONG).show();
                                 }
 
-                                @SuppressWarnings("unchecked")
                                 public void onClick(DialogInterface dialog, int which) {
                                     try {
                                         NBTEditOption editOption = NBTEditOption.values()[which];
@@ -425,25 +423,23 @@ public class EditorFragment extends Fragment {
 
                                                 alert.setView(edittext);
 
-                                                alert.setPositiveButton(R.string.rename, new DialogInterface.OnClickListener() {
-                                                    public void onClick(DialogInterface dialog, int whichButton) {
-                                                        Editable newNameEditable = edittext.getText();
-                                                        String newName = (newNameEditable == null || newNameEditable.toString().equals("")) ? null : newNameEditable.toString();
+                                                alert.setPositiveButton(R.string.rename, (dialog3, whichButton) -> {
+                                                    Editable newNameEditable = edittext.getText();
+                                                    String newName = (newNameEditable == null || newNameEditable.toString().isEmpty()) ? null : newNameEditable.toString();
 
-                                                        if (parent instanceof CompoundTag
-                                                                && checkKeyCollision(newName, ((CompoundTag) parent).getValue())) {
-                                                            showMsg(R.string.error_parent_already_contains_child_with_same_key);
-                                                            return;
-                                                        }
-
-                                                        self.setName(newName);
-
-                                                        //refresh view with new TreeNode
-                                                        tree.addNode(node.getParent(), new TreeNode(new ChainTag(parent, self)).setViewHolder(new NBTNodeHolder(nbt, activity)));
-                                                        tree.removeNode(node);
-
-                                                        nbt.setModified();
+                                                    if (parent instanceof CompoundTag
+                                                            && checkKeyCollision(newName, ((CompoundTag) parent).getValue())) {
+                                                        showMsg(R.string.error_parent_already_contains_child_with_same_key);
+                                                        return;
                                                     }
+
+                                                    self.setName(newName);
+
+                                                    //refresh view with new TreeNode
+                                                    tree.addNode(node.getParent(), new TreeNode(new ChainTag(parent, self)).setViewHolder(new NBTNodeHolder(nbt, activity)));
+                                                    tree.removeNode(node);
+
+                                                    nbt.setModified();
                                                 });
 
                                                 alert.setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener() {
@@ -488,51 +484,49 @@ public class EditorFragment extends Fragment {
                                                         alert.setView(linearLayout);
 
                                                         //alert can create a new tag
-                                                        alert.setPositiveButton(R.string.create, new DialogInterface.OnClickListener() {
-                                                            public void onClick(DialogInterface dialog, int whichButton) {
+                                                        alert.setPositiveButton(R.string.create, (dialog4, whichButton) -> {
 
-                                                                //new tag name
-                                                                Editable newNameEditable = nameText.getText();
-                                                                String newName = (newNameEditable == null || newNameEditable.toString().equals("")) ? null : newNameEditable.toString();
+                                                            //new tag name
+                                                            Editable newNameEditable = nameText.getText();
+                                                            String newName = (newNameEditable == null || newNameEditable.toString().isEmpty()) ? null : newNameEditable.toString();
 
-                                                                //new tag type
-                                                                int spinnerIndex = spinner.getSelectedItemPosition();
-                                                                NBTConstants.NBTType nbtType = NBTConstants.NBTType.editorOptions_asType[spinnerIndex];
+                                                            //new tag type
+                                                            int spinnerIndex = spinner.getSelectedItemPosition();
+                                                            NBTConstants.NBTType nbtType = NBTConstants.NBTType.editorOptions_asType[spinnerIndex];
 
 
-                                                                ArrayList<Tag> content;
-                                                                if (self instanceof CompoundTag) {
+                                                            ArrayList<Tag> content;
+                                                            if (self instanceof CompoundTag) {
 
-                                                                    content = ((CompoundTag) self).getValue();
+                                                                content = ((CompoundTag) self).getValue();
 
-                                                                    if (checkKeyCollision(newName, content)) {
-                                                                        showMsg(R.string.error_key_already_exists_in_compound);
-                                                                        return;
-                                                                    }
-                                                                } else if (self instanceof ListTag) {
-                                                                    content = ((ListTag) self).getValue();
-                                                                } else return;//WTF?
-
-                                                                if (content == null) {
-                                                                    content = new ArrayList<>();
-                                                                    self.setValue(content);
+                                                                if (checkKeyCollision(newName, content)) {
+                                                                    showMsg(R.string.error_key_already_exists_in_compound);
+                                                                    return;
                                                                 }
+                                                            } else if (self instanceof ListTag) {
+                                                                content = ((ListTag) self).getValue();
+                                                            } else return;//WTF?
 
-                                                                //create new tag
-                                                                Tag newTag = NBTConstants.NBTType.newInstance(newName, nbtType);
-
-                                                                //add tag to nbt
-                                                                if (newTag != null) {
-                                                                    content.add(newTag);
-                                                                    tree.addNode(node, new TreeNode(new ChainTag(self, newTag)).setViewHolder(new NBTNodeHolder(nbt, activity)));
-
-                                                                    nbt.setModified();
-                                                                }
-
+                                                            if (content == null) {
+                                                                content = new ArrayList<>();
+                                                                self.setValue(content);
                                                             }
+
+                                                            //create new tag
+                                                            Tag newTag = NBTConstants.NBTType.newInstance(newName, nbtType);
+
+                                                            //add tag to nbt
+                                                            if (newTag != null) {
+                                                                content.add(newTag);
+                                                                tree.addNode(node, new TreeNode(new ChainTag(self, newTag)).setViewHolder(new NBTNodeHolder(nbt, activity)));
+
+                                                                nbt.setModified();
+                                                            }
+
                                                         });
 
-                                                        //or alert is cancelled
+                                                        //or alert is canceled
                                                         alert.setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener() {
                                                             public void onClick(DialogInterface dialog, int whichButton) {
                                                                 Log.d(this, "NBT tag creation cancelled");
@@ -576,57 +570,49 @@ public class EditorFragment extends Fragment {
 
         FloatingActionButton fabSaveNBT = rootView.findViewById(R.id.fab_save_nbt);
         assert fabSaveNBT != null;
-        fabSaveNBT.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(final View view) {
+        fabSaveNBT.setOnClickListener(view -> {
 //                if (!nbt.isModified()) {
 //                    Snackbar.make(view, R.string.no_data_changed_nothing_to_save, Snackbar.LENGTH_LONG)
 //                            .setAction("Action", null).show();
 //                } else {
 //                }
-                    new AlertDialog.Builder(activity)
-                            .setTitle(R.string.nbt_editor)
+            new AlertDialog.Builder(activity)
+                    .setTitle(R.string.nbt_editor)
 //                            .setMessage(R.string.confirm_nbt_editor_changes)
-                            .setMessage(R.string.choose_nbt_editor_save_type)
+                    .setMessage(R.string.choose_nbt_editor_save_type)
 
-                            .setIcon(R.drawable.ic_action_save_b)
-                            .setNeutralButton(R.string.nbt_editor_export_to_file,
-                                    new DialogInterface.OnClickListener() {
-                                        @Override
-                                        public void onClick(DialogInterface dialog, int whichButton) {
-                                            Snackbar.make(view, "Exporting NBT data...", Snackbar.LENGTH_LONG)
-                                                    .setAction("Action", null).show();
-                                            nbt.saveToFile();
-                                        }
-                                    })
+                    .setIcon(R.drawable.ic_action_save_b)
+                    .setNeutralButton(R.string.nbt_editor_export_to_file,
+                            (dialog, whichButton) -> {
+                                Snackbar.make(view, "Exporting NBT data...", Snackbar.LENGTH_LONG)
+                                        .setAction("Action", null).show();
+                                nbt.saveToFile();
+                            })
 
-                            .setPositiveButton(R.string.nbt_editor_save_to_original_position,
-                                    new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int whichButton) {
-                                            if (!nbt.isModified()) {
-                                                Snackbar.make(view, R.string.no_data_changed_nothing_to_save, Snackbar.LENGTH_LONG)
-                                                        .setAction("Action", null).show();
-                                            }else{
-                                                Snackbar.make(view, "Saving NBT data...", Snackbar.LENGTH_LONG)
-                                                        .setAction("Action", null).show();
-                                                if (nbt.save()) {
-                                                    //nbt is not "modified" anymore, in respect to the new saved data
-                                                    nbt.modified = false;
+                    .setPositiveButton(R.string.nbt_editor_save_to_original_position,
+                            (dialog, whichButton) -> {
+                                if (!nbt.isModified()) {
+                                    Snackbar.make(view, R.string.no_data_changed_nothing_to_save, Snackbar.LENGTH_LONG)
+                                            .setAction("Action", null).show();
+                                } else {
+                                    Snackbar.make(view, "Saving NBT data...", Snackbar.LENGTH_LONG)
+                                            .setAction("Action", null).show();
+                                    if (nbt.save()) {
+                                        //nbt is not "modified" anymore, in respect to the new saved data
+                                        nbt.modified = false;
 
-                                                    Snackbar.make(view, "Saved NBT data!", Snackbar.LENGTH_LONG)
-                                                            .setAction("Action", null).show();
-                                                    Log.logFirebaseEvent(activity, Log.CustomFirebaseEvent.NBT_EDITOR_SAVE);
-                                                } else {
-                                                    Snackbar.make(view, "Error: failed to save the NBT data.", Snackbar.LENGTH_LONG)
-                                                            .setAction("Action", null).show();
-                                                }
-                                            }
+                                        Snackbar.make(view, "Saved NBT data!", Snackbar.LENGTH_LONG)
+                                                .setAction("Action", null).show();
+                                        Log.logFirebaseEvent(activity, Log.CustomFirebaseEvent.NBT_EDITOR_SAVE);
+                                    } else {
+                                        Snackbar.make(view, "Error: failed to save the NBT data.", Snackbar.LENGTH_LONG)
+                                                .setAction("Action", null).show();
+                                    }
+                                }
 
-                                        }
-                                    })
-                            .setNegativeButton(android.R.string.no, null).show();
+                            })
+                    .setNegativeButton(android.R.string.no, null).show();
 
-            }
         });
 
         return rootView;
@@ -752,191 +738,190 @@ public class EditorFragment extends Fragment {
             tagName.setText(tag.getName());
 
             if (layoutID == R.layout.tag_boolean_layout) {
-                    final CheckBox checkBox = tagView.findViewById(R.id.checkBox);
-                    final ByteTag byteTag = (ByteTag) tag;
-                    checkBox.setChecked(byteTag.getValue() == (byte) 1);
-                    checkBox.setOnCheckedChangeListener(new CheckBox.OnCheckedChangeListener() {
-                        /**
-                         * Called when the checked state of a compound button has changed.
-                         *
-                         * @param buttonView The compound button view whose state has changed.
-                         * @param isChecked  The new checked state of buttonView.
-                         */
-                        @Override
-                        public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                            byteTag.setValue(isChecked ? (byte) 1 : (byte) 0);
+                final CheckBox checkBox = tagView.findViewById(R.id.checkBox);
+                final ByteTag byteTag = (ByteTag) tag;
+                checkBox.setChecked(byteTag.getValue() == (byte) 1);
+                checkBox.setOnCheckedChangeListener(new CheckBox.OnCheckedChangeListener() {
+                    /**
+                     * Called when the checked state of a compound button has changed.
+                     *
+                     * @param buttonView The compound button view whose state has changed.
+                     * @param isChecked  The new checked state of buttonView.
+                     */
+                    @Override
+                    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                        byteTag.setValue(isChecked ? (byte) 1 : (byte) 0);
+                        nbt.setModified();
+                    }
+                });
+            } else if (layoutID == R.layout.tag_byte_layout) {
+                final EditText editText = tagView.findViewById(R.id.byteField);
+                final ByteTag byteTag = (ByteTag) tag;
+                //parse the byte as an unsigned byte
+                editText.setText("" + (((int) byteTag.getValue()) & 0xFF));
+                editText.addTextChangedListener(new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            int value = Integer.parseInt(sValue);
+                            if (value < 0 || value > 0xff)
+                                throw new NumberFormatException("No unsigned byte.");
+                            byteTag.setValue((byte) value);
                             nbt.setModified();
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
                         }
-                    });
-                }else if (layoutID == R.layout.tag_byte_layout) {
-                    final EditText editText = tagView.findViewById(R.id.byteField);
-                    final ByteTag byteTag = (ByteTag) tag;
-                    //parse the byte as an unsigned byte
-                    editText.setText("" + (((int) byteTag.getValue()) & 0xFF));
-                    editText.addTextChangedListener(new TextWatcher() {
-                        @Override
-                        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                        }
+                    }
+                });
+            } else if (layoutID == R.layout.tag_short_layout) {
+                final EditText editText = tagView.findViewById(R.id.shortField);
+                final ShortTag shortTag = (ShortTag) tag;
+                editText.setText(shortTag.getValue().toString());
+                editText.addTextChangedListener(new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
 
-                        @Override
-                        public void onTextChanged(CharSequence s, int start, int before, int count) {
-                        }
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
 
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                int value = Integer.parseInt(sValue);
-                                if (value < 0 || value > 0xff)
-                                    throw new NumberFormatException("No unsigned byte.");
-                                byteTag.setValue((byte) value);
-                                nbt.setModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    });
-                }else if (layoutID == R.layout.tag_short_layout) {
-                    final EditText editText = tagView.findViewById(R.id.shortField);
-                    final ShortTag shortTag = (ShortTag) tag;
-                    editText.setText(shortTag.getValue().toString());
-                    editText.addTextChangedListener(new TextWatcher() {
-                        @Override
-                        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                        }
-
-                        @Override
-                        public void onTextChanged(CharSequence s, int start, int before, int count) {
-                        }
-
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                shortTag.setValue(Short.valueOf(sValue));
-                                nbt.setModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    });
-                }else if (layoutID == R.layout.tag_int_layout) {
-                    final EditText editText = tagView.findViewById(R.id.intField);
-                    final IntTag intTag = (IntTag) tag;
-                    editText.setText(intTag.getValue().toString());
-                    editText.addTextChangedListener(new TextWatcher() {
-                        @Override
-                        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                        }
-
-                        @Override
-                        public void onTextChanged(CharSequence s, int start, int before, int count) {
-                        }
-
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                intTag.setValue(Integer.valueOf(sValue));
-                                nbt.setModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    });
-                }else if (layoutID == R.layout.tag_long_layout) {
-                    final EditText editText = tagView.findViewById(R.id.longField);
-                    final LongTag longTag = (LongTag) tag;
-                    editText.setText(longTag.getValue().toString());
-                    editText.addTextChangedListener(new TextWatcher() {
-                        @Override
-                        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                        }
-
-                        @Override
-                        public void onTextChanged(CharSequence s, int start, int before, int count) {
-                        }
-
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                longTag.setValue(Long.valueOf(sValue));
-                                nbt.setModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    });
-                }else if (layoutID == R.layout.tag_float_layout) {
-                    final EditText editText = tagView.findViewById(R.id.floatField);
-                    final FloatTag floatTag = (FloatTag) tag;
-                    editText.setText(floatTag.getValue().toString());
-                    editText.addTextChangedListener(new TextWatcher() {
-                        @Override
-                        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                        }
-
-                        @Override
-                        public void onTextChanged(CharSequence s, int start, int before, int count) {
-                        }
-
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                floatTag.setValue(Float.valueOf(sValue));
-                                nbt.setModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    });
-                }else if (layoutID == R.layout.tag_double_layout) {
-                    final EditText editText = tagView.findViewById(R.id.doubleField);
-                    final DoubleTag doubleTag = (DoubleTag) tag;
-                    editText.setText(doubleTag.getValue().toString());
-                    editText.addTextChangedListener(new TextWatcher() {
-                        @Override
-                        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                        }
-
-                        @Override
-                        public void onTextChanged(CharSequence s, int start, int before, int count) {
-                        }
-
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                doubleTag.setValue(Double.valueOf(sValue));
-                                nbt.setModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    });
-                }else if (layoutID == R.layout.tag_string_layout) {
-                    final EditText editText = tagView.findViewById(R.id.stringField);
-                    final StringTag stringTag = (StringTag) tag;
-                    editText.setText(stringTag.getValue());
-                    editText.addTextChangedListener(new TextWatcher() {
-                        @Override
-                        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                        }
-
-                        @Override
-                        public void onTextChanged(CharSequence s, int start, int before, int count) {
-                        }
-
-                        @Override
-                        public void afterTextChanged(Editable s) {
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            shortTag.setValue(Short.valueOf(sValue));
                             nbt.setModified();
-                            stringTag.setValue(s.toString());
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
                         }
-                    });
-                }
+                    }
+                });
+            } else if (layoutID == R.layout.tag_int_layout) {
+                final EditText editText = tagView.findViewById(R.id.intField);
+                final IntTag intTag = (IntTag) tag;
+                editText.setText(intTag.getValue().toString());
+                editText.addTextChangedListener(new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
 
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            intTag.setValue(Integer.valueOf(sValue));
+                            nbt.setModified();
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
+                        }
+                    }
+                });
+            } else if (layoutID == R.layout.tag_long_layout) {
+                final EditText editText = tagView.findViewById(R.id.longField);
+                final LongTag longTag = (LongTag) tag;
+                editText.setText(longTag.getValue().toString());
+                editText.addTextChangedListener(new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            longTag.setValue(Long.valueOf(sValue));
+                            nbt.setModified();
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
+                        }
+                    }
+                });
+            } else if (layoutID == R.layout.tag_float_layout) {
+                final EditText editText = tagView.findViewById(R.id.floatField);
+                final FloatTag floatTag = (FloatTag) tag;
+                editText.setText(floatTag.getValue().toString());
+                editText.addTextChangedListener(new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            floatTag.setValue(Float.valueOf(sValue));
+                            nbt.setModified();
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
+                        }
+                    }
+                });
+            } else if (layoutID == R.layout.tag_double_layout) {
+                final EditText editText = tagView.findViewById(R.id.doubleField);
+                final DoubleTag doubleTag = (DoubleTag) tag;
+                editText.setText(doubleTag.getValue().toString());
+                editText.addTextChangedListener(new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            doubleTag.setValue(Double.valueOf(sValue));
+                            nbt.setModified();
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(context.getString(R.string.x_is_invalid), sValue));
+                        }
+                    }
+                });
+            } else if (layoutID == R.layout.tag_string_layout) {
+                final EditText editText = tagView.findViewById(R.id.stringField);
+                final StringTag stringTag = (StringTag) tag;
+                editText.setText(stringTag.getValue());
+                editText.addTextChangedListener(new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        nbt.setModified();
+                        stringTag.setValue(s.toString());
+                    }
+                });
+            }
 
 
             return tagView;

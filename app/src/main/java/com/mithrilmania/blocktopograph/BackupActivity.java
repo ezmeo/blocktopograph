@@ -1,8 +1,9 @@
 package com.mithrilmania.blocktopograph;
 
-import android.annotation.SuppressLint;
-import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -24,6 +25,9 @@ import com.mithrilmania.blocktopograph.util.Consumer;
 import com.mithrilmania.blocktopograph.util.UiUtil;
 
 import java.util.Date;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 
 public class BackupActivity extends AppCompatActivity implements CompoundButton.OnCheckedChangeListener {
 
@@ -33,13 +37,23 @@ public class BackupActivity extends AppCompatActivity implements CompoundButton.
 
     private MeowAdapter mBackupsListAdapter;
 
+    private final ExecutorService executor_service = Executors.newFixedThreadPool(2);
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         mBinding = DataBindingUtil.setContentView(this, R.layout.activity_backup);
-        World world = (World) (savedInstanceState == null
-                ? getIntent().getSerializableExtra(World.ARG_WORLD_SERIALIZED)
-                : savedInstanceState.getSerializable(World.ARG_WORLD_SERIALIZED));
+        World world;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            world = savedInstanceState == null
+                    ? getIntent().getSerializableExtra(World.ARG_WORLD_SERIALIZED, World.class)
+                    : savedInstanceState.getSerializable(World.ARG_WORLD_SERIALIZED, World.class);
+        } else {
+            world = (World) (savedInstanceState == null
+                    ? getIntent().getSerializableExtra(World.ARG_WORLD_SERIALIZED)
+                    : savedInstanceState.getSerializable(World.ARG_WORLD_SERIALIZED));
+        }
+
         if (world == null) {
             finish();
             return;
@@ -57,34 +71,68 @@ public class BackupActivity extends AppCompatActivity implements CompoundButton.
         resetList();
     }
 
-    @SuppressLint("StaticFieldLeak")
+
+    protected void run_backup_task(String bakName, AlertDialog dia) {
+        executor_service.execute(() -> {
+            Boolean aBoolean = background_create_world_backup(bakName, mBackups);
+            post_world_backup(aBoolean, dia);
+        });
+    }
+
+
+    protected boolean background_create_world_backup(String bakName, WorldBackups... worldBackups) {
+        return worldBackups[0].createNewBackup(bakName, new Date());
+    }
+
+    protected void post_world_backup(Boolean a, AlertDialog dia) {
+        Handler ui_thread = new Handler(Looper.getMainLooper());
+        ui_thread.post(() -> {
+            if (a)
+                UiUtil.toast(BackupActivity.this, R.string.general_done);
+            else
+                UiUtil.toast(BackupActivity.this, R.string.general_failed);
+            synchronized (dia) {
+                if (dia.isShowing()) dia.dismiss();
+            }
+            resetList();
+        });
+    }
+
     public void onClickBackup(View view) {
+
         // The progress won't take long then it won't leak.
         String name = mBinding.editName.getText().toString().trim();
         String bakName = name.isEmpty() ? "Backup" : name;
         AlertDialog dia = UiUtil.buildProgressWaitDialog(this, R.string.general_please_wait, null);
         dia.show();
-        new AsyncTask<WorldBackups, Void, Boolean>() {
-            @Override
-            protected Boolean doInBackground(WorldBackups... worldBackups) {
-                return worldBackups[0].createNewBackup(bakName, new Date());
-            }
-
-            @Override
-            protected void onPostExecute(Boolean aBoolean) {
-                if (aBoolean)
-                    UiUtil.toast(BackupActivity.this, R.string.general_done);
-                else
-                    UiUtil.toast(BackupActivity.this, R.string.general_failed);
-                synchronized (dia) {
-                    if (dia.isShowing()) dia.dismiss();
-                }
-                resetList();
-            }
-        }.execute(mBackups);
+        run_backup_task(bakName, dia);
     }
 
-    @SuppressLint("StaticFieldLeak")
+
+    protected void run_restore_task(@NonNull Backup backup, AlertDialog dia) {
+        executor_service.execute(() -> {
+            Boolean aBoolean = background_restore_world_backup(backup);
+            post_restore_backup(aBoolean, dia);
+        });
+    }
+
+    protected boolean background_restore_world_backup(Backup... backups) {
+        return mBackups.restoreBackup(backups[0]);
+    }
+
+    protected void post_restore_backup(Boolean a, AlertDialog dia) {
+        Handler ui_thread = new Handler(Looper.getMainLooper());
+        ui_thread.post(() -> {
+            if (a)
+                UiUtil.toast(BackupActivity.this, R.string.general_done);
+            else
+                UiUtil.toast(BackupActivity.this, R.string.general_failed);
+            synchronized (dia) {
+                if (dia.isShowing()) dia.dismiss();
+            }
+        });
+    }
+
     private void onClickRestore(@NonNull Backup backup) {
         // The progress won't take long then it won't leak.
         new AlertDialog.Builder(this).setTitle(R.string.restore_caption)
@@ -92,24 +140,9 @@ public class BackupActivity extends AppCompatActivity implements CompoundButton.
                 .setPositiveButton(android.R.string.ok, (use, less) -> {
                     AlertDialog dia = UiUtil.buildProgressWaitDialog(this, R.string.general_please_wait, null);
                     dia.show();
-                    new AsyncTask<Backup, Void, Boolean>() {
-                        @Override
-                        protected Boolean doInBackground(Backup... backups) {
-                            return mBackups.restoreBackup(backups[0]);
-                        }
-
-                        @Override
-                        protected void onPostExecute(Boolean aBoolean) {
-                            if (aBoolean)
-                                UiUtil.toast(BackupActivity.this, R.string.general_done);
-                            else
-                                UiUtil.toast(BackupActivity.this, R.string.general_failed);
-                            synchronized (dia) {
-                                if (dia.isShowing()) dia.dismiss();
-                            }
-                        }
-                    }.execute(backup);
+                    run_restore_task(backup, dia);
                 }).setNegativeButton(android.R.string.cancel, null).create().show();
+
     }
 
     private void onClickDelete(@NonNull Backup backup) {
@@ -141,12 +174,8 @@ public class BackupActivity extends AppCompatActivity implements CompoundButton.
             } else {
                 mBackups.setAutoBackup(false, getString(R.string.backup_readme));
             }
-        }
-        else if (getid == R.id.cb_auto_delete) {
+        } else if (getid == R.id.cb_auto_delete) {
             mBackups.setAutoDelete(b, getString(R.string.backup_readme));
-        }
-        else {
-            throw new RuntimeException();
         }
     }
 

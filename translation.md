@@ -44,7 +44,7 @@ If any translation should be improved,
 you can either :
 
 * Download the file and edit offline
-* or fork the repository if you've worked on Github before and know how to.
+* or fork the repository if you've worked on GitHub before and know how to.
 
 ## Create New Translations
 

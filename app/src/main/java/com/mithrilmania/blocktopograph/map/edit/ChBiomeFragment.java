@@ -4,12 +4,17 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RadioGroup;
 
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -32,8 +37,6 @@ public final class ChBiomeFragment extends DialogFragment {
 
     public static final String KEY_FROM = "from";
     public static final String KEY_TO = "to";
-    private static final int REQUEST_CODE_FOR = 2012;
-    private static final int REQUEST_CODE_TO = 2013;
     private FragChBiomeBinding mBinding;
     private SelectionMenuFragment.EditFunctionEntry mEntry;
 
@@ -54,9 +57,9 @@ public final class ChBiomeFragment extends DialogFragment {
         mBinding = DataBindingUtil.inflate(inflater, R.layout.frag_ch_biome, container, false);
         mBinding.changeFor.setOnCheckedChangeListener(this::onChangeForCheckedChanged);
         mBinding.biomeView.getRoot().setOnClickListener(v ->
-                startActivityForResult(new Intent(getActivity(), BiomeSelectDialog.class), REQUEST_CODE_FOR));
+                launcherFor.launch(new Intent(getActivity(), BiomeSelectDialog.class)));
         mBinding.biomeReplace.getRoot().setOnClickListener(v ->
-                startActivityForResult(new Intent(getActivity(), BiomeSelectDialog.class), REQUEST_CODE_TO));
+                launcherTo.launch(new Intent(getActivity(), BiomeSelectDialog.class)));
         UiUtil.blendBlockColor(mBinding.biomeView.getRoot(), Biome.PLAINS);
         mBinding.biomeView.setBiome(Biome.PLAINS);
         mBinding.biomeView.getRoot().setVisibility(View.GONE);
@@ -82,31 +85,51 @@ public final class ChBiomeFragment extends DialogFragment {
                 .create();
     }
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        switch (requestCode) {
-            case REQUEST_CODE_FOR:
-            case REQUEST_CODE_TO:
-                if (resultCode == RESULT_OK && data != null) {
-                    Serializable ser = data.getSerializableExtra(BiomeSelectDialog.KEY_BIOME);
+    ActivityResultLauncher<Intent> launcherFor = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<>() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+            int resultCode = result.getResultCode();
+            Intent data = result.getData();
+            if (resultCode == RESULT_OK && data != null) {
+                Serializable ser;
+                Biome biome;
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                    ser = data.getSerializableExtra(BiomeSelectDialog.KEY_BIOME);
                     if (ser instanceof Biome) {
-                        Biome biome = (Biome) ser;
-                        switch (requestCode) {
-                            case REQUEST_CODE_FOR:
-                                UiUtil.blendBlockColor(mBinding.biomeView.getRoot(), biome);
-                                mBinding.biomeView.setBiome(biome);
-                                break;
-                            case REQUEST_CODE_TO:
-                                UiUtil.blendBlockColor(mBinding.biomeReplace.getRoot(), biome);
-                                mBinding.biomeReplace.setBiome(biome);
-                                break;
-                        }
+                        biome = (Biome) ser;
+                        UiUtil.blendBlockColor(mBinding.biomeView.getRoot(), biome);
+                        mBinding.biomeView.setBiome(biome);
                     }
                 }
-                return;
+                else {
+                    biome = data.getSerializableExtra(BiomeSelectDialog.KEY_BIOME, Biome.class);
+                    if (biome != null) {
+                        UiUtil.blendBlockColor(mBinding.biomeView.getRoot(), biome);
+                        mBinding.biomeView.setBiome(biome);
+                    }
+                }
+            }
         }
-        super.onActivityResult(requestCode, resultCode, data);
-    }
+    });
+
+    ActivityResultLauncher<Intent> launcherTo = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<>() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+            int resultCode = result.getResultCode();
+            Intent data = result.getData();
+            if (resultCode == RESULT_OK && data != null) {
+                Serializable ser;
+                Biome biome;
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {ser = data.getSerializableExtra(BiomeSelectDialog.KEY_BIOME);}
+                else {ser = data.getSerializableExtra(BiomeSelectDialog.KEY_BIOME, Biome.class);}
+                if (ser instanceof Biome) {
+                    biome = (Biome) ser;
+                    UiUtil.blendBlockColor(mBinding.biomeReplace.getRoot(), biome);
+                    mBinding.biomeReplace.setBiome(biome);
+                }
+            }
+        }
+    });
 
     private void onClickOk(DialogInterface dia, int i) {
         Bundle bundle = new Bundle();

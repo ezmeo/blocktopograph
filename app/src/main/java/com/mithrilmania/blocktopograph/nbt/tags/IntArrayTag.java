@@ -2,8 +2,11 @@ package com.mithrilmania.blocktopograph.nbt.tags;
 
 import com.mithrilmania.blocktopograph.nbt.convert.NBTConstants;
 
+import java.io.Serial;
+
 public class IntArrayTag extends Tag<int[]> {
 
+    @Serial
     private static final long serialVersionUID = 827586678981022917L;
 
     public IntArrayTag(String name, int[] value) {

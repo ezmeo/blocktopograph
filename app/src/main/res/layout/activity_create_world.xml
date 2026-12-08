@@ -137,7 +137,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/frag_layers" />
         <include
-            android:id="@+id/include1"
             layout="@layout/common_dialog_activity_posibtn_bar" />
 
 

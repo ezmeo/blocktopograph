@@ -87,7 +87,7 @@ public class RectEditTarget extends EditTarget {
                         }
                     }
                 } else {
-                    boolean supportHightMap = chunk.supportsHeightMap();
+                    boolean supportHeightMap = chunk.supportsHeightMap();
 
                     for (int innerX = innerMinX; innerX <= innerMaxX; innerX++) {
                         for (int innerZ = innerMinZ; innerZ <= innerMaxZ; innerZ++) {

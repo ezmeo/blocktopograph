@@ -107,7 +107,7 @@ public enum TileEntity implements NamedBitmapProviderHandle, NamedBitmapProvider
 
 
     public static void loadIcons(AssetManager assetManager) {
-        Bitmap sheet = null;
+        Bitmap sheet;
         try {
             sheet = BitmapFactory.decodeStream(assetManager.open("tile_entity_sprite_sheet.png"));
         } catch (IOException e) {

@@ -152,8 +152,7 @@ public final class LocatorPlayersFragment extends LocatorPageFragment {
                         playerList.add(player);
                     }
                 }
-                Player[] players = playerList.toArray(new Player[0]);
-                return players;
+                return playerList.toArray(new Player[0]);
             } catch (Exception e) {
                 Log.d(this, e);
                 return null;

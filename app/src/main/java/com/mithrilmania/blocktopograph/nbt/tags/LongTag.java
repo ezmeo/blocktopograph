@@ -2,8 +2,11 @@ package com.mithrilmania.blocktopograph.nbt.tags;
 
 import com.mithrilmania.blocktopograph.nbt.convert.NBTConstants;
 
+import java.io.Serial;
+
 public class LongTag extends Tag<Long> {
 
+    @Serial
     private static final long serialVersionUID = 1571527153983268515L;
 
     public LongTag(String name, long value) {

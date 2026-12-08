@@ -79,7 +79,7 @@ public class SlimeChunkRenderer implements MapRenderer {
         //
 
         // chunkX/Z are the chunk-coordinates, used in the DB keys etc.
-        // Unsigned int32, using 64 bit longs to work-around the sign issue.
+        // Unsigned int32, using 64 bit longs to work around the sign issue.
         long chunkX_uint = cX & 0xffffffffL;
         long chunkZ_uint = cZ & 0xffffffffL;
 

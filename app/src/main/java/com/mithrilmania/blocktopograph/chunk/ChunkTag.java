@@ -1,8 +1,7 @@
 package com.mithrilmania.blocktopograph.chunk;
 
 /**
- * Reference from Tommaso Checchi (/u/mojang_tommo), MCPE developer:
- * https://www.reddit.com/r/MCPE/comments/5cw2tm/level_format_changes_in_mcpe_0171_100/d9zv9s8/
+ * <a href="https://www.reddit.com/r/MCPE/comments/5cw2tm/level_format_changes_in_mcpe_0171_100/d9zv9s8/">Reference from Tommaso Checchi (/u/mojang_tommo), MCPE developer</a>
  */
 public enum ChunkTag {
 

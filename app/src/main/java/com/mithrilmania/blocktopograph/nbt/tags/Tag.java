@@ -70,7 +70,7 @@ public abstract class Tag<T> implements Serializable {
         T value = getValue();
         return (type == null ? "?" : ("TAG_" + type))
                 + (name == null ? "(?)" : ("(" + name + ")"))
-                + (value == null ? ":?" : (": " + value.toString()));
+                + (value == null ? ":?" : (": " + value));
     }
 
     @Override

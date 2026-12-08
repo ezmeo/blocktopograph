@@ -33,11 +33,11 @@ public class MarkerAsyncTask extends AsyncTask<Void, AbstractMarker, Void> {
     private final int minChunkX, minChunkZ, maxChunkX, maxChunkZ;
     private final Dimension dimension;
 
-    private String type;
+    private final String type;
 
 
     public MarkerAsyncTask(WorldActivityInterface worldProvider, int minChunkX, int minChunkZ,
-                           int maxChunkX, int maxChunkZ, Dimension dimension,String type) {
+                           int maxChunkX, int maxChunkZ, Dimension dimension, String type) {
         this.minChunkX = minChunkX;
         this.minChunkZ = minChunkZ;
         this.maxChunkX = maxChunkX;
@@ -53,9 +53,9 @@ public class MarkerAsyncTask extends AsyncTask<Void, AbstractMarker, Void> {
         int cX, cZ;
         for (cZ = minChunkZ; cZ < maxChunkZ; cZ++) {
             for (cX = minChunkX; cX < maxChunkX; cX++) {
-                if(type.equals(MCTileProvider.EntitySwitch)){
+                if (type.equals(MCTileProvider.EntitySwitch)) {
                     loadEntityMarkers(cX, cZ);
-                }else{
+                } else {
                     loadTileEntityMarkers(cX, cZ);
                 }
                 loadCustomMarkers(cX, cZ);
@@ -79,14 +79,13 @@ public class MarkerAsyncTask extends AsyncTask<Void, AbstractMarker, Void> {
             if (entityData.tags == null) return;
 
             for (Tag tag : entityData.tags) {
-                if (!(tag instanceof CompoundTag)) continue;
-                CompoundTag compoundTag = (CompoundTag) tag;
+                if (!(tag instanceof CompoundTag compoundTag)) continue;
                 Entity e = null;
                 {
                     Tag idTag = compoundTag.getChildTagByKey("id");
                     if (idTag instanceof IntTag) {
                         Integer id = ((IntTag) idTag).getValue();
-                        if (id != null){
+                        if (id != null) {
                             int byteId = id.byteValue();
                             e = Entity.getEntity(byteId);
                         }
@@ -102,7 +101,7 @@ public class MarkerAsyncTask extends AsyncTask<Void, AbstractMarker, Void> {
                     }
                 }
                 if (e == null) e = Entity.UNKNOWN;
-                if (e == Entity.ITEM){
+                if (e == Entity.ITEM) {
 //                    i =
                 }
                 List<Tag> pos = ((ListTag) compoundTag.getChildTagByKey("Pos")).getValue();
@@ -132,8 +131,7 @@ public class MarkerAsyncTask extends AsyncTask<Void, AbstractMarker, Void> {
             if (tileEntityData.tags == null) return;
 
             for (Tag tag : tileEntityData.tags) {
-                if (tag instanceof CompoundTag) {
-                    CompoundTag compoundTag = (CompoundTag) tag;
+                if (tag instanceof CompoundTag compoundTag) {
                     String name = ((StringTag) compoundTag.getChildTagByKey("id")).getValue();
                     TileEntity te = TileEntity.getTileEntity(name);
                     if (te != null && te.getBitmap() != null) {
@@ -141,7 +139,7 @@ public class MarkerAsyncTask extends AsyncTask<Void, AbstractMarker, Void> {
                         int eY = ((IntTag) compoundTag.getChildTagByKey("y")).getValue();
                         int eZ = ((IntTag) compoundTag.getChildTagByKey("z")).getValue();
 
-                        this.publishProgress(new AbstractMarker(Math.round(eX), Math.round(eY), Math.round(eZ), dimension, te, false));
+                        this.publishProgress(new AbstractMarker(eX, eY, eZ, dimension, te, false));
                     }
                 }
             }

@@ -13,7 +13,7 @@ public class Player {
     public static final String LOCAL_PLAYER_NAME = "~local_player";
 
     private final boolean isLocal;
-    private String dbName;
+    private final String dbName;
     private DimensionVector3<Float> position;
 
     private Player(boolean isLocal, String dbName) {

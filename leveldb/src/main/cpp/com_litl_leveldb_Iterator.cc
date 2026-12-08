@@ -10,7 +10,7 @@ nativeDestroy(JNIEnv* env,
               jclass clazz,
               jlong ptr)
 {
-    leveldb::Iterator* iter = reinterpret_cast<leveldb::Iterator*>(ptr);
+    auto* iter = reinterpret_cast<leveldb::Iterator*>(ptr);
 
     delete iter;
 }
@@ -20,7 +20,7 @@ nativeSeekToFirst(JNIEnv* env,
                   jclass clazz,
                   jlong iterPtr)
 {
-    leveldb::Iterator* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
+    auto* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
     iter->SeekToFirst();
 }
 
@@ -29,7 +29,7 @@ nativeSeekToLast(JNIEnv* env,
                   jclass clazz,
                   jlong iterPtr)
 {
-    leveldb::Iterator* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
+    auto* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
     iter->SeekToLast();
 }
 
@@ -39,10 +39,10 @@ nativeSeek(JNIEnv* env,
            jlong iterPtr,
            jbyteArray keyObj)
 {
-    leveldb::Iterator* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
+    auto* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
 
     size_t keyLen = env->GetArrayLength(keyObj);
-    jbyte *buffer = env->GetByteArrayElements(keyObj, NULL);
+    jbyte *buffer = env->GetByteArrayElements(keyObj, nullptr);
 
     iter->Seek(leveldb::Slice((const char *)buffer, keyLen));
     env->ReleaseByteArrayElements(keyObj, buffer, JNI_ABORT);
@@ -53,7 +53,7 @@ nativeValid(JNIEnv* env,
             jclass clazz,
             jlong iterPtr)
 {
-    leveldb::Iterator* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
+    auto* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
     return iter->Valid();
 }
 
@@ -62,7 +62,7 @@ nativeNext(JNIEnv* env,
            jclass clazz,
            jlong iterPtr)
 {
-    leveldb::Iterator* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
+    auto* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
     iter->Next();
 }
 
@@ -71,7 +71,7 @@ nativePrev(JNIEnv* env,
            jclass clazz,
            jlong iterPtr)
 {
-    leveldb::Iterator* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
+    auto* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
     iter->Prev();
 }
 
@@ -80,7 +80,7 @@ nativeKey(JNIEnv* env,
           jclass clazz,
           jlong iterPtr)
 {
-    leveldb::Iterator* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
+    auto* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
     leveldb::Slice key = iter->key();
 
     size_t len = key.size();
@@ -94,7 +94,7 @@ nativeValue(JNIEnv* env,
             jclass clazz,
             jlong iterPtr)
 {
-    leveldb::Iterator* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
+    auto* iter = reinterpret_cast<leveldb::Iterator*>(iterPtr);
     leveldb::Slice value = iter->value();
 
     size_t len = value.size();

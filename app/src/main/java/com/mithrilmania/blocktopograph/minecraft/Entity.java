@@ -14,7 +14,7 @@ import java.io.IOException;
 /*
 Entity enum for MCPE __ by @mithrilmania
 
-___ Please attribute @mithrilmania for generating+updating this enum
+___ run `Project`/scripts/entities.py to update this enum
 
     Format:
 
@@ -168,9 +168,13 @@ public enum Entity implements NamedBitmapProviderHandle, NamedBitmapProvider {
     PARCHED(151, "焦骸", new String[]{"Parched", "parched", "焦骸"}, "parched", 136),
     CAMEL_HUSK(152, "骆驼尸壳", new String[]{"Camel_husk", "camel_husk", "骆驼尸壳"}, "camel_husk", 137),
     SULFUR_CUBE(153, "硫方怪", new String[]{"Sulfur_cube", "sulfur_cube", "硫方怪"}, "sulfur_cube", 138),
-    TRADER_LLAMA(157, "行商羊驼", new String[]{"Trader_llama", "trader_llama", "行商羊驼"}, "trader_llama", 139),
-    CHEST_BOAT(218, "运输船", new String[]{"Chest_boat", "chest_boat", "运输船"}, "chest_boat", 140),
-    UNKNOWN(999, "未知", new String[]{"Unknown", "unknown", "未知"}, "unknown", 141);
+    CUSHION(154, "坐垫", new String[]{"Cushion", "cushion", "坐垫"}, "cushion", 139),
+    FROSTBITE(155, "冻尸", new String[]{"Frostbite", "frostbite", "冻尸"}, "frostbite", 140),
+    ICE_BALL(156, "冰球", new String[]{"Ice_ball", "ice_ball", "冰球"}, "ice_ball", 141),
+
+    TRADER_LLAMA(157, "行商羊驼", new String[]{"Trader_llama", "trader_llama", "行商羊驼"}, "trader_llama", 142),
+    CHEST_BOAT(218, "运输船", new String[]{"Chest_boat", "chest_boat", "运输船"}, "chest_boat", 143),
+    UNKNOWN(999, "未知", new String[]{"Unknown", "unknown", "未知"}, "unknown", 144);
 
     public final int id, sheetPos;
     public final String displayName, wikiName;

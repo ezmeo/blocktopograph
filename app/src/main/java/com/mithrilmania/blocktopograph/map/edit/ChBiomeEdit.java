@@ -10,10 +10,10 @@ import com.mithrilmania.blocktopograph.minecraft.Biome;
 public class ChBiomeEdit implements EditTarget.RandomAccessEdit {
 
     @Nullable
-    private Biome mFrom;
+    private final Biome mFrom;
 
     @NonNull
-    private Biome mTo;
+    private final Biome mTo;
 
     ChBiomeEdit(@Nullable Biome fromBiome, @NonNull Biome toBiome) {
         mFrom = fromBiome;
@@ -28,9 +28,9 @@ public class ChBiomeEdit implements EditTarget.RandomAccessEdit {
 //                chunk.set3dBiome(x, y, z, mTo.id);
 //            }
 //        } else {
-            if (mFrom == null || chunk.getBiome(x, z) == mFrom.id)
-                chunk.setBiome(x, z, mTo.id);
-            return 0;
+        if (mFrom == null || chunk.getBiome(x, z) == mFrom.id)
+            chunk.setBiome(x, z, mTo.id);
+        return 0;
 //        }
     }
 

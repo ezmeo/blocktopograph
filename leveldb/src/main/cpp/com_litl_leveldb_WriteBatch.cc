@@ -1,7 +1,7 @@
 #include <jni.h>
 
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
 #include <android/log.h>
 
 #include "leveldbjni.h"
@@ -32,7 +32,7 @@ nativeCreate(JNIEnv* env,
       gInited = true;
     }
 
-    leveldb::WriteBatch* batch = new leveldb::WriteBatch();
+    auto* batch = new leveldb::WriteBatch();
     return reinterpret_cast<jlong>(batch);
 }
 
@@ -41,7 +41,7 @@ nativeDestroy(JNIEnv* env,
               jclass clazz,
               jlong ptr)
 {
-    leveldb::WriteBatch* batch = reinterpret_cast<leveldb::WriteBatch*>(ptr);
+    auto* batch = reinterpret_cast<leveldb::WriteBatch*>(ptr);
 
     delete batch;
 }
@@ -52,7 +52,7 @@ nativeDelete(JNIEnv* env,
              jlong ptr,
              jobject buffer)
 {
-    leveldb::WriteBatch* batch = reinterpret_cast<leveldb::WriteBatch*>(ptr);
+    auto* batch = reinterpret_cast<leveldb::WriteBatch*>(ptr);
 
     jint pos = env->CallIntMethod(buffer, gByteBuffer_positionMethodID);
     jint limit = env->CallIntMethod(buffer, gByteBuffer_limitMethodID);
@@ -61,8 +61,8 @@ nativeDelete(JNIEnv* env,
         const char *bytes = (const char *) env->GetDirectBufferAddress(buffer);
         batch->Delete(leveldb::Slice(bytes + pos, limit - pos));
     } else {
-        jbyteArray array = (jbyteArray) env->CallObjectMethod(buffer, gByteBuffer_arrayMethodID);
-        jbyte *bytes = env->GetByteArrayElements(array, NULL);
+        auto array = (jbyteArray) env->CallObjectMethod(buffer, gByteBuffer_arrayMethodID);
+        jbyte *bytes = env->GetByteArrayElements(array, nullptr);
         batch->Delete(leveldb::Slice((const char *) bytes + pos, limit - pos));
         env->ReleaseByteArrayElements(array, bytes, JNI_ABORT);
     }
@@ -75,7 +75,7 @@ nativePut(JNIEnv* env,
           jobject keyObj,
           jobject valObj)
 {
-    leveldb::WriteBatch* batch = reinterpret_cast<leveldb::WriteBatch*>(ptr);
+    auto* batch = reinterpret_cast<leveldb::WriteBatch*>(ptr);
 
     jint keyPos = env->CallIntMethod(keyObj, gByteBuffer_positionMethodID);
     jint keyLimit = env->CallIntMethod(keyObj, gByteBuffer_limitMethodID);
@@ -84,10 +84,10 @@ nativePut(JNIEnv* env,
     void* key;
     if (keyIsDirect) {
         key = env->GetDirectBufferAddress(keyObj);
-        keyArray = NULL;
+        keyArray = nullptr;
     } else {
         keyArray = (jbyteArray) env->CallObjectMethod(keyObj, gByteBuffer_arrayMethodID);
-        key = (void*) env->GetByteArrayElements(keyArray, NULL);
+        key = (void*) env->GetByteArrayElements(keyArray, nullptr);
     }
 
     jint valPos = env->CallIntMethod(valObj, gByteBuffer_positionMethodID);
@@ -97,10 +97,10 @@ nativePut(JNIEnv* env,
     void* val;
     if (valIsDirect) {
         val = env->GetDirectBufferAddress(valObj);
-        valArray = NULL;
+        valArray = nullptr;
     } else {
         valArray = (jbyteArray) env->CallObjectMethod(valObj, gByteBuffer_arrayMethodID);
-        val = (void*) env->GetByteArrayElements(valArray, NULL);
+        val = (void*) env->GetByteArrayElements(valArray, nullptr);
     }
 
     batch->Put(leveldb::Slice((const char *) key + keyPos, keyLimit - keyPos),
@@ -119,7 +119,7 @@ nativeClear(JNIEnv* env,
             jclass clazz,
             jlong ptr)
 {
-    leveldb::WriteBatch* batch = reinterpret_cast<leveldb::WriteBatch*>(ptr);
+    auto* batch = reinterpret_cast<leveldb::WriteBatch*>(ptr);
     batch->Clear();
 }
 

@@ -107,4 +107,6 @@
     <string name="biome_cherry_grove">Cherry Grove</string>
     <string name="biome_pale_garden">Pale Garden</string>
     <string name="biome_sulfur_caves">Sulfur Caves</string>
+    <string name="biome_dappled_forest">Dappled Forest</string>
+    <string name="biome_ice_caves">Ice Caves</string>
 </resources>

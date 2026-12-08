@@ -6,8 +6,10 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,15 +36,15 @@ import com.mithrilmania.blocktopograph.databinding.WorlditemDetailBinding;
 import com.mithrilmania.blocktopograph.util.IoUtil;
 import com.mithrilmania.blocktopograph.util.UiUtil;
 
-import org.apache.commons.io.FileUtils;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.channels.FileChannel;
-import java.util.Arrays;
 import java.util.Date;
+import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * A fragment representing a single WorldItem detail screen.
@@ -71,6 +73,38 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
     public WorldItemDetailFragment() {
     }
 
+    private final ExecutorService executor_service = Executors.newFixedThreadPool(2);
+
+    protected void run_backup_task(WorldBackups worldBackups, AlertDialog dia) {
+        executor_service.execute(() -> {
+            Boolean aBoolean = background_create_world_backup(worldBackups);
+            post_world_backup(aBoolean, dia);
+        });
+
+        executor_service.shutdown();
+    }
+
+
+    protected boolean background_create_world_backup(WorldBackups... worldBackups) {
+        return worldBackups[0].createNewBackup(getString(R.string.auto_backup_name), new Date());
+    }
+
+    protected void post_world_backup(Boolean a, AlertDialog dia) {
+        Handler ui_thread = new Handler(Looper.getMainLooper());
+        ui_thread.post(() -> {
+            if (!a) {
+                Activity activity1 = getActivity();
+                if (activity1 != null)
+                    UiUtil.snack(activity1, R.string.general_failed);
+            }
+            synchronized (dia) {
+                if (dia.isShowing()) dia.dismiss();
+            }
+            startWorldActivity();
+        });
+    }
+
+
 //    private String getDate(long time) {
 //        Calendar cal = Calendar.getInstance();
 //        TimeZone tz = cal.getTimeZone();//get your local time zone.
@@ -79,7 +113,7 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
 //        return sdf.format(new Date(time * 1000));
 //    }
 
-    @SuppressLint("StaticFieldLeak")
+
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -90,20 +124,16 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
         assert activity != null;
 
         SharedPreferences prefs = activity.getPreferences(MODE_PRIVATE);
-        if (prefs.getInt(TIP_DONT_EDIT_WITH_PLAY, 0) == 1) {
-
-        }else{
+        if (!(prefs.getInt(TIP_DONT_EDIT_WITH_PLAY, 0) == 1)) {
             new AlertDialog.Builder(activity)
                     .setTitle("Tips:")
                     .setMessage(R.string.tip_dont_edit_with_play)
-                    .setPositiveButton(R.string.general_got_it,(dialog, which) -> {
-                        dialog.dismiss();
-                    })
+                    .setPositiveButton(R.string.general_got_it, (dialog, which) -> dialog.dismiss())
                     .setNegativeButton(R.string.dont_show_again_btn, (dialog, which) -> {
                         dialog.dismiss();
                         prefs.edit().putInt(TIP_DONT_EDIT_WITH_PLAY, 1).apply();
                     })
-                    .setNeutralButton(R.string.open_auto_backup_page,((dialogInterface, i) -> {
+                    .setNeutralButton(R.string.open_auto_backup_page, ((dialogInterface, i) -> {
                         Intent intent = new Intent(getActivity(), BackupActivity.class).putExtra(World.ARG_WORLD_SERIALIZED, mWorld);
                         startActivity(intent);
                         dialogInterface.dismiss();
@@ -111,18 +141,22 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
                     }))
                     .setCancelable(false)
                     .show();
-
         }
+        // What else?
 
         String barTitle;
         Bundle arguments = getArguments();
         if (arguments == null || !arguments.containsKey(World.ARG_WORLD_SERIALIZED)) {
             Snackbar.make(binding.worlditemDetail,
-                    R.string.error_could_not_open_world_details_lost_track_world, Snackbar.LENGTH_LONG)
+                            R.string.error_could_not_open_world_details_lost_track_world, Snackbar.LENGTH_LONG)
                     .setAction("Action", null).show();
             barTitle = activity.getString(R.string.error_could_not_open_world);
         } else {
-            mWorld = (World) arguments.getSerializable(World.ARG_WORLD_SERIALIZED);
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                mWorld = (World) arguments.getSerializable(World.ARG_WORLD_SERIALIZED);
+            } else {
+                mWorld = arguments.getSerializable(World.ARG_WORLD_SERIALIZED, World.class);
+            }
             barTitle = mWorld == null ? activity.getString(R.string.error_could_not_open_world) : mWorld.getWorldDisplayName();
         }
 
@@ -141,13 +175,13 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
                 binding.setPath(mWorld.levelFile.getAbsolutePath());
                 ImageView backdrop = activity.findViewById(R.id.backdrop);
                 View scrim = activity.findViewById(R.id.scrim);
-                Log.d(this,"backdropisNull: "+(backdrop == null));
+                Log.d(this, "backdropisNull: " + (backdrop == null));
                 if (backdrop != null) {
                     File iconFile = new File(mWorld.worldFolder, "world_icon.jpeg");
-                    Log.d(this,"iconExist: "+iconFile.exists());
+                    Log.d(this, "iconExist: " + iconFile.exists());
 
                     if (iconFile.exists()) {
-                        Glide.with(activity)
+                        Glide.with(requireContext())
                                 .load(iconFile)
                                 .into(backdrop);
 
@@ -167,11 +201,12 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
             } catch (Exception e) {
                 dbvalid = false;
                 String msg = e.getMessage();
-                if(msg.contains("Permission denied")){
-                    Toast.makeText(activity,R.string.db_permission_denied,Toast.LENGTH_SHORT).show();
+                assert msg != null;
+                if (msg.contains("Permission denied")) {
+                    Toast.makeText(activity, R.string.db_permission_denied, Toast.LENGTH_SHORT).show();
                     onDBOccupied();
-                }else if(msg.contains("IO error: lock")){
-                    Toast.makeText(activity,R.string.db_occupied,Toast.LENGTH_SHORT).show();
+                } else if (msg.contains("IO error: lock")) {
+                    Toast.makeText(activity, R.string.db_occupied, Toast.LENGTH_SHORT).show();
 
                 }
                 e.printStackTrace();
@@ -179,10 +214,11 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
                 try {
                     mWorld.getWorldData().closeDB();
                 } catch (WorldData.WorldDBException e) {
-                    throw new RuntimeException(e);
+                    // Throw new RuntimeException(e);
+                    e.printStackTrace();
                 }
             }
-            if(dbvalid){
+            if (dbvalid) {
                 WorldBackups worldBackups = new WorldBackups(mWorld);
 //                if(!worldBackups.hasDir()){
 //                    worldBackups.setAutoBackup(true,null);
@@ -193,25 +229,7 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
                     AlertDialog dia = UiUtil.buildProgressWaitDialog(view.getContext(),
                             R.string.auto_backup_caption, null);
                     dia.show();
-                    new AsyncTask<WorldBackups, Void, Boolean>() {
-                        @Override
-                        protected Boolean doInBackground(WorldBackups... worldBackups) {
-                            return worldBackups[0].createNewBackup(getString(R.string.auto_backup_name), new Date());
-                        }
-
-                        @Override
-                        protected void onPostExecute(Boolean aBoolean) {
-                            if (!aBoolean) {
-                                Activity activity1 = getActivity();
-                                if (activity1 != null)
-                                    UiUtil.snack(activity1, R.string.general_failed);
-                            }
-                            synchronized (dia) {
-                                if (dia.isShowing()) dia.dismiss();
-                            }
-                            startWorldActivity();
-                        }
-                    }.execute(worldBackups);
+                    run_backup_task(worldBackups, dia);
                 } else startWorldActivity();
             }
 
@@ -224,9 +242,10 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
 
         return binding.getRoot();
     }
-    private void onDBOccupied(){
-        if(checkParentFolderWriteable()){
-            waitDialog = UiUtil.buildProgressWaitDialog(activity, R.string.picer_progress_analyzing,null);
+
+    private void onDBOccupied() {
+        if (checkParentFolderWriteable()) {
+            waitDialog = UiUtil.buildProgressWaitDialog(activity, R.string.picer_progress_analyzing, null);
             waitDialog.show();
             new Thread(() -> {
                 long folderSize = calculateDirSize(mWorld.worldFolder);
@@ -235,7 +254,7 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
                     waitDialog.dismiss();
                     new AlertDialog.Builder(activity)
                             .setTitle(R.string.no_permission)
-                            .setMessage(getString(R.string.ask_copy_world_folder,formatFileSize(folderSize)))
+                            .setMessage(getString(R.string.ask_copy_world_folder, formatFileSize(folderSize)))
                             .setPositiveButton(android.R.string.ok, (dialog, which) -> {
                                 dialog.dismiss();
                                 new Thread(this::copyWorldFolder).start();
@@ -247,17 +266,17 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
                 });
             }).start();
 
-        }else{
-            waitDialog = UiUtil.buildProgressWaitDialog(activity, R.string.picer_progress_analyzing,null);
+        } else {
+            waitDialog = UiUtil.buildProgressWaitDialog(activity, R.string.picer_progress_analyzing, null);
             waitDialog.show();
             new Thread(() -> {
-                long folderSize = calculateDirSize(mWorld.worldFolder.getParentFile());
+                long folderSize = calculateDirSize(Objects.requireNonNull(mWorld.worldFolder.getParentFile()));
                 totalSize = folderSize;
                 activity.runOnUiThread(() -> {
                     waitDialog.dismiss();
                     new AlertDialog.Builder(activity)
                             .setTitle(R.string.no_permission)
-                            .setMessage(getString(R.string.ask_copy_game_folder,formatFileSize(folderSize)))
+                            .setMessage(getString(R.string.ask_copy_game_folder, formatFileSize(folderSize)))
                             .setPositiveButton(android.R.string.ok, (dialog, which) -> {
                                 dialog.dismiss();
                                 new Thread(this::moveAllFiles).start();
@@ -271,16 +290,18 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
 
         }
     }
-    private boolean checkParentFolderWriteable(){
-        File parentFLoder = mWorld.worldFolder.getParentFile();
+
+    private boolean checkParentFolderWriteable() {
+        File parentFolder = mWorld.worldFolder.getParentFile();
         File testFile = null;
         try {
-            testFile = new File(parentFLoder, ".write_test_" + System.currentTimeMillis());
+            testFile = new File(parentFolder, ".write_test_" + System.currentTimeMillis());
             if (testFile.createNewFile()) {
                 testFile.delete();
             }
         } catch (IOException e) {
-            Log.d(this,"Directory not writable: " + parentFLoder.getAbsolutePath());
+            assert parentFolder != null;
+            Log.d(this, "Directory not writable: " + parentFolder.getAbsolutePath());
             return false;
         } finally {
             if (testFile != null && testFile.exists()) {
@@ -290,6 +311,7 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
         }
         return true;
     }
+
     private void moveAllFiles() {
         File sourceDir = mWorld.worldFolder.getParentFile().getParentFile().getParentFile().getParentFile();
         if (!sourceDir.exists() || !sourceDir.isDirectory()) {
@@ -299,7 +321,7 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
             return;
         }
 
-        if(totalSize == 0){
+        if (totalSize == 0) {
             totalSize = calculateDirSize(sourceDir);
         }
         long threshold = 300L * 1024 * 1024; // 300MB
@@ -309,7 +331,7 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
                 String sizeStr = formatFileSize(totalSize);
                 new AlertDialog.Builder(activity)
                         .setTitle(R.string.big_files)
-                        .setMessage(getString(R.string.ask_copy_large_files,sizeStr))
+                        .setMessage(getString(R.string.ask_copy_large_files, sizeStr))
                         .setPositiveButton(android.R.string.ok, (dialog, which) -> {
                             dialog.dismiss();
                             new Thread(() -> performMoveOperation(sourceDir)).start();
@@ -322,9 +344,10 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
             new Thread(() -> performMoveOperation(sourceDir)).start();
         }
     }
+
     private void copyWorldFolder() {
         File worldFolder = mWorld.worldFolder;
-        if (worldFolder == null || !worldFolder.exists() || !worldFolder.isDirectory()) {
+        if (!worldFolder.exists() || !worldFolder.isDirectory()) {
             Toast.makeText(activity, R.string.world_folder_not_exist, Toast.LENGTH_SHORT).show();
             return;
         }
@@ -335,19 +358,17 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
 
         if (targetFolder.exists()) {
 //            deleteDirectory(targetFolder);
-            activity.runOnUiThread(() ->{
-                new AlertDialog.Builder(activity)
-                        .setTitle(R.string.world_duplication)
-                        .setMessage(getString(R.string.world_copied_info,targetFolder.getName()))
-                        .setPositiveButton(R.string.general_got_it, (dialog, which) -> {
-                            dialog.dismiss();
-                            activity.finish();
-                        })
-                        .setCancelable(false)
-                        .show();
-            });
+            activity.runOnUiThread(() -> new AlertDialog.Builder(activity)
+                    .setTitle(R.string.world_duplication)
+                    .setMessage(getString(R.string.world_copied_info, targetFolder.getName()))
+                    .setPositiveButton(R.string.general_got_it, (dialog, which) -> {
+                        dialog.dismiss();
+                        activity.finish();
+                    })
+                    .setCancelable(false)
+                    .show());
 
-        }else{
+        } else {
             activity.runOnUiThread(() -> {
                 waitDialog = UiUtil.buildProgressWaitDialog(
                         activity,
@@ -368,7 +389,7 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
 
                         new AlertDialog.Builder(activity)
                                 .setTitle(R.string.copy_complete)
-                                .setMessage(getString(R.string.copy_complete_info,targetFolder.getName()))
+                                .setMessage(getString(R.string.copy_complete_info, targetFolder.getName()))
                                 .setPositiveButton(R.string.general_got_it, (dialog, which) -> {
                                     dialog.dismiss();
                                     activity.finish();
@@ -395,6 +416,7 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
             }).start();
         }
     }
+
     private void performMoveOperation(File sourceDir) {
         File parentDir = sourceDir.getParentFile();
         File tempDir = new File(parentDir, "files_temp");
@@ -428,9 +450,7 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
                 new AlertDialog.Builder(activity)
                         .setTitle(R.string.copy_complete)
                         .setMessage(R.string.copy_game_folder_complete_info)
-                        .setPositiveButton(R.string.general_got_it, (dialog, which) -> {
-                            dialog.dismiss();
-                        })
+                        .setPositiveButton(R.string.general_got_it, (dialog, which) -> dialog.dismiss())
                         .setCancelable(false)
                         .show();
             });
@@ -509,12 +529,14 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
         return dir.delete();
     }
 
+    @SuppressLint("DefaultLocale")
     private String formatFileSize(long size) {
         if (size < 1024) return size + " B";
         int exp = (int) (Math.log(size) / Math.log(1024));
         char unit = "KMGTPE".charAt(exp - 1);
         return String.format("%.2f %sB", size / Math.pow(1024, exp), unit);
     }
+
     private void startWorldActivity() {
 
         Activity activity = getActivity();
@@ -536,17 +558,15 @@ public class WorldItemDetailFragment extends Fragment implements View.OnClickLis
 //        }
     }
 
-    @SuppressLint("NonConstantResourceId")
+
     @Override
     public void onClick(View view) {
         int id = view.getId();
         if (id == R.id.button_left) {
             sequence((byte) 0);
-        }
-        else if (id == R.id.button_right) {
+        } else if (id == R.id.button_right) {
             sequence((byte) 1);
-        }
-        else if (id == R.id.button_backup) {
+        } else if (id == R.id.button_backup) {
             startActivity(new Intent(getActivity(), BackupActivity.class).putExtra(World.ARG_WORLD_SERIALIZED, mWorld));
         }
     }

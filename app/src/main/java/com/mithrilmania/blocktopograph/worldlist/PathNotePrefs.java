@@ -2,7 +2,7 @@ package com.mithrilmania.blocktopograph.worldlist;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.os.Build;
+
 import java.util.Map;
 import java.util.LinkedHashMap;
 import java.util.HashSet;
@@ -32,10 +32,8 @@ public class PathNotePrefs {
 
     public boolean removeByPath(String path) {
         Set<String> set = new HashSet<>(getAllRaw());
-        boolean removed = false;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            removed = set.removeIf(item -> item.startsWith(path + SEPARATOR));
-        }
+        boolean removed;
+        removed = set.removeIf(item -> item.startsWith(path + SEPARATOR));
         if (removed) {
             prefs.edit().putStringSet(KEY_SET, set).apply();
         }

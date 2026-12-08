@@ -11,7 +11,7 @@ import java.util.Map;
 public class BlockRegistry {
 
     private int limitedTypes;
-    private Map<String, BlockType> blockTypes;
+    private final Map<String, BlockType> blockTypes;
 
     public BlockRegistry() {
         blockTypes = new Hashtable<>(1024);
@@ -45,7 +45,7 @@ public class BlockRegistry {
     }
 
     @NonNull
-    public Block createBlock(@NonNull KnownBlockRepr legacyBlock) {
+    public Block createBlock(@NonNull LegacyBlockRepr legacyBlock) {
         return new Block(getBlockType(legacyBlock.identifier), legacyBlock, 1);
     }
 

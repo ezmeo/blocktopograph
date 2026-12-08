@@ -6,7 +6,7 @@ import androidx.annotation.NonNull;
 
 import com.mithrilmania.blocktopograph.WorldData;
 import com.mithrilmania.blocktopograph.minecraft.block.Block;
-import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 import com.mithrilmania.blocktopograph.minecraft.Dimension;
 
 import java.nio.ByteBuffer;
@@ -70,7 +70,7 @@ public final class PocketChunk extends Chunk {
             }
         }
 
-        //fill meta-data with 0
+        //fill metadata with 0
         for (; i < POS_SKY_LIGHT; i++) {
             chunk[i] = 0;
         }
@@ -91,7 +91,7 @@ public final class PocketChunk extends Chunk {
         }
 
         //fill biome data
-        for (; i < LENGTH; ) {
+        while (i < LENGTH) {
             chunk[i++] = 1;//biome: plains
             chunk[i++] = (byte) 42;//r
             chunk[i++] = (byte) 42;//g
@@ -169,14 +169,14 @@ public final class PocketChunk extends Chunk {
     }
 
     @NonNull
-    private KnownBlockRepr getKnownBlock(int x, int y, int z, int layer) {
+    private LegacyBlockRepr getKnownBlock(int x, int y, int z, int layer) {
         if (x >= 16 || y >= 128 || z >= 16 || x < 0 || y < 0 || z < 0 || mIsVoid)
-            return KnownBlockRepr.B_0_0_AIR;
+            return LegacyBlockRepr.B_0_0_AIR;
         int offset = getOffset(x, y, z);
         int id = mData.get(POS_BLOCK_IDS + offset) & 0xff;
         int data = mData.get(POS_META_DATA + (offset >>> 1));
         data = (offset & 1) == 1 ? ((data >>> 4) & 0xf) : (data & 0xf);
-        return KnownBlockRepr.getBestBlock(id, data);
+        return LegacyBlockRepr.getBestBlock(id, data);
     }
 
     @Override
@@ -205,7 +205,7 @@ public final class PocketChunk extends Chunk {
     @Override
     public int getHighestBlockYUnderAt(int x, int z, int y) {
         for (int yy = y; yy >= 0; yy--) {
-            if (getKnownBlock(x & 0xf, yy, z & 0xf, 0) != KnownBlockRepr.B_0_0_AIR) return yy;
+            if (getKnownBlock(x & 0xf, yy, z & 0xf, 0) != LegacyBlockRepr.B_0_0_AIR) return yy;
         }
         return -1;
     }
@@ -213,7 +213,7 @@ public final class PocketChunk extends Chunk {
     @Override
     public int getCaveYUnderAt(int x, int z, int y) {
         for (int yy = y; yy >= 0; yy--) {
-            if (getKnownBlock(x & 0xf, yy, z & 0xf, 0) == KnownBlockRepr.B_0_0_AIR) return yy;
+            if (getKnownBlock(x & 0xf, yy, z & 0xf, 0) == LegacyBlockRepr.B_0_0_AIR) return yy;
         }
         return -1;
     }

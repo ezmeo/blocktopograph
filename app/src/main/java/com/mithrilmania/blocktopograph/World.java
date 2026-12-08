@@ -93,7 +93,7 @@ public class World implements Serializable {
 
     public String getWorldDisplayName() {
         if (worldName == null) return null;
-        //return worldname, without special color codes
+        //return world name, without special color codes
         // (character prefixed by the section-sign character)
         return worldName.replaceAll("§.", "");
     }
@@ -104,7 +104,8 @@ public class World implements Serializable {
         LongTag seed = (LongTag) this.level.getChildTagByKey("RandomSeed");
         return seed == null ? 0 : seed.getValue();
     }
-    public long getWorldStartCount(){
+
+    public long getWorldStartCount() {
         LongTag worldStartCount = (LongTag) this.level.getChildTagByKey("worldStartCount");
         return worldStartCount.getValue();
     }
@@ -253,7 +254,7 @@ public class World implements Serializable {
 
             ListTag posVec = (ListTag) player.getChildTagByKey("Pos");
             IntTag dimensionId = (IntTag) player.getChildTagByKey("DimensionId");
-            if(dimensionId == null) dimensionId = new IntTag("DefaultDimensionId",0);
+            if (dimensionId == null) dimensionId = new IntTag("DefaultDimensionId", 0);
             Dimension dimension = Dimension.getDimension(dimensionId.getValue());
             if (dimension == null) dimension = Dimension.OVERWORLD;
 
@@ -314,8 +315,6 @@ public class World implements Serializable {
     }
 
 
-
-
     public void pause() throws WorldData.WorldDBException {
         if (!mBackgroundJobList.isEmpty())
             Log.d(this, "User is doing background job with the app really in background!");
@@ -355,11 +354,11 @@ public class World implements Serializable {
         }
     }
 
-    public void setHaveBackgroundJob(Object object ,boolean haveBackgroundJob) {
-        Log.d(this,"WorldHaveBackgroundjob Toggle to "+haveBackgroundJob);
-        if(haveBackgroundJob){
+    public void setHaveBackgroundJob(Object object, boolean haveBackgroundJob) {
+        Log.d(this, "WorldHaveBackgroundjob Toggle to " + haveBackgroundJob);
+        if (haveBackgroundJob) {
             mBackgroundJobList.add(object.getClass().getName());
-        }else{
+        } else {
             mBackgroundJobList.remove(object.getClass().getName());
         }
     }
@@ -426,7 +425,7 @@ public class World implements Serializable {
         PORTALS("portals"),
         LOCAL_PLAYER("~local_player"),
         AUTONOMOUS_ENTITIES("AutonomousEntities"),
-//        DIMENSION_0("dimension0"),
+        //        DIMENSION_0("dimension0"),
 //        DIMENSION_1("dimension1"),
 //        DIMENSION_2("dimension2");
         MAP("map_"),
@@ -446,6 +445,7 @@ public class World implements Serializable {
     }
 
     public static class WorldLoadException extends Exception {
+        @Serial
         private static final long serialVersionUID = 1812348294537392782L;
 
         public WorldLoadException(String msg) {

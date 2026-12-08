@@ -1,6 +1,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
-    <string name="brand_sub">Por Proto Lambda</string>
+    <string name="brand_sub">Um aplicativo desenvolvido pela comunidade</string>
 
     <string name="title_worlditem_list">Selecione um mundo</string>
     <string name="title_worlditem_detail">Mundo</string>
@@ -24,14 +24,14 @@
         Depois selecione um ícone e a coordenada Y.
         E para finalizar verifique se consegue o encontrar aqui!</string>
 
-    <string name="app_about">Este aplicativo foi criado por <b>Protol Lambda</b> (link removido pois ele solicitou),\ncontribuído por\n<a href="https://github.com/MithrilMania">@MithrilMania</a>,\n<a href="https://github.com/flagmaggot">@flagmaggot</a>,\n<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>,\n<a href="https://github.com/MiemieMethod">@MiemieMethod</a>,\n<a href="https://github.com/LordJunior">@Manuel</a>,\n<a href="https://github.com/rukiroki">@rukiroki</a>\nScrapperBox25, Tcbdxh e muitos outros também. \n\n<a href="https://github.com/ezmeo/blocktopograph/releases/latest">Descarregar</a> no GitHub. \n\nRepositório GitHub atualmente ativo:  \n<a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>  \nSinta-se à vontade para dar estrelas ou fazer fork, ajudar no projeto ou simplesmente adicionar suporte à sua própria linguagem.  \n<b>A sua contribuição no GitHub é bem-vinda!</b>  \nMais informações (incluindo o roteiro, histórico de alterações e informações de ajuda) podem ser encontradas em <a href="https://github.com/ezmeo/blocktopograph">Github</a>: \n\n\nPor favor, faça um backup de todos os seus mundos MCPE queridos caso ocorra corrupção de dados! \nNOTA: O Minecraft pode não carregar um mundo inteiro devido a um único chunk NBT corrompido! \n\n\nEste aplicativo foi desenvolvido e testado para MCPE 0.14.x ~ 26.7x \nAs versões mais antigas do MCPE não são suportadas. \n\n\n\n\nAviso Legal \nEste aplicativo não está afiliado à Minecraft, Mojang AB ou Microsoft. \nEste não é um aplicativo oficial, mas sim um desenvolvido por fãs. \nMinecraft é uma marca registrada da Mojang AB. \nPor favor, observe: \n• NÃO É UM PRODUTO OFICIAL DO MINECRAFT. NÃO APROVADO POR OU ASSOCIADO COM A MOJANG. \nO aplicativo é fornecido \"TÃO COMO ESTÁ\", SEM QUALQUER GARANTIA. \n\n\n\n\nBibliotecas utilizadas \n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n• <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">\nTileview, fork por mithrilmania</a> \n• <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \ncom <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">\nandroid-leveldb, fork por mithrilmania</a></string>
+    <string name="app_about">Este aplicativo foi criado por <b>Protol Lambda</b> (link removido pois ele solicitou),\ncontribuído por\n<a href="https://github.com/MithrilMania">@MithrilMania</a>,\n<a href="https://github.com/flagmaggot">@flagmaggot</a>,\n<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>,\n<a href="https://github.com/MiemieMethod">@MiemieMethod</a>,\n<a href="https://github.com/LordJunior">@Manuel</a>,\n<a href="https://github.com/rukiroki">@rukiroki</a>\nScrapperBox25, Tcbdxh e muitos outros também. \n\n<a href="https://github.com/ezmeo/blocktopograph/releases/latest">Descarregar</a> no GitHub. \n\nRepositório GitHub atualmente ativo:  \n<a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>  \nSinta-se à vontade para dar estrelas ou fazer fork, ajudar no projeto ou simplesmente adicionar suporte à sua própria linguagem.  \n<b>A sua contribuição no GitHub é bem-vinda!</b>  \nMais informações (incluindo o roteiro, histórico de alterações e informações de ajuda) podem ser encontradas em <a href="https://github.com/ezmeo/blocktopograph">Github</a>: \n\n\nPor favor, faça um backup de todos os seus mundos MCPE queridos caso ocorra corrupção de dados! \nNOTA: O Minecraft pode não carregar um mundo inteiro devido a um único chunk NBT corrompido! \n\n\nEste aplicativo foi desenvolvido e testado para MCPE 0.14.x ~ 26.7x \nAs versões mais antigas do MCPE não são suportadas. \n\n\n\n\nAviso Legal \nEste aplicativo não está afiliado à Minecraft, Mojang AB ou Microsoft. \nEste não é um aplicativo oficial, mas sim um desenvolvido por fãs. \nMinecraft é uma marca registrada da Mojang AB. \nPor favor, observe: \n• NÃO É UM PRODUTO OFICIAL DO MINECRAFT. NÃO APROVADO POR OU ASSOCIADO COM A MOJANG. \nO aplicativo é fornecido \"TÃO COMO ESTÁ\", SEM QUALQUER GARANTIA. \n\n\n\n\nBibliotecas utilizadas \n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n• <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">Tileview, fork por mithrilmania</a> \n• <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \ncom <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">android-leveldb, fork por mithrilmania</a></string>
 
     <string name="app_help">A documentação de ajuda para este aplicativo: Ainda não está pronta.\nVocê pode conferir o <a href="https://github.com/ezmeo/blocktopograph">README</a> no Github.</string>
 
     <string name="app_changelog" formatted="false">
         Version: <xliff:g example="0.0.1" id="version">%1$s</xliff:g>
         <![CDATA[<br/><br/>
-        Changelog completo pode ser encontrado em:
+        Changelog completo pode ser encontrado em:<br />
         <a href="https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md">
             https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md
         </a>]]>
@@ -42,9 +42,9 @@
 
     <string name="create_marker_info">
         Ícones de marcador:\n
-        &#8226; marcador_padrão, marcador_azul, marcador_verde, marcador_vermelho \n
-        &#8226; Data-names de entidades (case sensitive) \n
-        &#8226; Data-names de blocos (case sensitive) \n
+        • marcador_padrão, marcador_azul, marcador_verde, marcador_vermelho \n
+        • Data-names de entidades (case sensitive) \n
+        • Data-names de blocos (case sensitive) \n
     </string>
 
     <!-- New as of *The Translation Update* -->

@@ -20,25 +20,24 @@ import com.qozix.tileview.tiles.Tile;
 import java.lang.ref.WeakReference;
 
 
-public class MCTileProvider implements BitmapProvider {
+public record MCTileProvider(
+        WeakReference<WorldActivityInterface> worldProvider) implements BitmapProvider {
 
     public static final String EntitySwitch = "entity";
-    public  static final  String TileEntitySwitch = "tileEntity";
-    public static final int TILESIZE = 256,
+    public static final String TileEntitySwitch = "tileEntity";
+    public static final int TILESIZE = 256;
 
 
-    //TODO the maximum world size is way bigger than the worldsize that this app can handle (due to render glitches & rounding errors)
-    //HALF_WORLDSIZE has to be a power of 2! (It must be perfectly divisible by TILESIZE, which is a power of two)
-    HALF_WORLDSIZE = 1 << 20;
+    public static final int//TODO the maximum world size is way bigger than the worldsize that this app can handle (due to render glitches & rounding errors)
+            //HALF_WORLDSIZE has to be a power of 2! (It must be perfectly divisible by TILESIZE, which is a power of two)
+            HALF_WORLDSIZE = 1 << 20;
 
-    public static int worldSizeInBlocks = 2 * HALF_WORLDSIZE,
-            viewSizeW = worldSizeInBlocks * TILESIZE / Dimension.OVERWORLD.chunkW,
-            viewSizeL = worldSizeInBlocks * TILESIZE / Dimension.OVERWORLD.chunkL;
-
-    public final WeakReference<WorldActivityInterface> worldProvider;
+    public static int worldSizeInBlocks = 2 * HALF_WORLDSIZE;
+    public static int viewSizeW = worldSizeInBlocks * TILESIZE / Dimension.OVERWORLD.chunkW;
+    public static int viewSizeL = worldSizeInBlocks * TILESIZE / Dimension.OVERWORLD.chunkL;
 
     public MCTileProvider(WorldActivityInterface worldProvider) {
-        this.worldProvider = new WeakReference<>(worldProvider);
+        this(new WeakReference<>(worldProvider));
     }
 
     public static Bitmap drawText(String text, Bitmap b, int textColor, int bgColor) {
@@ -89,7 +88,7 @@ public class MCTileProvider implements BitmapProvider {
             // this will be the amount of chunks in the width of one tile
             int invScale = Math.round(1f / scale);
 
-            //scale the amount of pixels, less pixels per block if zoomed out
+            //scale the amount of pixels, fewer pixels per block if zoomed out
             int pixelsPerBlockW = Math.round(pixelsPerBlockW_unscaled * scale);
             int pixelsPerBlockL = Math.round(pixelsPerBlockL_unscaled * scale);
 
@@ -117,7 +116,7 @@ public class MCTileProvider implements BitmapProvider {
             String tileTxt;
 
             //check if the tile is not aligned with its inner chunks
-            //hacky: it must be a single chunk that is to big for the tile, render just the visible part, easy.
+            //hacky: it must be a single chunk that is too big for the tile, render just the visible part, easy.
 
 
             tileTxt = "(" + (minChunkX * 16) + "; " + (minChunkZ * 16) + ")";
@@ -161,9 +160,9 @@ public class MCTileProvider implements BitmapProvider {
             //load all those markers with an async task, this task publishes its progress,
             // the UI thread picks it up and renders the markers
             if (worldProvider.getShowEntityMarkers())
-                new MarkerAsyncTask(worldProvider, minChunkX, minChunkZ, maxChunkX, maxChunkZ, dimension,EntitySwitch).execute();
+                new MarkerAsyncTask(worldProvider, minChunkX, minChunkZ, maxChunkX, maxChunkZ, dimension, EntitySwitch).execute();
             if (worldProvider.getShowTileEntityMarkers())
-                new MarkerAsyncTask(worldProvider, minChunkX, minChunkZ, maxChunkX, maxChunkZ, dimension,TileEntitySwitch).execute();
+                new MarkerAsyncTask(worldProvider, minChunkX, minChunkZ, maxChunkX, maxChunkZ, dimension, TileEntitySwitch).execute();
 
 
             //draw the grid

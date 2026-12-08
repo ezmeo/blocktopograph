@@ -11,9 +11,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
+import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 import com.mithrilmania.blocktopograph.R;
 import com.mithrilmania.blocktopograph.World;
@@ -73,7 +75,7 @@ public final class AdvancedLocatorFragment extends FloatPaneFragment {
         });
         return binding.getRoot();
     }
-
+    
     public static class LocatorPagerAdapter extends FragmentPagerAdapter {
 
         static final int PAGES_COUNT = 3;
@@ -81,7 +83,7 @@ public final class AdvancedLocatorFragment extends FloatPaneFragment {
         private LocatorPlayersFragment locatorPlayersFragment;
         private LocatorMarkersFragment locatorMarkersFragment;
         private LocatorCoordFragment locatorCoordFragment;
-        private WeakReference<AdvancedLocatorFragment> owner;
+        private final WeakReference<AdvancedLocatorFragment> owner;
 
         LocatorPagerAdapter(FragmentManager fm, AdvancedLocatorFragment owner) {
             super(fm);
@@ -128,16 +130,12 @@ public final class AdvancedLocatorFragment extends FloatPaneFragment {
         public CharSequence getPageTitle(int position) {
             AdvancedLocatorFragment owner = this.owner.get();
             if (owner == null) return null;
-            switch (position) {
-                case 1:
-                    return owner.getString(R.string.locator_page_player);
-                case 2:
-                    return owner.getString(R.string.locator_page_marker);
-                case 0:
-                    return owner.getString(R.string.locator_page_coor);
-                default:
-                    return null;
-            }
+            return switch (position) {
+                case 1 -> owner.getString(R.string.locator_page_player);
+                case 2 -> owner.getString(R.string.locator_page_marker);
+                case 0 -> owner.getString(R.string.locator_page_coor);
+                default -> null;
+            };
         }
 
         @NonNull
@@ -156,16 +154,12 @@ public final class AdvancedLocatorFragment extends FloatPaneFragment {
                 // Try not trigger a crash.
                 return getAnyPlaceHolderFragment();
             }
-            switch (i) {
-                case 1:
-                    return getLocatorPlayersFragment(owner);
-                case 2:
-                    return getLocatorMarkersFragment(owner);
-                case 0:
-                    return getLocatorCoordFragment(owner);
-                default:
-                    return getAnyPlaceHolderFragment();
-            }
+            return switch (i) {
+                case 1 -> getLocatorPlayersFragment(owner);
+                case 2 -> getLocatorMarkersFragment(owner);
+                case 0 -> getLocatorCoordFragment(owner);
+                default -> getAnyPlaceHolderFragment();
+            };
         }
 
         @Override

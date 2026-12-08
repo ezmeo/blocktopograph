@@ -3,11 +3,16 @@ package com.mithrilmania.blocktopograph.map.edit;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -19,7 +24,7 @@ import com.jbvincey.nestedradiobutton.NestedRadioGroupManager;
 import com.mithrilmania.blocktopograph.R;
 import com.mithrilmania.blocktopograph.minecraft.block.Block;
 import com.mithrilmania.blocktopograph.minecraft.block.BlockRegistry;
-import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 import com.mithrilmania.blocktopograph.minecraft.block.ListingBlock;
 import com.mithrilmania.blocktopograph.databinding.FragSerachAndReplaceBinding;
 import com.mithrilmania.blocktopograph.databinding.IncludeBlockBinding;
@@ -36,12 +41,6 @@ import static android.app.Activity.RESULT_OK;
 public class SearchAndReplaceFragment extends DialogFragment {
 
     public static final String CONFIG = "config";
-    private static final int REQUEST_CODE = 2012;
-    private static final int[] REQ_OFFSET_IDS = {
-            R.id.search_block_any, R.id.search_block_bg,
-            R.id.search_block_fg, R.id.replace_block_any,
-            R.id.replace_block_bg, R.id.replace_block_fg
-    };
     private FragSerachAndReplaceBinding mBinding;
     private SelectionMenuFragment.EditFunctionEntry mEntry;
     private ToolTipsManager mToolTipsManager;
@@ -60,38 +59,79 @@ public class SearchAndReplaceFragment extends DialogFragment {
         mBinding = DataBindingUtil.inflate(inflater, R.layout.frag_serach_and_replace, container, false);
         // Saved instance has highest priority to be recovered.
         Serializable ser;
-        if (savedInstanceState != null && (ser = savedInstanceState.getSerializable(CONFIG)) instanceof SnrConfig) {
-            SnrConfig cfg = (SnrConfig) ser;
-            recoverSearchIn(cfg.searchMode);
-            recoverPlaceIn(cfg.placeMode);
-            switch (cfg.searchMode) {
-                case 1:
-                case 2:
-                case 3:
-                    recoverBlock(mBinding.searchBlockAny, cfg.searchBlockMain);
-                    break;
-                case 4:
-                    recoverBlock(mBinding.searchBlockBg, cfg.searchBlockSub);
-                    recoverBlock(mBinding.searchBlockFg, cfg.searchBlockMain);
-                    break;
+        SnrConfig cfg;
+        assert savedInstanceState != null;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU){
+            ser = savedInstanceState.getSerializable(CONFIG);
+            if (ser instanceof SnrConfig){
+                cfg = (SnrConfig) ser;
+                recoverSearchIn(cfg.searchMode);
+                recoverPlaceIn(cfg.placeMode);
+                switch (cfg.searchMode) {
+                    case 1:
+                    case 2:
+                    case 3:
+                        recoverBlock(mBinding.searchBlockAny, cfg.searchBlockMain);
+                        break;
+                    case 4:
+                        recoverBlock(mBinding.searchBlockBg, cfg.searchBlockSub);
+                        recoverBlock(mBinding.searchBlockFg, cfg.searchBlockMain);
+                        break;
+                }
+                switch (cfg.placeMode) {
+                    case 1:
+                    case 2:
+                        recoverBlock(mBinding.replaceBlockAny, cfg.placeBlockMain);
+                        break;
+                    case 3:
+                        recoverBlock(mBinding.replaceBlockBg, cfg.placeBlockSub);
+                        recoverBlock(mBinding.replaceBlockFg, cfg.placeBlockMain);
+                }
+                //mBinding.cbIgsub.setChecked(cfg.ignoreSubId);
+            } else {
+                setBlockToItem(mBinding.searchBlockAny, ListingBlock.B_2_GRASS_BLOCK);
+                setBlockToItem(mBinding.searchBlockBg, ListingBlock.B_0_AIR);
+                setBlockToItem(mBinding.searchBlockFg, ListingBlock.B_2_GRASS_BLOCK);
+                setBlockToItem(mBinding.replaceBlockAny, ListingBlock.B_20_GLASS);
+                setBlockToItem(mBinding.replaceBlockFg, ListingBlock.B_20_GLASS);
+                setBlockToItem(mBinding.replaceBlockBg, ListingBlock.B_9_WATER);
             }
-            switch (cfg.placeMode) {
-                case 1:
-                case 2:
-                    recoverBlock(mBinding.replaceBlockAny, cfg.placeBlockMain);
-                    break;
-                case 3:
-                    recoverBlock(mBinding.replaceBlockBg, cfg.placeBlockSub);
-                    recoverBlock(mBinding.replaceBlockFg, cfg.placeBlockMain);
+        }
+        else
+        {
+            cfg = savedInstanceState.getSerializable(CONFIG, SnrConfig.class);
+            if (cfg != null) {
+                recoverSearchIn(cfg.searchMode);
+                recoverPlaceIn(cfg.placeMode);
+                switch (cfg.searchMode) {
+                    case 1:
+                    case 2:
+                    case 3:
+                        recoverBlock(mBinding.searchBlockAny, cfg.searchBlockMain);
+                        break;
+                    case 4:
+                        recoverBlock(mBinding.searchBlockBg, cfg.searchBlockSub);
+                        recoverBlock(mBinding.searchBlockFg, cfg.searchBlockMain);
+                        break;
+                }
+                switch (cfg.placeMode) {
+                    case 1:
+                    case 2:
+                        recoverBlock(mBinding.replaceBlockAny, cfg.placeBlockMain);
+                        break;
+                    case 3:
+                        recoverBlock(mBinding.replaceBlockBg, cfg.placeBlockSub);
+                        recoverBlock(mBinding.replaceBlockFg, cfg.placeBlockMain);
+                        //mBinding.cbIgsub.setChecked(cfg.ignoreSubId);
+                }
+            } else {
+                setBlockToItem(mBinding.searchBlockAny, ListingBlock.B_2_GRASS_BLOCK);
+                setBlockToItem(mBinding.searchBlockBg, ListingBlock.B_0_AIR);
+                setBlockToItem(mBinding.searchBlockFg, ListingBlock.B_2_GRASS_BLOCK);
+                setBlockToItem(mBinding.replaceBlockAny, ListingBlock.B_20_GLASS);
+                setBlockToItem(mBinding.replaceBlockFg, ListingBlock.B_20_GLASS);
+                setBlockToItem(mBinding.replaceBlockBg, ListingBlock.B_9_WATER);
             }
-            //mBinding.cbIgsub.setChecked(cfg.ignoreSubId);
-        } else {
-            setBlockToItem(mBinding.searchBlockAny, ListingBlock.B_2_GRASS_BLOCK);
-            setBlockToItem(mBinding.searchBlockBg, ListingBlock.B_0_AIR);
-            setBlockToItem(mBinding.searchBlockFg, ListingBlock.B_2_GRASS_BLOCK);
-            setBlockToItem(mBinding.replaceBlockAny, ListingBlock.B_20_GLASS);
-            setBlockToItem(mBinding.replaceBlockFg, ListingBlock.B_20_GLASS);
-            setBlockToItem(mBinding.replaceBlockBg, ListingBlock.B_9_WATER);
         }
 
         mBinding.searchIn.setOnCheckedChangeListener(this::onCheckedChanged);
@@ -180,7 +220,7 @@ public class SearchAndReplaceFragment extends DialogFragment {
 
     @NonNull
     private Block convertListingBlockToBlock(ListingBlock listingBlock) {
-        if (listingBlock == null) return registry.createBlock(KnownBlockRepr.B_0_0_AIR);
+        if (listingBlock == null) return registry.createBlock(LegacyBlockRepr.B_0_0_AIR);
         return registry.createBlock(listingBlock.getIdentifier());
     }
 
@@ -214,48 +254,105 @@ public class SearchAndReplaceFragment extends DialogFragment {
     }
 
     private void onBlockItemClick(@NonNull View view) {
-        int req = REQUEST_CODE;
         int id = view.getId();
-        for (int i = 0; i < REQ_OFFSET_IDS.length; i++) {
-            if (REQ_OFFSET_IDS[i] == id) {
-                req += i;
-                break;
-            }
-        }
-        startActivityForResult(
-                new Intent(view.getContext(), PickBlockActivity.class), req
-        );
+        if (id == R.id.search_block_any) launcherSearchBlockAny.launch(new Intent(view.getContext(), PickBlockActivity.class));
+        else if (id == R.id.search_block_bg) launcherSearchBlockBg.launch(new Intent(view.getContext(), PickBlockActivity.class));
+        else if (id == R.id.search_block_fg) launcherSearchBlockFg.launch(new Intent(view.getContext(), PickBlockActivity.class));
+        else if (id == R.id.replace_block_any) launcherReplaceBlockAny.launch(new Intent(view.getContext(), PickBlockActivity.class));
+        else if (id == R.id.replace_block_bg) launcherReplaceBlockBg.launch(new Intent(view.getContext(), PickBlockActivity.class));
+        else if(id == R.id.replace_block_fg) launcherReplaceBlockFg.launch(new Intent(view.getContext(), PickBlockActivity.class));
     }
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        if (resultCode == RESULT_OK && data != null) {
-            ListingBlock block = (ListingBlock) data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK);
-            switch (requestCode - REQUEST_CODE) {
-                case 0:
-                    setBlockToItem(mBinding.searchBlockAny, block);
-                    break;
-                case 1:
-                    setBlockToItem(mBinding.searchBlockBg, block);
-                    break;
-                case 2:
-                    setBlockToItem(mBinding.searchBlockFg, block);
-                    break;
-                case 3:
-                    setBlockToItem(mBinding.replaceBlockAny, block);
-                    break;
-                case 4:
-                    setBlockToItem(mBinding.replaceBlockBg, block);
-                    break;
-                case 5:
-                    setBlockToItem(mBinding.replaceBlockFg, block);
-                    break;
-            }
-            return;
-        }
-        super.onActivityResult(requestCode, resultCode, data);
-    }
 
+    ActivityResultLauncher<Intent> launcherSearchBlockAny = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<>() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+            int resultCode = result.getResultCode();
+            Intent data = result.getData();
+            if (resultCode == RESULT_OK && data != null) {
+                ListingBlock block;
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {block = (ListingBlock) data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK);}
+                else {block = data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK, ListingBlock.class);}
+                assert block != null;
+                setBlockToItem(mBinding.searchBlockAny, block);
+            }
+        }
+    });
+
+    ActivityResultLauncher<Intent> launcherSearchBlockBg = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<>() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+            int resultCode = result.getResultCode();
+            Intent data = result.getData();
+            if (resultCode == RESULT_OK && data != null) {
+                ListingBlock block;
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {block = (ListingBlock) data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK);}
+                else {block = data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK, ListingBlock.class);}
+                assert block != null;
+                setBlockToItem(mBinding.searchBlockBg, block);
+            }
+        }
+    });
+
+    ActivityResultLauncher<Intent> launcherSearchBlockFg = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<>() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+            int resultCode = result.getResultCode();
+            Intent data = result.getData();
+            if (resultCode == RESULT_OK && data != null) {
+                ListingBlock block;
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {block = (ListingBlock) data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK);}
+                else {block = data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK, ListingBlock.class);}
+                assert block != null;
+                setBlockToItem(mBinding.searchBlockFg, block);
+            }
+        }
+    });
+
+    ActivityResultLauncher<Intent> launcherReplaceBlockAny = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<>() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+            int resultCode = result.getResultCode();
+            Intent data = result.getData();
+            if (resultCode == RESULT_OK && data != null) {
+                ListingBlock block;
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {block = (ListingBlock) data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK);}
+                else {block = data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK, ListingBlock.class);}
+                assert block != null;
+                setBlockToItem(mBinding.replaceBlockAny, block);
+            }
+        }
+    });
+
+    ActivityResultLauncher<Intent> launcherReplaceBlockBg = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<>() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+            int resultCode = result.getResultCode();
+            Intent data = result.getData();
+            if (resultCode == RESULT_OK && data != null) {
+                ListingBlock block;
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {block = (ListingBlock) data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK);}
+                else {block = data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK, ListingBlock.class);}
+                assert block != null;
+                setBlockToItem(mBinding.replaceBlockBg, block);
+            }
+        }
+    });
+
+    ActivityResultLauncher<Intent> launcherReplaceBlockFg = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<>() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+            int resultCode = result.getResultCode();
+            Intent data = result.getData();
+            if (resultCode == RESULT_OK && data != null) {
+                ListingBlock block;
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {block = (ListingBlock) data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK);}
+                else {block = data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK, ListingBlock.class);}
+                assert block != null;
+                setBlockToItem(mBinding.replaceBlockFg, block);
+            }
+        }
+    });
     private void setBlockToItem(@NonNull IncludeBlockBinding item, @NonNull ListingBlock block) {
         item.icon.setImageBitmap(block.getIcon(getResources().getAssets()));
         UiUtil.blendBlockColor(item.getRoot(), block);

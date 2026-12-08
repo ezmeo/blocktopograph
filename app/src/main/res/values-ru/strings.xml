@@ -180,7 +180,7 @@ NBT редактором миров Minecraft для Android.
 3. Нажмите кнопку \"+\", чтобы добавить слой.
 4. Проведите пальцем влево, чтобы удалить слой."</string>
     <string name="edit_layer_amount">Количество:</string>
-    <string name="edit_layer_amount_constrait">Сумма всех слоев должна быть не менее 0 и не более 127.</string>
+    <string name="edit_layer_amount_constrait">Сумма всех слоев должна быть не менее 0 и не более %1$d.</string>
     <string name="edit_paste_overwrite">Вставить (заменив текущий(е) тег(и))</string>
     <string name="edit_paste_sub_tag">Вставить (как вложенный тег)</string>
     <string name="edit_rename">Переименовать</string>
@@ -308,7 +308,7 @@ NBT редактором миров Minecraft для Android.
     <string name="map_options">Параметры карты</string>
     <string name="map_picer_scale_guide">Вы можете масштабировать изображение и сделать его больше. Минимальный масштаб - 1 пиксель на 1 блок.</string>
     <string name="map_picer_selection_too_large">Выбранная область слишком велика</string>
-    <string name="map_picer_selection_too_large_detail">Выбранная вами область слишком большая. Ширина и высота должны быть в пределах %1$d блоков, и площадь должна быть в пределах %2$d блоков².</string>
+    <string name="map_picer_selection_too_large_detail">Выбранная вами область слишком большая:(%3$dx%4$d). Ширина и высота должны быть в пределах %1$d блоков, и площадь должна быть в пределах %2$d блоков².</string>
     <string name="map_picer_use_selection_instead">"Мир слишком огромный. Вы можете:
 (1) Использовать аналогичный инструмент на ПК;
 (2) Начать выбор части мира, а не всего целиком и нажать \"Создать картину\" в меню выбора."</string>

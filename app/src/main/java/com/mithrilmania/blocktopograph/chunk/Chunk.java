@@ -5,12 +5,13 @@ import androidx.annotation.NonNull;
 import com.mithrilmania.blocktopograph.Log;
 import com.mithrilmania.blocktopograph.WorldData;
 import com.mithrilmania.blocktopograph.minecraft.block.Block;
-import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 import com.mithrilmania.blocktopograph.minecraft.Dimension;
 
 import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.util.List;
+import java.util.Objects;
 
 public abstract class Chunk {
 
@@ -43,19 +44,17 @@ public abstract class Chunk {
     public static Chunk createEmpty(@NonNull WorldData worldData, int chunkX, int chunkZ, Dimension dimension,
                                     Version createOfVersion) {
         Chunk chunk;
-        switch (createOfVersion) {
-            case V1_2_PLUS:
-                try {
-                    worldData.writeChunkData(chunkX, chunkZ, ChunkTag.GENERATOR_STAGE, dimension, (byte) 0, false, new byte[]{2, 0, 0, 0});
-                    worldData.writeChunkData(chunkX, chunkZ, ChunkTag.VERSION, dimension, (byte) 0, false, new byte[]{0xf});
-                    chunk = new BedrockChunk(worldData, createOfVersion, chunkX, chunkZ, dimension, true);
-                } catch (Exception e) {
-                    Log.d(Chunk.class, e);
-                    chunk = new VoidChunk(worldData, createOfVersion, chunkX, chunkZ, dimension);
-                }
-                break;
-            default:
+        if (Objects.requireNonNull(createOfVersion) == Version.V1_2_PLUS) {
+            try {
+                worldData.writeChunkData(chunkX, chunkZ, ChunkTag.GENERATOR_STAGE, dimension, (byte) 0, false, new byte[]{2, 0, 0, 0});
+                worldData.writeChunkData(chunkX, chunkZ, ChunkTag.VERSION, dimension, (byte) 0, false, new byte[]{0xf});
+                chunk = new BedrockChunk(worldData, createOfVersion, chunkX, chunkZ, dimension, true);
+            } catch (Exception e) {
+                Log.d(Chunk.class, e);
                 chunk = new VoidChunk(worldData, createOfVersion, chunkX, chunkZ, dimension);
+            }
+        } else {
+            chunk = new VoidChunk(worldData, createOfVersion, chunkX, chunkZ, dimension);
         }
         return chunk;
     }
@@ -65,7 +64,7 @@ public abstract class Chunk {
         Version version;
         try {
             byte[] data = worldData.getChunkData(chunkX, chunkZ, ChunkTag.VER, dimension, (byte) 0, false);
-            if (data == null){
+            if (data == null) {
                 data = worldData.getChunkData(chunkX, chunkZ, ChunkTag.VERSION, dimension, (byte) 0, false);
             }
             if (data == null && createIfMissing)
@@ -149,11 +148,11 @@ public abstract class Chunk {
 
     @NonNull
     protected Block getAir() {
-        return mWorldData.get().mBlockRegistry.createBlock(KnownBlockRepr.B_0_0_AIR);
+        return mWorldData.get().mBlockRegistry.createBlock(LegacyBlockRepr.B_0_0_AIR);
     }
 
     public void deleteThis(boolean deleteEntity) throws Exception {
-        Log.d(this,"delete: x: "+mChunkX+ " z: "+mChunkZ);
+        Log.d(this, "delete: x: " + mChunkX + " z: " + mChunkZ);
         WorldData worldData = mWorldData.get();
         if (worldData == null) throw new RuntimeException("World data is null.");
 //        worldData.removeChunkData(mChunkX, mChunkZ, ChunkTag.VERSION, mDimension, (byte) 0, false);
@@ -169,15 +168,15 @@ public abstract class Chunk {
 //        for (byte i = 0; i < 16; i++) {
 //            worldData.removeChunkData(mChunkX, mChunkZ, ChunkTag.TERRAIN, mDimension, i, true);
 //        }
-        byte[] dimention = new byte[]{
+        byte[] dimension = new byte[]{
                 (byte) (mDimension.id & 0xFF),
                 (byte) ((mDimension.id >> 8) & 0xFF),
                 (byte) ((mDimension.id >> 16) & 0xFF),
                 (byte) ((mDimension.id >> 24) & 0xFF),
         };
         byte[] chunk_X_Z = new byte[8];
-        System.arraycopy(WorldData.getReversedBytes(mChunkX),0,chunk_X_Z,0,4);
-        System.arraycopy(WorldData.getReversedBytes(mChunkZ),0,chunk_X_Z,4,4);
+        System.arraycopy(WorldData.getReversedBytes(mChunkX), 0, chunk_X_Z, 0, 4);
+        System.arraycopy(WorldData.getReversedBytes(mChunkZ), 0, chunk_X_Z, 4, 4);
 //                {
 //                (byte) (mChunkX & 0xFF),
 //                (byte) ((mChunkX >> 8) & 0xFF),
@@ -189,36 +188,36 @@ public abstract class Chunk {
 //                (byte) ((mChunkZ >> 24) & 0xFF)
 //        };
         List<byte[]> seemsKeys = worldData.findKeysWithPrefix(chunk_X_Z);
-        for(byte[] key : seemsKeys){
-            if(key.length == 9 || key.length == 10){
-                if(mDimension == Dimension.OVERWORLD){
+        for (byte[] key : seemsKeys) {
+            if (key.length == 9 || key.length == 10) {
+                if (mDimension == Dimension.OVERWORLD) {
                     worldData.deleteKey(key);
                 }
-            }else if(key.length == 13 || key.length == 14){
-                if(mDimension == Dimension.NETHER){
-                    if(key[8] == (byte) 1){
+            } else if (key.length == 13 || key.length == 14) {
+                if (mDimension == Dimension.NETHER) {
+                    if (key[8] == (byte) 1) {
                         worldData.deleteKey(key);
                     }
-                }else if(mDimension == Dimension.END){
-                    if(key[8] == (byte) 2){
+                } else if (mDimension == Dimension.END) {
+                    if (key[8] == (byte) 2) {
                         worldData.deleteKey(key);
                     }
                 }
             }
         }
-        if(deleteEntity){
+        if (deleteEntity) {
             byte[] digpString = "digp".getBytes();
 
-            if(mDimension == Dimension.OVERWORLD){
+            if (mDimension == Dimension.OVERWORLD) {
                 byte[] digpByte = new byte[12];
-                System.arraycopy(digpString,0,digpByte,0,digpString.length);
-                System.arraycopy(chunk_X_Z,0,digpByte,digpString.length,chunk_X_Z.length);
+                System.arraycopy(digpString, 0, digpByte, 0, digpString.length);
+                System.arraycopy(chunk_X_Z, 0, digpByte, digpString.length, chunk_X_Z.length);
                 worldData.deleteEntityOfChunk(digpByte);
-            }else if(mDimension == Dimension.NETHER || mDimension == Dimension.END){
+            } else if (mDimension == Dimension.NETHER || mDimension == Dimension.END) {
                 byte[] digpByte = new byte[16];
-                System.arraycopy(digpString,0,digpByte,0,digpString.length);
-                System.arraycopy(chunk_X_Z,0,digpByte,digpString.length,chunk_X_Z.length);
-                System.arraycopy(dimention,0,digpByte,digpString.length + chunk_X_Z.length,dimention.length);
+                System.arraycopy(digpString, 0, digpByte, 0, digpString.length);
+                System.arraycopy(chunk_X_Z, 0, digpByte, digpString.length, chunk_X_Z.length);
+                System.arraycopy(dimension, 0, digpByte, digpString.length + chunk_X_Z.length, dimension.length);
                 worldData.deleteEntityOfChunk(digpByte);
             }
         }
@@ -226,7 +225,7 @@ public abstract class Chunk {
         mIsError = true;
     }
 
-    
+
     public final NBTChunkData getEntity() {
         return mEntity;
     }

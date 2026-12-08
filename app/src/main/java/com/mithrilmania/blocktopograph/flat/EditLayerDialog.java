@@ -1,12 +1,17 @@
 package com.mithrilmania.blocktopograph.flat;
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
 
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.databinding.DataBindingUtil;
@@ -29,7 +34,6 @@ import static com.mithrilmania.blocktopograph.flat.EditFlatFragment.EXTRA_KEY_LI
 
 public final class EditLayerDialog extends AppCompatActivity {
 
-    public static final int REQUEST_CODE_PICK_BLOCK = 2014;
     private boolean mIsAdd;
     private int mExistingSum;
     private int mMaxHeight;
@@ -49,13 +53,26 @@ public final class EditLayerDialog extends AppCompatActivity {
             finish();
             return;
         }
-        Serializable ser = intent.getSerializableExtra(EXTRA_KEY_LIST_LAYER);
-        if (!(ser instanceof Layer)) {
-            Log.d(this, "wtf?");
-            finish();
-            return;
+        Serializable ser;
+        Layer layer;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU){
+            ser = intent.getSerializableExtra(EXTRA_KEY_LIST_LAYER);
+            if (!(ser instanceof Layer)) {
+                Log.d(this, "wtf?");
+                finish();
+                return;
+            }
+            layer = (Layer) ser;
         }
-        Layer layer = (Layer) ser;
+        else {
+            layer = intent.getSerializableExtra(EXTRA_KEY_LIST_LAYER, Layer.class);
+            if(layer == null) {
+                Log.d(this, "wtf");
+                finish();
+                return;
+            }
+        }
+
 
         mPositon = intent.getIntExtra(EXTRA_KEY_LIST_INDEX, -1);
         mBinding.setLayer(layer);
@@ -81,16 +98,17 @@ public final class EditLayerDialog extends AppCompatActivity {
                 mBinding.amount.testValidity();
             }
         });
-        amountBar.addValidator(new AmountValidator(getString(R.string.edit_layer_amount_constrait,mMaxHeight)));
+        amountBar.addValidator(new AmountValidator(getString(R.string.edit_layer_amount_constrait, mMaxHeight)));
 
         mBinding.icon.setImageBitmap(layer.block.getIcon(getAssets()));
         UiUtil.blendBlockColor(mBinding.frame, layer.block);
     }
 
     public void onClickChangeBlock(View view) {
-        startActivityForResult(
-                new Intent(this, PickBlockActivity.class), REQUEST_CODE_PICK_BLOCK
-        );
+//        startActivityForResult(
+//                new Intent(this, PickBlockActivity.class), REQUEST_CODE_PICK_BLOCK
+//        );
+        launcher.launch(new Intent(this, PickBlockActivity.class));
     }
 
     public void onClickPositiveButton(View view) {
@@ -109,25 +127,25 @@ public final class EditLayerDialog extends AppCompatActivity {
                 .putExtra(EXTRA_KEY_LIST_LAYER, layer));
         finish();
     }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        switch (requestCode) {
-            case REQUEST_CODE_PICK_BLOCK: {
-                if (resultCode != RESULT_OK) return;
-                assert data != null;
-                ListingBlock block = (ListingBlock) data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK);
-                Layer layer = mBinding.getLayer();
-                layer.block = block;
-                mBinding.setLayer(layer);
-                mBinding.icon.setImageBitmap(layer.block.getIcon(getAssets()));
-                UiUtil.blendBlockColor(mBinding.frame, block);
-                //mBinding.notifyChange();
-                return;
-            }
+    ActivityResultLauncher<Intent> launcher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<>() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+            int resultCode = result.getResultCode();
+            Intent data = result.getData();
+            if (resultCode != RESULT_OK) return;
+            assert data != null;
+            ListingBlock block;
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU){block = (ListingBlock) data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK);}
+            else {block = data.getSerializableExtra(PickBlockActivity.EXTRA_KEY_BLOCK, ListingBlock.class);}
+            Layer layer = mBinding.getLayer();
+            layer.block = block;
+            mBinding.setLayer(layer);
+            mBinding.icon.setImageBitmap(layer.block.getIcon(getAssets()));
+            UiUtil.blendBlockColor(mBinding.frame, block);
+            //mBinding.notifyChange();
         }
-        super.onActivityResult(requestCode, resultCode, data);
-    }
+    });
+
 
     public class AmountValidator extends Validator {
 

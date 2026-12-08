@@ -10,16 +10,18 @@ import json
 import wikitextparser as wtp
 import numpy as np
 
-Wiki_html = ".\\blocksWiki.html"
-Sav = ".\\blocksWiki.json"
-Sav2 = ".\\blocksWiki2.json"
-Url_host = "https://minecraft.gamepedia.com"
+Wiki_html = "./wikisrc/blocks.html"
+Sav = "./build/blockswiki.json"
+Sprite_sheet = "./build/block_sprite_sheet.png"
+Blocks_json = "./build/blocks.json"
+Url_host = "https://zh.minecraft.wiki"
 Headers = {
     "cache-control": "max-age=0",
     "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.117 Safari/537.36",
     "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9",
     "cookie": "crfgL0cSt0r=true; Geo=^{^%^22region^%^22:^%^22CA^%^22^%^2C^%^22country^%^22:^%^22US^%^22^%^2C^%^22continent^%^22:^%^22NA^%^22^}; _gid=GA1.2.1134239218.1579079756; usprivacy=1NNN; wikia_beacon_id=Uvlr8mGCp1; tracking_session_id=osGf6QyudA; VEE=wikitext; pv_number=4; pv_number_global=4"
 }
+# 我发现加上这个Header反而会触发风控（TMD试了好多方法过验证）
 
 
 def parse_color(tag, color):
@@ -56,7 +58,7 @@ def parse_name(tag):
 
 
 def parse_list():
-    """Copy & Paste the 5 tables containing Bedrock version blocks
+    """Copy & Paste the tables containing Bedrock version blocks
         from wiki into a text file then parse it using this function.
     """
     List = []
@@ -70,7 +72,7 @@ def parse_list():
             # 1. icon
             imgs = cols[0].select('img')
             if len(imgs) > 1:
-                raise Error()
+                raise RuntimeError()
             elif len(imgs) == 1:
                 for img in imgs:
                     entry['icon_src'] = img.attrs['src']
@@ -93,7 +95,7 @@ def parse_list():
             entry['note_n'] = True if 'N' in notations else False
             entry['note_e'] = True if 'E' in notations else False
             # 5. page links
-            if '(unused)' not in cols[4].text:
+            if '（未使用）' not in cols[4].text:
                 url = cols[4].select('td>a')[0].attrs['href']
                 if '#' in url:
                     url = url[0: url.index('#')]
@@ -101,7 +103,7 @@ def parse_list():
             else:
                 entry['page'] = '[]'
             # 6. name
-            block['name'] = re.sub(r'\([^)]*\)', '',
+            entry['name'] = re.sub(r'\([^)]*\)', '',
                                    re.sub(r'[\r\n]', '', parse_name(cols[4]).strip()))
             List.append(entry)
     open(Sav, 'w').write(json.dumps(List))
@@ -208,17 +210,16 @@ def upgrade_list_get_block_states_wikitext():
 
 
 def upgrade_list_get_icons():
-    """Get icons according to their url and store in base64 format within the
-        list. CurseCdn is really faster than gamepedia."""
+    """Get icons according to their url and store in base64 format within the list."""
     List = json.loads(open(Sav).read())
     for block in List:
         if block.get('icon') is None:
             src = block.get('icon_src')
             if src is None:
-                input(block['identifier'])
-            elif 'http' not in src:
-                input(f"fuck{block['identifier']}")
-            else:
+                input(f"empty {block['identifier']}")
+            #elif 'http' not in src:
+            #    input(f"404 {block['identifier']}")
+            elif block.get("id_color") != "gray" :
                 if block.get('identifier', '').endswith('_sign'):
                     repl = '/84px'
                 else:
@@ -226,9 +227,9 @@ def upgrade_list_get_icons():
                 src = re.sub(r'/[0-9]+px', repl, src)
                 try:
                     block['icon'] = b64encode(
-                        req.get(src, headers=Headers, verify=False).content).decode('ascii')
+                        req.get(Url_host+src).content).decode('ascii')
                 except:
-                    input(f"suck{block['identifier']}")  # 606484120126
+                    input(f"error retrieving icon for {block['identifier']}")
     open(Sav, 'w').write(json.dumps(List, indent=4))
 
 
@@ -239,7 +240,7 @@ def update_list_generate_icons():
         is also generated for preview."""
     List = json.loads(open(Sav).read())
     icons_cnt = 0
-    cols_cnt = 20
+    cols_cnt = 32
     size_per_icon = 120
     width = size_per_icon * cols_cnt
     for block in List:
@@ -274,36 +275,75 @@ def update_list_generate_icons():
             x = 0
             y += size_per_icon
     del colors_draw
-    colors.save('block_colors.png')
-    icons.save('block_icons.png')
+    colors.save('./build/block_colors.png')
+    icons.save(Sprite_sheet)
     open(Sav, 'w').write(json.dumps(List, indent=4))
 
 
 def generate_listing_blocks_enum():
     List = json.loads(open(Sav).read())
-    with open('listing_blocks.txt', 'w') as hole:
+    with open('./build/listing_blocks.txt', 'w') as hole:
         for i in range(len(List)):
             block = List[i]
-            if block['identifier'].startswith('element_') or i == len(List) - 1:
+            if isinstance(block['id_color'],str) and block['id_color']=='gray':
                 hole.write('//')
             hole.write(
-                f'B_{str(block.get("id","XX"))}_{block["identifier"].upper()}('
+                f'B_{ str.replace( str(block.get("id","XX")) ,"-","N") }_{block["identifier"].upper()}('
             )
             hole.write(
                 f'"minecraft:{block["identifier"]}", {block.get("id",-1)}, ')
-            hole.write(f'"{block.get("name","<Unknown>")}", ')
+            hole.write(f'R.string.block_{block["identifier"]}, ')
+            #hole.write(f'"{block.get("name","<Unknown>")}", ')
             hole.write(f'{block.get("icon_x",-1)}, {block.get("icon_y",0)}, ')
             hole.write(f'{block.get("icon_r",-1)}, {block.get("icon_g",0)}, ')
             hole.write(f'{block.get("icon_b",0)})')
-            hole.write(';'if i == len(List) - 2 else',')
+            hole.write(';'if i == len(List) - 1 else',')
             hole.write('\n')
+            
+    with open('./build/strings_blocks_zh.xml', 'w') as xml_cn:
+        for i in range(len(List)):
+            block = List[i]
+            if isinstance(block['id_color'],str) and block['id_color']=='gray':
+                continue
+            xml_cn.write(
+                f'<string name="block_{block["identifier"]}">{block.get("name","未知")}</string>')
+            xml_cn.write('\n')
+            
+    with open('./build/strings_blocks_en.xml', 'w') as xml_en:
+        for i in range(len(List)):
+            block = List[i]
+            if isinstance(block['id_color'],str) and block['id_color']=='gray':
+                continue
+            xml_en.write(
+                f'<string name="block_{block["identifier"]}">{ str.title( str.replace(block.get("identifier","unknown"), '_', ' ') ) }</string>')
+            xml_en.write('\n')
 
+def generate_listing_block_json():
+    List = json.loads(open(Sav).read())
+    listing_block = []
+    for block in List:
+        if isinstance(block['id_color'],str) and block['id_color']=='gray':
+            continue
+        entry = {}
+        entry['id'] = f'minecraft:{block["identifier"]}'
+        entry['legacy_id'] = block.get("id",-1)
+        entry['sprite_x'] = block.get("icon_x",-1)
+        entry['sprite_y'] = block.get("icon_y",-1)
+        entry['map_color_r'] = block.get("icon_r",0)
+        entry['map_color_g'] = block.get("icon_g",0)
+        entry['map_color_b'] = block.get("icon_b",0)
+        
+        
+        
+        listing_block.append(entry)
+    open(Blocks_json, 'w').write(json.dumps(listing_block))
 
 def __main__():
-    # upgrade_list_get_icons()
-    # update_list_generate_icons()
+    parse_list()
+    upgrade_list_get_icons()
+    update_list_generate_icons()
     generate_listing_blocks_enum()
-
+    #generate_listing_block_json()
 
 if __name__ == '__main__':
     __main__()

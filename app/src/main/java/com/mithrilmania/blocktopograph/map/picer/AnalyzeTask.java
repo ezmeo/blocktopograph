@@ -129,17 +129,17 @@ class AnalyzeTask extends AsyncTask<Void, Void, Rect> {
                 if (key.length == 16) {
                     dimId = (key[12] & 0xFF) | ((key[13] & 0xFF) << 8) | ((key[14] & 0xFF) << 16) | ((key[15] & 0xFF) << 24);
                     byte[] legacyKey = new byte[13];
-                    System.arraycopy(key,4,legacyKey,0,12);
+                    System.arraycopy(key, 4, legacyKey, 0, 12);
                     legacyKey[12] = 44;
                     byte[] value = db.get(legacyKey);
-                    if(value == null) continue ;
+                    if (value == null) continue;
                 } else {
                     dimId = 0;
                     byte[] legacyKey = new byte[9];
-                    System.arraycopy(key,4,legacyKey,0,8);
+                    System.arraycopy(key, 4, legacyKey, 0, 8);
                     legacyKey[8] = 44;
                     byte[] value = db.get(legacyKey);
-                    if(value == null) continue ;
+                    if (value == null) continue;
                 }
 
                 if (dimId != dimension.id) continue;
@@ -198,64 +198,64 @@ class AnalyzeTask extends AsyncTask<Void, Void, Rect> {
 //                if (loopCount > 16) Area.absMergeList(areas);
             }
             /// //////////
-        boolean notAll = false;
-            if(rect != null) {
+            boolean notAll = false;
+            if (rect != null) {
                 byte[] left = db.get(genLegacyKey(rect.left - 1, 0, dimension.id));
                 byte[] right = db.get(genLegacyKey(rect.right + 1, 0, dimension.id));
                 byte[] top = db.get(genLegacyKey(0, rect.top - 1, dimension.id));
                 byte[] bottom = db.get(genLegacyKey(0, rect.bottom + 1, dimension.id));
                 if (left != null || right != null || top != null || bottom != null) notAll = true;
             }
-        Log.d(this,"notAll: "+notAll);
-        if(rect == null || notAll){
-            byte[] value;
-            Version version;
-            loop1:
-            for (iterator.seekToFirst(); iterator.isValid(); iterator.next(), loopCount++) {
+            Log.d(this, "notAll: " + notAll);
+            if (rect == null || notAll) {
+                byte[] value;
+                Version version;
+                loop1:
+                for (iterator.seekToFirst(); iterator.isValid(); iterator.next(), loopCount++) {
 
-                if (isCancelled()) {
-                    cancelled = true;
-                    break;
-                }
-
-                // Is it a key for a chunk of current dim's version record?
-                key = iterator.getKey();
-                if (key.length != verKeyLenOfDim) continue;
-                if (key[verKeyLenOfDim - 1] != (byte) 0x76) continue;
-                x = (key[0] & 0xFF) | ((key[1] & 0xFF) << 8) | ((key[2] & 0xFF) << 16) | ((key[3] & 0xFF) << 24);
-                z = (key[4] & 0xFF) | ((key[5] & 0xFF) << 8) | ((key[6] & 0xFF) << 16) | ((key[7] & 0xFF) << 24);
-                // Wrong dim.
-                if (verKeyLenOfDim == 13) {
-                    dimId = (key[8] & 0xFF) | ((key[9] & 0xFF) << 8) | ((key[10] & 0xFF) << 16) | ((key[11] & 0xFF) << 24);
-                    if (dimension.id != dimId) continue;
-                }
-                value = iterator.getValue();
-                version = Version.getVersion(value);
-                // Record unsupported stuff and skip.
-                switch (version) {
-                    case ERROR:
-                    case NULL:
-                        hasWrongChunks = true;
-                        continue loop1;
-                    case OLD_LIMITED:
-                        hasOldChunks = true;
-                        continue loop1;
-                }
-
-                if (rect != null) {
-                    if (x < rect.left) rect.left = x;
-                    else if (x > rect.right) rect.right = x;
-                    if (z < rect.top) rect.top = z;
-                    else if (z > rect.bottom) rect.bottom = z;
-                    if (rect.right - rect.left > PicerFragment.MAX_LENGTH
-                            || rect.bottom - rect.top > PicerFragment.MAX_LENGTH
-                            || loopCount % 36 == 0 && (rect.right - rect.left) * (rect.bottom - rect.top) > PicerFragment.MAX_AREA)
+                    if (isCancelled()) {
+                        cancelled = true;
                         break;
-                } else {
-                    rect = new Rect(x, z, x, z);
-                }
+                    }
 
-                // Add the chunk to area list.
+                    // Is it a key for a chunk of current dim's version record?
+                    key = iterator.getKey();
+                    if (key.length != verKeyLenOfDim) continue;
+                    if (key[verKeyLenOfDim - 1] != (byte) 0x76) continue;
+                    x = (key[0] & 0xFF) | ((key[1] & 0xFF) << 8) | ((key[2] & 0xFF) << 16) | ((key[3] & 0xFF) << 24);
+                    z = (key[4] & 0xFF) | ((key[5] & 0xFF) << 8) | ((key[6] & 0xFF) << 16) | ((key[7] & 0xFF) << 24);
+                    // Wrong dim.
+                    if (verKeyLenOfDim == 13) {
+                        dimId = (key[8] & 0xFF) | ((key[9] & 0xFF) << 8) | ((key[10] & 0xFF) << 16) | ((key[11] & 0xFF) << 24);
+                        if (dimension.id != dimId) continue;
+                    }
+                    value = iterator.getValue();
+                    version = Version.getVersion(value);
+                    // Record unsupported stuff and skip.
+                    switch (version) {
+                        case ERROR:
+                        case NULL:
+                            hasWrongChunks = true;
+                            continue loop1;
+                        case OLD_LIMITED:
+                            hasOldChunks = true;
+                            continue loop1;
+                    }
+
+                    if (rect != null) {
+                        if (x < rect.left) rect.left = x;
+                        else if (x > rect.right) rect.right = x;
+                        if (z < rect.top) rect.top = z;
+                        else if (z > rect.bottom) rect.bottom = z;
+                        if (rect.right - rect.left > PicerFragment.MAX_LENGTH
+                                || rect.bottom - rect.top > PicerFragment.MAX_LENGTH
+                                || loopCount % 36 == 0 && (rect.right - rect.left) * (rect.bottom - rect.top) > PicerFragment.MAX_AREA)
+                            break;
+                    } else {
+                        rect = new Rect(x, z, x, z);
+                    }
+
+                    // Add the chunk to area list.
 //                add:
 //                {
 //                    for (Area area : areas) {
@@ -267,8 +267,8 @@ class AnalyzeTask extends AsyncTask<Void, Void, Rect> {
 //                }
 //                // As more chunks were read maybe we can merge more of them.
 //                if (loopCount > 16) Area.absMergeList(areas);
+                }
             }
-        }
 
             iterator.close();
             if (cancelled) return null;
@@ -294,14 +294,15 @@ class AnalyzeTask extends AsyncTask<Void, Void, Rect> {
             rect.top *= 16;
 //            rect.right *= 16 + 15;
             rect.right = rect.right * 16 + 15;
-            rect.bottom =rect.bottom * 16 + 15;
+            rect.bottom = rect.bottom * 16 + 15;
         }
         return rect;
     }
+
     private static byte[] genLegacyKey(int chunkX, int chunkZ, int dimId) {
         byte[] legacyKey;
 
-        if(dimId == 0){
+        if (dimId == 0) {
             legacyKey = new byte[9];
             legacyKey[0] = (byte) (chunkX & 0xFF);
             legacyKey[1] = (byte) ((chunkX >> 8) & 0xFF);
@@ -312,7 +313,7 @@ class AnalyzeTask extends AsyncTask<Void, Void, Rect> {
             legacyKey[6] = (byte) ((chunkZ >> 16) & 0xFF);
             legacyKey[7] = (byte) ((chunkZ >> 24) & 0xFF);
             legacyKey[8] = (byte) 118;
-        }else{
+        } else {
             legacyKey = new byte[13];
             legacyKey[0] = (byte) (chunkX & 0xFF);
             legacyKey[1] = (byte) ((chunkX >> 8) & 0xFF);
@@ -327,6 +328,7 @@ class AnalyzeTask extends AsyncTask<Void, Void, Rect> {
         }
         return legacyKey;
     }
+
     @Override
     protected void onCancelled() {
         PicerFragment owner = this.owner.get();

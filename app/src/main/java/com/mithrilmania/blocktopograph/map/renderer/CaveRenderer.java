@@ -115,8 +115,8 @@ public class CaveRenderer implements MapRenderer {
                 } else r *= r;
 
 
-                r = r < 0 ? 0 : r > 255 ? 255 : r;
-                g = g < 0 ? 0 : g > 255 ? 255 : g;
+                r = r < 0 ? 0 : Math.min(r, 255);
+                g = g < 0 ? 0 : Math.min(g, 255);
                 //b = b < 0 ? 0 : b > 255 ? 255 : b;
 
 

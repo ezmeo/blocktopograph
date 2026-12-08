@@ -2,14 +2,19 @@ package com.mithrilmania.blocktopograph.worldlist;
 
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
+
 import androidx.appcompat.widget.Toolbar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.ActionBar;
+
 import android.view.MenuItem;
 
 import com.mithrilmania.blocktopograph.R;
 import com.mithrilmania.blocktopograph.World;
+
+import java.io.Serializable;
 
 /**
  * An activity representing a single WorldItem detail screen. This
@@ -23,7 +28,7 @@ public class WorldItemDetailActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_worlditem_detail);
-        Toolbar toolbar = (Toolbar) findViewById(R.id.detail_toolbar);
+        Toolbar toolbar = findViewById(R.id.detail_toolbar);
         setSupportActionBar(toolbar);
 
         // Show the Up button in the action bar.
@@ -45,8 +50,10 @@ public class WorldItemDetailActivity extends AppCompatActivity {
             // Create the detail fragment and add it to the activity
             // using a fragment transaction.
             Bundle arguments = new Bundle();
-            arguments.putSerializable(World.ARG_WORLD_SERIALIZED,
-                    getIntent().getSerializableExtra(World.ARG_WORLD_SERIALIZED));
+            Serializable ser;
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU){ser = getIntent().getSerializableExtra(World.ARG_WORLD_SERIALIZED);}
+            else {ser = getIntent().getSerializableExtra(World.ARG_WORLD_SERIALIZED, Serializable.class);}
+            arguments.putSerializable(World.ARG_WORLD_SERIALIZED, ser);
             WorldItemDetailFragment fragment = new WorldItemDetailFragment();
             fragment.setArguments(arguments);
             getSupportFragmentManager().beginTransaction()

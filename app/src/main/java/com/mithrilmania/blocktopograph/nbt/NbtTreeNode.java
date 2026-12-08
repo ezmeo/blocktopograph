@@ -48,13 +48,10 @@ public class NbtTreeNode {
 
     public boolean isExpandable() {
         if (isVirtualRoot()) return true;
-        switch (self.getType()) {
-            case COMPOUND:
-            case LIST:
-                return true;
-            default:
-                return false;
-        }
+        return switch (self.getType()) {
+            case COMPOUND, LIST -> true;
+            default -> false;
+        };
     }
 
     @NonNull

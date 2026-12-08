@@ -1,0 +1,18 @@
+{
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "id": { "type": "string" },
+            "stub_id": { "type": "integer" },
+            "display_name": {
+                "type": "object",
+                "patternProperties": {
+                    ".._..": { "type": "string" }
+                }
+            },
+            "sprite_x": { "type": "integer" },
+            "sprite_y": { "type": "integer" }
+        }
+    }
+}

@@ -143,7 +143,7 @@ public class DB extends NativeObject {
 
     private static native void nativeReleaseSnapshot(long dbPtr, long snapshotPtr);
 
-    public static native String stringFromJNI();
+    //public static native String stringFromJNI();
 
     {
         System.loadLibrary("leveldbjni");

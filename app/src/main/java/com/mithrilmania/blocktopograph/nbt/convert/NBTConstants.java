@@ -3,6 +3,7 @@ package com.mithrilmania.blocktopograph.nbt.convert;
 import com.mithrilmania.blocktopograph.nbt.tags.*;
 
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -31,18 +32,18 @@ public class NBTConstants {
         public final Class<? extends Tag> tagClazz;
         public final String displayName;
 
-        static public Map<Integer, NBTType> typesByID = new HashMap<>();
-        static public Map<Class<? extends Tag>, NBTType> typesByClazz = new HashMap<>();
+        static public final Map<Integer, NBTType> typesByID = new HashMap<>();
+        static public final Map<Class<? extends Tag>, NBTType> typesByClazz = new HashMap<>();
 
-        NBTType(int id, Class<? extends Tag> tagClazz, String displayName){
+        NBTType(int id, Class<? extends Tag> tagClazz, String displayName) {
             this.id = id;
             this.tagClazz = tagClazz;
             this.displayName = displayName;
         }
 
         //not all NBT types are meant to be created in an editor, the END tag for example.
-        public static String[] editorOptions_asString;
-        public static NBTType[] editorOptions_asType = new NBTType[]{
+        public static final String[] editorOptions_asString;
+        public static final NBTType[] editorOptions_asType = new NBTType[]{
                 BYTE,
                 SHORT,
                 INT,
@@ -62,37 +63,38 @@ public class NBTConstants {
 
             int len = editorOptions_asType.length;
             editorOptions_asString = new String[len];
-            for(int i = 0; i < len; i++){
+            for (int i = 0; i < len; i++) {
                 editorOptions_asString[i] = editorOptions_asType[i].displayName;
             }
 
 
             //fill maps
-            for(NBTType type : NBTType.values()){
+            for (NBTType type : NBTType.values()) {
                 typesByID.put(type.id, type);
                 typesByClazz.put(type.tagClazz, type);
             }
         }
 
-        public static Tag newInstance(String tagName, NBTType type){
-            switch (type){
-                case END: return new EndTag();
-                case BYTE: return new ByteTag(tagName, (byte) 0);
-                case SHORT: return new ShortTag(tagName, (short) 0);
-                case INT: return new IntTag(tagName, 0);
-                case LONG: return new LongTag(tagName, 0L);
-                case FLOAT: return new FloatTag(tagName, 0f);
-                case DOUBLE: return new DoubleTag(tagName, 0.0);
-                case BYTE_ARRAY: return new ByteArrayTag(tagName, null);
-                case STRING: return new StringTag(tagName, "");
-                case LIST: return new ListTag(tagName == null?"":tagName, new ArrayList<Tag>());
-                case COMPOUND: return new CompoundTag(tagName == null?"":tagName, new ArrayList<Tag>());
-                default: return null;
-            }
+        public static Tag newInstance(String tagName, NBTType type) {
+            return switch (type) {
+                case END -> new EndTag();
+                case BYTE -> new ByteTag(tagName, (byte) 0);
+                case SHORT -> new ShortTag(tagName, (short) 0);
+                case INT -> new IntTag(tagName, 0);
+                case LONG -> new LongTag(tagName, 0L);
+                case FLOAT -> new FloatTag(tagName, 0f);
+                case DOUBLE -> new DoubleTag(tagName, 0.0);
+                case BYTE_ARRAY -> new ByteArrayTag(tagName, null);
+                case STRING -> new StringTag(tagName, "");
+                case LIST -> new ListTag(tagName == null ? "" : tagName, new ArrayList<>());
+                case COMPOUND ->
+                        new CompoundTag(tagName == null ? "" : tagName, new ArrayList<>());
+                default -> null;
+            };
         }
 
     }
 
-    public static final Charset CHARSET = Charset.forName("UTF-8");
+    public static final Charset CHARSET = StandardCharsets.UTF_8;
 
 }

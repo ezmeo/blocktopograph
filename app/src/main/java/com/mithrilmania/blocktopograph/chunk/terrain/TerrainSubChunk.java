@@ -6,7 +6,7 @@ import androidx.annotation.Nullable;
 import com.mithrilmania.blocktopograph.WorldData;
 import com.mithrilmania.blocktopograph.minecraft.block.Block;
 import com.mithrilmania.blocktopograph.minecraft.block.BlockRegistry;
-import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 import com.mithrilmania.blocktopograph.minecraft.Dimension;
 
 import java.io.IOException;
@@ -29,58 +29,29 @@ public abstract class TerrainSubChunk {
     public static TerrainSubChunk create(@NonNull byte[] rawData, @NonNull BlockRegistry blockRegistry) {
         TerrainSubChunk subChunk;
         ByteBuffer byteBuffer = ByteBuffer.wrap(rawData);
-        switch (rawData[0]) {
-            case 0:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-                subChunk = new PreV1d2d13TerrainSubChunk(byteBuffer, blockRegistry);
-                break;
-            case 1:
-            case 8:
-            case 9:
-                subChunk = new V1d2d13TerrainSubChunk(byteBuffer, blockRegistry);
-                break;
-            default:
-                subChunk = null;
-        }
+        subChunk = switch (rawData[0]) {
+            case 0, 2, 3, 4, 5, 6, 7 -> new Pre_V1_2_13_TerrainSubChunk(byteBuffer, blockRegistry);
+            case 1, 8, 9 -> new V1_2_13_TerrainSubChunk(byteBuffer, blockRegistry);
+            default -> null;
+        };
         return subChunk;
     }
 
     @Nullable
     public static TerrainSubChunk createEmpty(int preferredVersion, @NonNull BlockRegistry blockRegistry) {
-        TerrainSubChunk subChunk;
-        switch (preferredVersion) {
-            case 0:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-                subChunk = null;
-                break;
-            case 1:
-            case 8:
-            case 9:
-                subChunk = new V1d2d13TerrainSubChunk(blockRegistry);
-                break;
-            default:
-                subChunk = null;
-        }
-        return subChunk;
+        return switch (preferredVersion) {
+            case 1, 8, 9 -> new V1_2_13_TerrainSubChunk(blockRegistry);
+            default -> null;
+        };
     }
 
     @NonNull
     protected Block getAir() {
-        return wrapKnownBlock(KnownBlockRepr.B_0_0_AIR);
+        return wrapKnownBlock(LegacyBlockRepr.B_0_0_AIR);
     }
 
     @NonNull
-    protected Block wrapKnownBlock(KnownBlockRepr knownBlock) {
+    protected Block wrapKnownBlock(LegacyBlockRepr knownBlock) {
         // TODO: This would be not efficiency for old saves, add corresponding block to known blocks.
         return mBlockRegistry.get().createBlock(knownBlock);
     }
@@ -94,7 +65,7 @@ public abstract class TerrainSubChunk {
 
     abstract public int getSkyLightValue(int x, int y, int z);
 
-    protected static final int getOffset(int x, int y, int z) {
+    protected static int getOffset(int x, int y, int z) {
         return (((x << 4) | z) << 4) | y;
     }
 

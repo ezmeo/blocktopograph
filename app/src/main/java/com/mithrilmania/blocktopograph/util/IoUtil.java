@@ -111,7 +111,7 @@ public class IoUtil {
      */
     @Nullable
     public static File getFileWithFirstAvailableName(@NonNull File parent, @NonNull String
-            lhalf,
+                                                             lhalf,
                                                      @NonNull String rhalf, @NonNull String prefix,
                                                      @NonNull String suffix) {
         StringBuilder sb = new StringBuilder();
@@ -131,7 +131,7 @@ public class IoUtil {
 
     public static boolean writeTextFile(@NonNull File file, @NonNull String name) {
         try {
-            FileUtils.writeStringToFile(file, name);
+            FileUtils.writeStringToFile(file, name, "UTF-8");
             return true;
         } catch (IOException ignored) {
             return false;
@@ -164,7 +164,7 @@ public class IoUtil {
                 v /= 1024.0;
                 if (v > 1024.0) {
                     v /= 1024.0;
-                    suffix = "TB";//very high end android device here
+                    suffix = "TB";//very high-end android device here
                 } else suffix = "GB";
             } else suffix = "MB";
         }
@@ -182,7 +182,7 @@ public class IoUtil {
      * Check if app has storage write permission. Use after requested permission in a previous activity.
      *
      * @param context Context.
-     * @return True if has permission, otherwise false.
+     * @return True if it has permission, otherwise false.
      */
     public static boolean hasWritePermission(@NonNull Context context) {
         int permission = ActivityCompat.checkSelfPermission(
@@ -220,7 +220,8 @@ public class IoUtil {
             case PNG:
                 extension = ".png";
                 break;
-            case WEBP:
+            case WEBP_LOSSY:
+            case WEBP_LOSSLESS:
                 extension = ".webp";
                 break;
             default:

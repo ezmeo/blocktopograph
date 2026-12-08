@@ -1,0 +1,21 @@
+{
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "id": { "type": "string" },
+            "legacy_id": { "type": "integer" },
+            "display_name": {
+                "type": "object",
+                "patternProperties": {
+                    ".._..": { "type": "string" }
+                }
+            },
+            "sprite_x": { "type": "integer" },
+            "sprite_y": { "type": "integer" },
+            "map_color_r": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "map_color_g": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "map_color_b": { "type": "integer", "minimum": 0, "maximum": 255 }
+        }
+    }
+}

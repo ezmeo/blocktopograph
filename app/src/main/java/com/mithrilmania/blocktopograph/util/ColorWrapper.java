@@ -3,22 +3,9 @@ package com.mithrilmania.blocktopograph.util;
 
 import androidx.annotation.NonNull;
 
-public class ColorWrapper {
+public record ColorWrapper(int alpha, int red, int green, int blue) {
 
     private static final int BIT_MASK = 0xff;
-
-    public final int alpha;
-
-    public final int red;
-    public final int green;
-    public final int blue;
-
-    public ColorWrapper(int alpha, int red, int green, int blue) {
-        this.alpha = alpha;
-        this.red = red;
-        this.green = green;
-        this.blue = blue;
-    }
 
     /**
      * Creates a new ColorWrapper object from a red, green, and blue
@@ -65,10 +52,9 @@ public class ColorWrapper {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof ColorWrapper)) {
+        if (!(o instanceof ColorWrapper that)) {
             return false;
         }
-        final ColorWrapper that = (ColorWrapper) o;
         return this.alpha == that.alpha && this.red == that.red && this.green == that.green && this.blue == that.blue;
     }
 

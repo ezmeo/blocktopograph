@@ -64,7 +64,7 @@ public final class NBTInputStream
             byte[] nameBytes = new byte[nameLength];
             this.is.readFully(nameBytes);
             readCount += nameLength;
-            name = new String(nameBytes, NBTConstants.CHARSET.name());
+            name = new String(nameBytes, NBTConstants.CHARSET);
         } else {
             name = "";
         }
@@ -114,11 +114,11 @@ public final class NBTInputStream
             }
             case STRING: {
                 length = this.littleEndian ? Short.reverseBytes(this.is.readShort()) : this.is.readShort();
-                readCount+=2;
+                readCount += 2;
                 bytes = new byte[length];
                 this.is.readFully(bytes);
                 readCount += length;
-                return new StringTag(name, new String(bytes, NBTConstants.CHARSET.name()));
+                return new StringTag(name, new String(bytes, NBTConstants.CHARSET));
             }
             case LIST: {
                 int childType = this.is.readByte();
@@ -127,7 +127,7 @@ public final class NBTInputStream
                 readCount += 4;
 
                 NBTConstants.NBTType childNbtType = NBTConstants.NBTType.typesByID.get(childType);
-                if (childNbtType.id == 0) return new ListTag(name, new ArrayList<Tag>());
+                if (childNbtType.id == 0) return new ListTag(name, new ArrayList<>());
                 Class<? extends Tag> clazz = childNbtType.tagClazz;
                 ArrayList<Tag> tagList = new ArrayList<>();
                 for (int i = 0; i < length; i++) {

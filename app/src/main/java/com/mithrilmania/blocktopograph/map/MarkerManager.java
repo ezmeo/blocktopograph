@@ -6,7 +6,7 @@ import com.mithrilmania.blocktopograph.Log;
 import com.mithrilmania.blocktopograph.minecraft.Dimension;
 import com.mithrilmania.blocktopograph.minecraft.Entity;
 import com.mithrilmania.blocktopograph.minecraft.TileEntity;
-import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 import com.mithrilmania.blocktopograph.map.marker.AbstractMarker;
 import com.mithrilmania.blocktopograph.map.marker.CustomNamedBitmapProvider;
 import com.mithrilmania.blocktopograph.util.NamedBitmapProvider;
@@ -54,14 +54,14 @@ public class MarkerManager {
     // example:
     // 1 "Test \" marker" "default \" \"_ma 1 rker 1" 1234 64 4321 overworld ;
     // Why bother inventing a format?
-    private static final Pattern formatRegex = Pattern.compile("(\\d+)\\s+\"(?:(?:(.+?[^\\\\]))|)\"\\s+\"(?:(?:(.+?[^\\\\]))|)\"\\s+(\\d+?)\\s+(\\d+?)\\s+(\\d+?)\\s+(.+?)\\s*;");
+    private static final Pattern formatRegex = Pattern.compile("(\\d+)\\s+\"(?:(.+?[^\\\\])|)\"\\s+\"(?:(.+?[^\\\\])|)\"\\s+(\\d+?)\\s+(\\d+?)\\s+(\\d+?)\\s+(.+?)\\s*;");
 
 
     private final ExecutorService executorService;
     private final File markerFile;
 
     private Set<AbstractMarker> markers = new HashSet<>();
-    private LongSparseArray<Set<AbstractMarker>> chunks = new LongSparseArray<>();
+    private final LongSparseArray<Set<AbstractMarker>> chunks = new LongSparseArray<>();
 
     private boolean dirty;
 
@@ -71,11 +71,8 @@ public class MarkerManager {
     }
 
     public void load() {
-        executorService.submit(new Runnable() {
-            @Override
-            public void run() {
-                MarkerManager.this.loadFromFile();
-            }
+        executorService.submit(() -> {
+            MarkerManager.this.loadFromFile();
         });
     }
 
@@ -156,12 +153,9 @@ public class MarkerManager {
      * Saves the current markers, if and only if the markers were changed.
      */
     public void save() {
-        if (dirty) executorService.submit(new Runnable() {
-            @Override
-            public void run() {
-                MarkerManager.this.saveToFile();
-                dirty = false;
-            }
+        if (dirty) executorService.submit(() -> {
+            MarkerManager.this.saveToFile();
+            dirty = false;
         });
     }
 
@@ -201,7 +195,7 @@ public class MarkerManager {
 
     public static AbstractMarker markerFromData(String displayName, String iconName, int x, int y, int z, Dimension dimension) {
 
-        NamedBitmapProvider nbp = KnownBlockRepr.getByDataName(iconName);
+        NamedBitmapProvider nbp = LegacyBlockRepr.getByDataName(iconName);
         if (nbp == null || nbp.getBitmap() == null) nbp = Entity.getEntity(iconName);
         if (nbp == null || nbp.getBitmap() == null) nbp = TileEntity.getTileEntity(iconName);
         if (nbp == null || nbp.getBitmap() == null) nbp = CustomIcon.getCustomIcon(iconName);

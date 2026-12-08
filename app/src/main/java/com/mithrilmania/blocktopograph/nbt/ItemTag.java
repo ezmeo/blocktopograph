@@ -168,8 +168,7 @@ public class ItemTag {
         }
         if (!setStringEntry(event, Keys.I_BOOK_PAGES_CLICK_ACTION, Keys.I_BOOK_PAGES_CLICK_ACTION_URL))
             return false;
-        if (!setStringEntry(event, Keys.I_BOOK_PAGES_CLICK_VALUE, url)) return false;
-        return true;
+        return setStringEntry(event, Keys.I_BOOK_PAGES_CLICK_VALUE, url);
     }
 
     @NonNull

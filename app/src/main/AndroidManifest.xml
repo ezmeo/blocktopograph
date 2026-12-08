@@ -20,7 +20,6 @@
         <meta-data
             android:name="firebase_crashlytics_collection_enabled"
             android:value="false" />
-
         <meta-data
             android:name="firebase_analytics_collection_enabled"
             android:value="false" />
@@ -33,15 +32,21 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
         <activity
-            android:name=".worldlist.WorldItemListActivity"
+            android:name=".SplashActivity"
             android:exported="true"
-            android:theme="@style/AppTheme.NoActionBar">
+            android:theme="@style/SplashTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".worldlist.WorldItemListActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar" />
 
         <!-- World Detail -->
         <activity
@@ -85,12 +90,14 @@
         <activity
             android:name=".BackupActivity"
             android:label="@string/backup_amp_restore"
-            android:theme="@style/AppTheme.FlexDialog">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.mithrilmania.blocktopograph.WorldActivity" />
-        </activity>
+            android:theme="@style/AppTheme.FlexDialog"
+            android:parentActivityName=".WorldActivity" />
 
+        <activity android:name=".SettingsActivity"
+            android:label="@string/action_settings"
+            android:theme="@style/AppTheme.FlexDialog"
+            android:parentActivityName=".worldlist.WorldItemListActivity" />
+        
     </application>
 
 </manifest>

@@ -49,9 +49,9 @@ public class HeightmapRenderer implements MapRenderer {
                 g = (int) (70f * heightShading);
                 b = (int) (256f * (1f - yNorm) / (yNorm + 1f));
 
-                r = r < 0 ? 0 : r > 255 ? 255 : r;
-                g = g < 0 ? 0 : g > 255 ? 255 : g;
-                b = b < 0 ? 0 : b > 255 ? 255 : b;
+                r = r < 0 ? 0 : Math.min(r, 255);
+                g = g < 0 ? 0 : Math.min(g, 255);
+                b = b < 0 ? 0 : Math.min(b, 255);
 
 
                 color = (r << 16) | (g << 8) | b | 0xff000000;

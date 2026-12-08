@@ -42,7 +42,7 @@ public enum MapType implements DetailLevelManager.LevelType {
     NETHER_XRAY(new XRayRenderer()),
 
     NETHER_BLOCK_LIGHT(new BlockLightRenderer()),
-    
+
     //add in 1.16.0
     NETHER_BIOME(new BiomeRenderer()),
 
@@ -59,7 +59,7 @@ public enum MapType implements DetailLevelManager.LevelType {
 
     public final MapRenderer renderer;
 
-    MapType(MapRenderer renderer){
+    MapType(MapRenderer renderer) {
         this.renderer = renderer;
     }
 

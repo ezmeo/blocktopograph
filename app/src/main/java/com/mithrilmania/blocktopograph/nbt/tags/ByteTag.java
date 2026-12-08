@@ -2,8 +2,11 @@ package com.mithrilmania.blocktopograph.nbt.tags;
 
 import com.mithrilmania.blocktopograph.nbt.convert.NBTConstants;
 
+import java.io.Serial;
+
 public class ByteTag extends Tag<Byte> {
 
+    @Serial
     private static final long serialVersionUID = -8072877139532366356L;
 
     public ByteTag(String name, byte value) {

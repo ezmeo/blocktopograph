@@ -27,7 +27,7 @@ import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
  * So a fix/workaround at expansion time and after expansion was needed.
  * <p>
  * Also a glowing edge effect at the top was wanted, in order to indicate
- * that the current view was scrollable, and there're content below.
+ * that the current view was scrollable, and there are content below.
  * </p>
  */
 public class MeowExpansionLayout extends ExpansionLayout {
@@ -53,7 +53,7 @@ public class MeowExpansionLayout extends ExpansionLayout {
     }
 
     private void init() {
-        Class clazz = NestedScrollView.class;
+        Class<NestedScrollView> clazz = NestedScrollView.class;
         try {
             Field edgeGlowField = clazz.getDeclaredField("mEdgeGlowTop");
             edgeGlowField.setAccessible(true);
@@ -141,7 +141,7 @@ public class MeowExpansionLayout extends ExpansionLayout {
 
     private void setAnimator(Animator animator) {
         try {
-            Class clazz = ExpansionLayout.class;
+            Class<ExpansionLayout> clazz = ExpansionLayout.class;
             Field fieldAnimator = clazz.getDeclaredField("animator");
             fieldAnimator.setAccessible(true);
             fieldAnimator.set(this, animator);
@@ -153,7 +153,7 @@ public class MeowExpansionLayout extends ExpansionLayout {
 
     private void setExpanded(boolean expanded) {
         try {
-            Class clazz = ExpansionLayout.class;
+            Class<ExpansionLayout> clazz = ExpansionLayout.class;
             Field fieldAnimator = clazz.getDeclaredField("expanded");
             fieldAnimator.setAccessible(true);
             fieldAnimator.setBoolean(this, expanded);

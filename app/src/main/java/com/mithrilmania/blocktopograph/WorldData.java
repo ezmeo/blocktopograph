@@ -1,7 +1,5 @@
 package com.mithrilmania.blocktopograph;
 
-import android.annotation.SuppressLint;
-import android.os.Build;
 import android.util.LruCache;
 
 import androidx.annotation.Nullable;
@@ -17,10 +15,12 @@ import com.mithrilmania.blocktopograph.minecraft.Dimension;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.Serial;
 import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Wrapper around level.dat world spec en levelDB database.
@@ -32,8 +32,8 @@ public class WorldData {
 
     public DB db;
 
-    private WeakReference<World> world;
-    private LruCache<Key, Chunk> chunks = new ChunkCache(this, 256);
+    private final WeakReference<World> world;
+    private final LruCache<Key, Chunk> chunks = new ChunkCache(this, 256);
     public final BlockRegistry mBlockRegistry;
 
     public WorldData(World world) {
@@ -52,22 +52,22 @@ public class WorldData {
     }
 
     public static byte[] getChunkDataKey(int x, int z, ChunkTag type, Dimension dimension, byte subChunk, boolean asSubChunk) {
+        byte[] key;
         if (dimension == Dimension.OVERWORLD) {
-            byte[] key = new byte[asSubChunk ? 10 : 9];
+            key = new byte[asSubChunk ? 10 : 9];
             System.arraycopy(getReversedBytes(x), 0, key, 0, 4);
             System.arraycopy(getReversedBytes(z), 0, key, 4, 4);
             key[8] = type.dataID;
             if (asSubChunk) key[9] = subChunk;
-            return key;
         } else {
-            byte[] key = new byte[asSubChunk ? 14 : 13];
+            key = new byte[asSubChunk ? 14 : 13];
             System.arraycopy(getReversedBytes(x), 0, key, 0, 4);
             System.arraycopy(getReversedBytes(z), 0, key, 4, 4);
             System.arraycopy(getReversedBytes(dimension.id), 0, key, 8, 4);
             key[12] = type.dataID;
             if (asSubChunk) key[13] = subChunk;
-            return key;
         }
+        return key;
     }
 
     public static byte[] getReversedBytes(int i) {
@@ -80,7 +80,6 @@ public class WorldData {
     }
 
     //load db when needed (does not load it!)
-    @SuppressLint({"SetWorldReadable", "SetWorldWritable"})
     public void load() throws WorldDataLoadException {
 
         if (db != null) return;
@@ -103,10 +102,10 @@ public class WorldData {
         if (dbFile.listFiles() == null)
             throw new WorldDataLoadException("Failed loading world-db: cannot list files in worldfolder");
 
-        for (File dbEntry : dbFile.listFiles()) {
+        for (File dbEntry : Objects.requireNonNull(dbFile.listFiles())) {
             Log.d(this, "File in db: " + dbEntry.getAbsolutePath());
         }
-            checkAndCreateLockFile(dbFile);
+        checkAndCreateLockFile(dbFile);
         this.db = new DB(dbFile);
 
 
@@ -135,6 +134,7 @@ public class WorldData {
             Log.d(this, "LOCK file already exists: " + lockFile.getAbsolutePath());
         }
     }
+
     //open db to make it available for this app
     public void openDB() throws WorldDBException {
         if (this.db == null) {
@@ -149,8 +149,8 @@ public class WorldData {
                     dbLock.notifyAll();
                 } catch (Exception e) {
                     String msg = e.getMessage();
-                    if(msg != null && msg.contains("Permission denied")){
-                        Log.d(this,"Permission denied");
+                    if (msg != null && msg.contains("Permission denied")) {
+                        Log.d(this, "Permission denied");
                     }
                     throw new WorldDBException("DB could not be opened! " + msg);
                 }
@@ -170,7 +170,9 @@ public class WorldData {
             e.printStackTrace();
         }
     }
+
     private final Object dbLock = new Object();
+
     public byte[] getChunkData(int x, int z, ChunkTag type,
                                Dimension dimension, byte subChunk,
                                boolean asSubChunk)
@@ -191,22 +193,22 @@ public class WorldData {
             return db.get(chunkKey);
         }
     }
+
     public byte[] getDataWithKey(ByteBuffer key) throws WorldDBException {
         this.openDB();
         return db.get(key);
     }
+
     public List<byte[]> findKeysWithPrefix(byte[] prefix) {
         List<byte[]> result = new ArrayList<>();
 
         byte[] limit = nextPrefix(prefix);
-        Iterator iterator = db.iterator();;
-        try {
+
+        try (Iterator iterator = db.iterator()) {
             iterator.seek(prefix);
 
             while (iterator.isValid()) {
                 byte[] key = iterator.getKey();
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-                }
                 if (limit != null && compareBytes(key, limit) >= 0) {
                     break;
                 }
@@ -217,13 +219,10 @@ public class WorldData {
 
                 iterator.next();
             }
-        } finally {
-            if (iterator != null) {
-                iterator.close();
-            }
         }
         return result;
     }
+
     private static byte[] nextPrefix(byte[] prefix) {
         byte[] next = prefix.clone();
 
@@ -238,6 +237,7 @@ public class WorldData {
 
         return null;
     }
+
     private static boolean startsWith(byte[] key, byte[] prefix) {
         if (key.length < prefix.length) return false;
         for (int i = 0; i < prefix.length; i++) {
@@ -254,6 +254,7 @@ public class WorldData {
         }
         return a.length - b.length;
     }
+
     public void writeChunkData(int x, int z, ChunkTag type, Dimension dimension, byte subChunk, boolean asSubChunk, byte[] chunkData) throws WorldDBException {
         //ensure that the db is opened
         this.openDB();
@@ -267,15 +268,17 @@ public class WorldData {
 
         db.delete(getChunkDataKey(x, z, type, dimension, subChunk, asSubChunk));
     }
+
     public void deleteKey(byte[] key) throws WorldDBException {
         this.openDB();
         db.delete(key);
     }
+
     public void deleteEntityOfChunk(byte[] digpKey) throws WorldDBException {
         this.openDB();
         byte[] digpValue = db.get(digpKey);
         List<byte[]> entityActorKeys = NBTChunkData.parseDigpValue(digpValue);
-        for(byte[] entityActorKey : entityActorKeys){
+        for (byte[] entityActorKey : entityActorKeys) {
             db.delete(entityActorKey);
         }
         db.delete(digpKey);
@@ -294,7 +297,7 @@ public class WorldData {
     }
 
     // Avoid using cache for stream like operations.
-    // Caller shall lock cache before operation and invalidate cache afterwards.
+    // Caller shall lock cache before operation and invalidate cache afterward.
     public Chunk getChunkStreaming(int cx, int cz, Dimension dimension, boolean createIfMissing, Version createOfVersion) {
         return Chunk.create(this, cx, cz, dimension, createIfMissing, createOfVersion);
     }
@@ -333,10 +336,9 @@ public class WorldData {
     }
 
 
-
     private static class ChunkCache extends LruCache<Key, Chunk> {
 
-        private WeakReference<WorldData> worldData;
+        private final WeakReference<WorldData> worldData;
 
         ChunkCache(WorldData worldData, int maxSize) {
             super(maxSize);
@@ -381,14 +383,14 @@ public class WorldData {
 
         @Override
         public boolean equals(Object obj) {
-            if (!(obj instanceof Key)) return false;
-            Key another = (Key) obj;
+            if (!(obj instanceof Key another)) return false;
             return ((x == another.x) && (z == another.z) && (dim != null)
                     && (another.dim != null) && (dim.id == another.dim.id));
         }
     }
 
     public static class WorldDataLoadException extends Exception {
+        @Serial
         private static final long serialVersionUID = 659185044124115547L;
 
         public WorldDataLoadException(String msg) {
@@ -397,6 +399,7 @@ public class WorldData {
     }
 
     public static class WorldDBException extends Exception {
+        @Serial
         private static final long serialVersionUID = -3299282170140961220L;
 
         public WorldDBException(String msg) {
@@ -405,6 +408,7 @@ public class WorldData {
     }
 
     public static class WorldDBLoadException extends Exception {
+        @Serial
         private static final long serialVersionUID = 4412238820886423076L;
 
         public WorldDBLoadException(String msg) {

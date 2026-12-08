@@ -1,5 +1,6 @@
 package com.mithrilmania.blocktopograph;
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -25,7 +26,6 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import androidx.core.view.GravityCompat;
-import androidx.core.view.ViewCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.FragmentManager;
@@ -94,8 +94,7 @@ public class WorldActivity extends AppCompatActivity
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             getWindow().getDecorView().setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
-        }
-        else {
+        } else {
             WindowInsetsController controller = getWindow().getInsetsController();
             assert controller != null;
             controller.hide(WindowInsets.Type.navigationBars());
@@ -121,7 +120,7 @@ public class WorldActivity extends AppCompatActivity
     }
 
     @Override
-    protected void onSaveInstanceState(Bundle outState) {
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putSerializable(World.ARG_WORLD_SERIALIZED, world);
     }
@@ -133,9 +132,16 @@ public class WorldActivity extends AppCompatActivity
         Retrieve world from previous state or intent
          */
         Log.d(this, "World activity creating...");
-        this.world = (World) (savedInstanceState == null
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU){
+            this.world = (World) (savedInstanceState == null
                 ? getIntent().getSerializableExtra(World.ARG_WORLD_SERIALIZED)
-                : savedInstanceState.getSerializable(World.ARG_WORLD_SERIALIZED));
+                : savedInstanceState.getSerializable(World.ARG_WORLD_SERIALIZED));}
+        else {
+            this.world = savedInstanceState == null
+                    ? getIntent().getSerializableExtra(World.ARG_WORLD_SERIALIZED, World.class)
+                    : savedInstanceState.getSerializable(World.ARG_WORLD_SERIALIZED, World.class);
+        }
+
         if (world == null) {
             Toast.makeText(this, "cannot open: world == null", Toast.LENGTH_SHORT).show();
             //WTF, try going back to the previous screen by finishing this hopeless activity...
@@ -184,9 +190,9 @@ public class WorldActivity extends AppCompatActivity
         /*
             World-seed & world-name analytics.
 
-            Send anonymous world data to the Firebase (Google analytics for Android) server.
-            This data will be pushed to Google-BigQuery.
-            Google-BigQuery will crunch the world-data,
+            Send anonymous world data to the Firebase (Google Analytics for Android) server.
+            This data will be pushed to Google BigQuery.
+            Google BigQuery will crunch the world-data,
               storing hundreds of thousands world-seeds + names.
             The goal is to automatically create a "Top 1000" popular seeds for every week.
             This "Top 1000" will be published as soon as it gets out of BigQuery,
@@ -196,14 +202,14 @@ public class WorldActivity extends AppCompatActivity
             TODO BigQuery is not configured yet,
              @mithrilmania (author of Blocktopograph) is working on it!
 
-             Ahhh good idea anyway... Then why didn't you continue it.
+             Ah good idea anyway... Then why didn't you continue it.
 
             *link to results will be included here for reference when @mithrilmania is done*
          */
         String worldSeed = String.valueOf(this.world.getWorldSeed());
         subtitle.setText(worldSeed);
         LongTag worldStartCount = (LongTag) world.getLevel().getChildTagByKey("worldStartCount");
-        if(worldStartCount != null){
+        if (worldStartCount != null) {
             WORLD_START_COUNT = worldStartCount.getValue();
         }
 
@@ -221,11 +227,12 @@ public class WorldActivity extends AppCompatActivity
             world.getWorldData().openDB();
         } catch (Exception e) {
             String msg = e.getMessage();
-            if(msg.contains("Permission denied")){
-                Toast.makeText(this,R.string.db_permission_denied,Toast.LENGTH_SHORT).show();
+            assert msg != null;
+            if (msg.contains("Permission denied")) {
+                Toast.makeText(this, R.string.db_permission_denied, Toast.LENGTH_SHORT).show();
 //                onDBOccupied();
-            }else if(msg.contains("IO error: lock")){
-                Toast.makeText(this,R.string.db_occupied,Toast.LENGTH_SHORT).show();
+            } else if (msg.contains("IO error: lock")) {
+                Toast.makeText(this, R.string.db_occupied, Toast.LENGTH_SHORT).show();
 //                finish();
 
             }
@@ -264,12 +271,7 @@ public class WorldActivity extends AppCompatActivity
 
         Log.d(this, "World activity created");
 
-        onBackInvoked(true,new Runnable(){
-            @Override
-            public void run() {
-                ExitWarningDialog();
-            }
-        });
+        onBackInvoked(true, this::ExitWarningDialog);
     }
 
 
@@ -290,7 +292,7 @@ public class WorldActivity extends AppCompatActivity
         try {
             this.world.resume();
         } catch (WorldData.WorldDBException e) {
-            Log.d(this,"onResumeError: "+e.getMessage());
+            Log.d(this, "onResumeError: " + e.getMessage());
             this.onFatalDBError(e);
         }
 //        WorldData.setPaused(false);
@@ -304,7 +306,8 @@ public class WorldActivity extends AppCompatActivity
 //        WorldData.setPaused(true);
         try {
             Thread.sleep(50);
-        } catch (InterruptedException ignored) {}
+        } catch (InterruptedException ignored) {
+        }
         try {
             this.world.pause();
         } catch (WorldData.WorldDBException e) {
@@ -356,7 +359,7 @@ public class WorldActivity extends AppCompatActivity
             new AlertDialog.Builder(this)
                     .setMessage(R.string.ask_close_world)
                     .setCancelable(false)
-                    .setPositiveButton(android.R.string.yes, (dialog, id) -> {
+                    .setPositiveButton(android.R.string.ok, (dialog, id) -> {
                         try {
                             world.closeDown();
                         } catch (WorldData.WorldDBException e) {
@@ -364,7 +367,7 @@ public class WorldActivity extends AppCompatActivity
                         }
                         WorldActivity.this.finish();
                     })
-                    .setNegativeButton(android.R.string.no, null)
+                    .setNegativeButton(android.R.string.cancel, null)
                     .show();
 
         } else if (confirmContentClose != null) {
@@ -374,11 +377,11 @@ public class WorldActivity extends AppCompatActivity
             new AlertDialog.Builder(this)
                     .setMessage(confirmContentClose)
                     .setCancelable(false)
-                    .setPositiveButton(android.R.string.yes, (dialog, id) -> {
+                    .setPositiveButton(android.R.string.ok, (dialog, id) -> {
                         manager.popBackStack();
                         confirmContentClose = null;
                     })
-                    .setNegativeButton(android.R.string.no, null)
+                    .setNegativeButton(android.R.string.cancel, null)
                     .show();
         } else {
             //fragment is open, but it may be closed without warning
@@ -399,110 +402,138 @@ public class WorldActivity extends AppCompatActivity
         //     //close activity; back to world selection screen
         //     closeWorldActivity();
         // }
-        if (id == R.id.nav_singleplayer_nbt) {openPlayerEditor();}
-        else if (id == R.id.nav_multiplayer_nbt) {
-        //  openMultiplayerEditor();
+        if (id == R.id.nav_singleplayer_nbt) {
+            openPlayerEditor();
+        } else if (id == R.id.nav_multiplayer_nbt) {
+            //  openMultiplayerEditor();
             searchKey(World.SpecialDBEntryType.MULTIPLAYER.keyBytes);
         } else //if (id == R.id.nav_inventory) {
             // TODO go to inventory editor
             // This feature is planned, but not yet implemented,
             // use the generic NBT editor for now... } else
-        if (id == R.id.nav_world_nbt) {openLevelEditor();}
-        else //if (id == R.id.nav_tools) {
-            // TODO open tools menu (world downloader/importer/exporter maybe?)
-            //  } else
-        if (id == R.id.nav_overworld_satellite) {changeMapType(MapType.OVERWORLD_SATELLITE, Dimension.OVERWORLD);}
-        else if (id == R.id.nav_overworld_cave) {changeMapType(MapType.OVERWORLD_CAVE, Dimension.OVERWORLD);}
-        else if (id == R.id.nav_overworld_slime_chunk) {changeMapType(MapType.OVERWORLD_SLIME_CHUNK, Dimension.OVERWORLD);}
-        else //if (id == R.id.nav_overworld_debug) {
-            //     changeMapType(MapType.DEBUG); //for debugging tiles positions, rendering, etc.
-            // } else
-        if (id == R.id.nav_overworld_heightmap) {changeMapType(MapType.OVERWORLD_HEIGHTMAP, Dimension.OVERWORLD);}
-        else if (id == R.id.nav_overworld_biome) {changeMapType(MapType.OVERWORLD_BIOME, Dimension.OVERWORLD);}
-        else if (id == R.id.nav_overworld_grass) {changeMapType(MapType.OVERWORLD_GRASS, Dimension.OVERWORLD);}
-        else if (id == R.id.nav_overworld_xray) {changeMapType(MapType.OVERWORLD_XRAY, Dimension.OVERWORLD);}
-        else if (id == R.id.nav_overworld_block_light) {changeMapType(MapType.OVERWORLD_BLOCK_LIGHT, Dimension.OVERWORLD);}
-        else if (id == R.id.nav_nether_map) {changeMapType(MapType.NETHER, Dimension.NETHER);}
-        else if (id == R.id.nav_nether_xray) {changeMapType(MapType.NETHER_XRAY, Dimension.NETHER);}
-        else if (id == R.id.nav_nether_block_light) {changeMapType(MapType.NETHER_BLOCK_LIGHT, Dimension.NETHER);}
-        else if (id == R.id.nav_nether_biome) {changeMapType(MapType.NETHER_BIOME, Dimension.NETHER);}
-        else if (id == R.id.nav_end_satellite) {changeMapType(MapType.END_SATELLITE, Dimension.END);}
-        else if (id == R.id.nav_end_heightmap) {changeMapType(MapType.END_HEIGHTMAP, Dimension.END);}
-        else //if (id == R.id.nav_end_biome) {changeMapType(MapType.END_BIOME, Dimension.END);} else
-        if (id == R.id.nav_end_block_light) {changeMapType(MapType.END_BLOCK_LIGHT, Dimension.END);}
-        else if (id == R.id.nav_map_opt_toggle_grid) {
-            //toggle the grid
-            this.showGrid = !this.showGrid;
-            //rerender tiles (tiles will render with toggled grid on it now)
-            if (this.mapFragment != null) this.mapFragment.resetTileView();
-        } else if (id == R.id.nav_map_opt_filter_entity_markers) {
-            //toggle the grid entity
-            this.mapFragment.openEntityMarkerFilter();
-        } else if (id == R.id.nav_map_opt_filter_tile_entity_markers) {
-            //toggle the grid tile entity
-            this.mapFragment.openTileEntityMarkerFilter();
-        } else if (id == R.id.nav_map_opt_toggle_entity_markers) {
-            //toggle markers;
-            showEntityMarkers = !showEntityMarkers;
-            if (showEntityMarkers) {
-                Snackbar.make(mBinding.getRoot(),
-                        R.string.opened,
-                        Snackbar.LENGTH_SHORT).show();
-            } else {
-                Snackbar.make(mBinding.getRoot(),
-                        R.string.closed,
-                        Snackbar.LENGTH_SHORT).show();
-            }
-            getPreferences(MODE_PRIVATE).edit()
-                    .putBoolean(PREF_KEY_SHOW_ENTITY_MARKERS, showEntityMarkers).apply();
-            if (this.mapFragment != null) this.mapFragment.toggleEntityMarkers();
-        } else if (id == R.id.nav_map_opt_toggle_tile_entity_markers) {
-            //toggle markers;
-            showTileEntityMarkers = !showTileEntityMarkers;
-            if (showTileEntityMarkers) {
-                Snackbar.make(mBinding.getRoot(),
-                        R.string.opened,
-                        Snackbar.LENGTH_SHORT).show();
-            } else {
-                Snackbar.make(mBinding.getRoot(),
-                        R.string.closed,
-                        Snackbar.LENGTH_SHORT).show();
-            }
-            getPreferences(MODE_PRIVATE).edit()
-                    .putBoolean(PREF_KEY_SHOW_TILE_ENTITY_MARKERS, showTileEntityMarkers).apply();
-            if (this.mapFragment != null) this.mapFragment.toggleTileEntityMarkers();
-        } else if (id == R.id.nav_biomedata_nbt) {changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.BIOME_DATA));}
-        else if (id == R.id.nav_overworld_nbt) {changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.OVERWORLD));}
-        else if (id == R.id.nav_nether_nbt) {changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.NETHER));}
-        else if (id == R.id.nav_end_nbt) {changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.THEEND));}
-        else if (id == R.id.nav_villages_nbt) {changeContentFragment(() -> searchKey(World.SpecialDBEntryType.VILLAGE.keyBytes));}
-        else if (id == R.id.nav_old_villages_nbt) {changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.M_VILLAGES));}
-        else if (id == R.id.nav_portals_nbt) {changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.PORTALS));}
-        else if (id == R.id.nav_autonomous_entities_nbt) {changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.AUTONOMOUS_ENTITIES));}
-        else if (id == R.id.nav_map_nbt) {changeContentFragment(() -> searchKey(World.SpecialDBEntryType.MAP.keyBytes));}
-        else if (id == R.id.nav_mcstructure_nbt) {changeContentFragment(() -> searchKey(World.SpecialDBEntryType.MCSTRUCTURE.keyBytes));}
-        else if (id == R.id.nav_open_nbt_by_name) {
-            //TODO put this bit in its own method
+            if (id == R.id.nav_world_nbt) {
+                openLevelEditor();
+            } else //if (id == R.id.nav_tools) {
+                // TODO open tools menu (world downloader/importer/exporter maybe?)
+                //  } else
+                if (id == R.id.nav_overworld_satellite) {
+                    changeMapType(MapType.OVERWORLD_SATELLITE, Dimension.OVERWORLD);
+                } else if (id == R.id.nav_overworld_cave) {
+                    changeMapType(MapType.OVERWORLD_CAVE, Dimension.OVERWORLD);
+                } else if (id == R.id.nav_overworld_slime_chunk) {
+                    changeMapType(MapType.OVERWORLD_SLIME_CHUNK, Dimension.OVERWORLD);
+                } else //if (id == R.id.nav_overworld_debug) {
+                    //     changeMapType(MapType.DEBUG); //for debugging tiles positions, rendering, etc.
+                    // } else
+                    if (id == R.id.nav_overworld_heightmap) {
+                        changeMapType(MapType.OVERWORLD_HEIGHTMAP, Dimension.OVERWORLD);
+                    } else if (id == R.id.nav_overworld_biome) {
+                        changeMapType(MapType.OVERWORLD_BIOME, Dimension.OVERWORLD);
+                    } else if (id == R.id.nav_overworld_grass) {
+                        changeMapType(MapType.OVERWORLD_GRASS, Dimension.OVERWORLD);
+                    } else if (id == R.id.nav_overworld_xray) {
+                        changeMapType(MapType.OVERWORLD_XRAY, Dimension.OVERWORLD);
+                    } else if (id == R.id.nav_overworld_block_light) {
+                        changeMapType(MapType.OVERWORLD_BLOCK_LIGHT, Dimension.OVERWORLD);
+                    } else if (id == R.id.nav_nether_map) {
+                        changeMapType(MapType.NETHER, Dimension.NETHER);
+                    } else if (id == R.id.nav_nether_xray) {
+                        changeMapType(MapType.NETHER_XRAY, Dimension.NETHER);
+                    } else if (id == R.id.nav_nether_block_light) {
+                        changeMapType(MapType.NETHER_BLOCK_LIGHT, Dimension.NETHER);
+                    } else if (id == R.id.nav_nether_biome) {
+                        changeMapType(MapType.NETHER_BIOME, Dimension.NETHER);
+                    } else if (id == R.id.nav_end_satellite) {
+                        changeMapType(MapType.END_SATELLITE, Dimension.END);
+                    } else if (id == R.id.nav_end_heightmap) {
+                        changeMapType(MapType.END_HEIGHTMAP, Dimension.END);
+                    } else //if (id == R.id.nav_end_biome) {changeMapType(MapType.END_BIOME, Dimension.END);} else
+                        if (id == R.id.nav_end_block_light) {
+                            changeMapType(MapType.END_BLOCK_LIGHT, Dimension.END);
+                        } else if (id == R.id.nav_map_opt_toggle_grid) {
+                            //toggle the grid
+                            this.showGrid = !this.showGrid;
+                            //rerender tiles (tiles will render with toggled grid on it now)
+                            if (this.mapFragment != null) this.mapFragment.resetTileView();
+                        } else if (id == R.id.nav_map_opt_filter_entity_markers) {
+                            //toggle the grid entity
+                            this.mapFragment.openEntityMarkerFilter();
+                        } else if (id == R.id.nav_map_opt_filter_tile_entity_markers) {
+                            //toggle the grid tile entity
+                            this.mapFragment.openTileEntityMarkerFilter();
+                        } else if (id == R.id.nav_map_opt_toggle_entity_markers) {
+                            //toggle markers;
+                            showEntityMarkers = !showEntityMarkers;
+                            if (showEntityMarkers) {
+                                Snackbar.make(mBinding.getRoot(),
+                                        R.string.opened,
+                                        Snackbar.LENGTH_SHORT).show();
+                            } else {
+                                Snackbar.make(mBinding.getRoot(),
+                                        R.string.closed,
+                                        Snackbar.LENGTH_SHORT).show();
+                            }
+                            getPreferences(MODE_PRIVATE).edit()
+                                    .putBoolean(PREF_KEY_SHOW_ENTITY_MARKERS, showEntityMarkers).apply();
+                            if (this.mapFragment != null) this.mapFragment.toggleEntityMarkers();
+                        } else if (id == R.id.nav_map_opt_toggle_tile_entity_markers) {
+                            //toggle markers;
+                            showTileEntityMarkers = !showTileEntityMarkers;
+                            if (showTileEntityMarkers) {
+                                Snackbar.make(mBinding.getRoot(),
+                                        R.string.opened,
+                                        Snackbar.LENGTH_SHORT).show();
+                            } else {
+                                Snackbar.make(mBinding.getRoot(),
+                                        R.string.closed,
+                                        Snackbar.LENGTH_SHORT).show();
+                            }
+                            getPreferences(MODE_PRIVATE).edit()
+                                    .putBoolean(PREF_KEY_SHOW_TILE_ENTITY_MARKERS, showTileEntityMarkers).apply();
+                            if (this.mapFragment != null)
+                                this.mapFragment.toggleTileEntityMarkers();
+                        } else if (id == R.id.nav_biomedata_nbt) {
+                            changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.BIOME_DATA));
+                        } else if (id == R.id.nav_overworld_nbt) {
+                            changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.OVERWORLD));
+                        } else if (id == R.id.nav_nether_nbt) {
+                            changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.NETHER));
+                        } else if (id == R.id.nav_end_nbt) {
+                            changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.THEEND));
+                        } else if (id == R.id.nav_villages_nbt) {
+                            changeContentFragment(() -> searchKey(World.SpecialDBEntryType.VILLAGE.keyBytes));
+                        } else if (id == R.id.nav_old_villages_nbt) {
+                            changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.M_VILLAGES));
+                        } else if (id == R.id.nav_portals_nbt) {
+                            changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.PORTALS));
+                        } else if (id == R.id.nav_autonomous_entities_nbt) {
+                            changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.AUTONOMOUS_ENTITIES));
+                        } else if (id == R.id.nav_map_nbt) {
+                            changeContentFragment(() -> searchKey(World.SpecialDBEntryType.MAP.keyBytes));
+                        } else if (id == R.id.nav_mcstructure_nbt) {
+                            changeContentFragment(() -> searchKey(World.SpecialDBEntryType.MCSTRUCTURE.keyBytes));
+                        } else if (id == R.id.nav_open_nbt_by_name) {
+                            //TODO put this bit in its own method
 
-            final EditText keyEditText = new EditText(WorldActivity.this);
-            keyEditText.setEms(16);
-            keyEditText.setMaxEms(32);
-            keyEditText.setHint(R.string.leveldb_key_here);
+                            final EditText keyEditText = new EditText(WorldActivity.this);
+                            keyEditText.setEms(16);
+                            keyEditText.setMaxEms(32);
+                            keyEditText.setHint(R.string.leveldb_key_here);
 
-            new AlertDialog.Builder(WorldActivity.this)
-                    .setTitle(R.string.open_nbt_from_db)
-                    .setView(keyEditText)
-                    .setPositiveButton(R.string.search, (dialog, which) -> changeContentFragment(() -> {
-                        Editable keyNameEditable = keyEditText.getText();
-                        String keyName = keyNameEditable == null
-                                ? null : keyNameEditable.toString();
-                        if (keyName == null || keyName.equals("")) {
-                            Snackbar.make(drawer,
-                                            R.string.invalid_keyname,
-                                            Snackbar.LENGTH_LONG)
-                                    .setAction("Action", null).show();
-                        } else {
-                            searchKey(keyName.getBytes());
+                            new AlertDialog.Builder(WorldActivity.this)
+                                    .setTitle(R.string.open_nbt_from_db)
+                                    .setView(keyEditText)
+                                    .setPositiveButton(R.string.search, (dialog, which) -> changeContentFragment(() -> {
+                                        Editable keyNameEditable = keyEditText.getText();
+                                        String keyName = keyNameEditable == null
+                                                ? null : keyNameEditable.toString();
+                                        if (keyName == null || keyName.isEmpty()) {
+                                            Snackbar.make(drawer,
+                                                            R.string.invalid_keyname,
+                                                            Snackbar.LENGTH_LONG)
+                                                    .setAction("Action", null).show();
+                                        } else {
+                                            searchKey(keyName.getBytes());
 
 //                                try {
 //                                    EditableNBT dbEntry = openEditableNbtDbEntry(keyName);
@@ -517,18 +548,22 @@ public class WorldActivity extends AppCompatActivity
 //                                            Snackbar.LENGTH_LONG)
 //                                            .setAction("Action", null).show();
 //                                }
+                                        }
+                                    }))
+                                    .setCancelable(true)
+                                    .setNegativeButton(android.R.string.cancel, null)
+                                    .show();
+                        } else if (id == R.id.nav_worldclock_nbt) {
+                            changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.WORLDCLOCKS));
+                        } else if (id == R.id.nav_worldclock_nbt) {
+                            changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.WORLDCLOCKS));
+                        } else if (id == R.id.nav_schedulerwt_nbt) {
+                            changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.SCHEDULERWT));
+                        } else if (id == R.id.nav_postrackdb_nbt) {
+                            changeContentFragment(() -> searchKey(World.SpecialDBEntryType.POSTRACKDB.keyBytes));
+                        } else {//Warning, we might have messed with the menu XML!
+                            Log.d(this, "pressed unknown navigation-item in world-activity-drawer");
                         }
-                    }))
-                    .setCancelable(true)
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
-        } else if (id == R.id.nav_worldclock_nbt) {changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.WORLDCLOCKS));}
-        else if (id == R.id.nav_worldclock_nbt) {changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.WORLDCLOCKS));}
-        else if (id == R.id.nav_schedulerwt_nbt) {changeContentFragment(() -> openSpecialDBEntry(World.SpecialDBEntryType.SCHEDULERWT));}
-        else if (id == R.id.nav_postrackdb_nbt) {changeContentFragment(() -> searchKey(World.SpecialDBEntryType.POSTRACKDB.keyBytes));}
-        else {//Warning, we might have messed with the menu XML!
-            Log.d(this, "pressed unknown navigation-item in world-activity-drawer");
-        }
 
 
         drawer.closeDrawer(GravityCompat.START);
@@ -536,19 +571,21 @@ public class WorldActivity extends AppCompatActivity
     }
 
     /**
-     * Short-hand for opening special entries with openEditableNbtDbEntry(keyName)
+     * Shorthand for opening special entries with openEditableNbtDbEntry(keyName)
      */
     public EditableNBT openSpecialEditableNbtDbEntry(final World.SpecialDBEntryType entryType)
             throws IOException {
         return openEditableNbtDbEntry(entryType.keyName);
     }
-    public void searchKey(byte[] key){
+
+    public void searchKey(byte[] key) {
         List<byte[]> list = world.getWorldData().findKeysWithPrefix(key);
         showByteListDialog(list);
     }
+
     public void showByteListDialog(List<byte[]> byteList) {
         final View content = mBinding.getRoot();
-        if(byteList.size() == 0){
+        if (byteList.isEmpty()) {
             Snackbar.make(content,
                             R.string.no_search_result_found,
                             Snackbar.LENGTH_LONG)
@@ -559,11 +596,9 @@ public class WorldActivity extends AppCompatActivity
         String[] displayItems = new String[byteList.size()];
         for (int i = 0; i < byteList.size(); i++) {
             byte[] bytes = byteList.get(i);
-            String strContent = "";
+            String strContent;
             try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-                    strContent = new String(bytes, StandardCharsets.UTF_8);
-                }
+                strContent = new String(bytes, StandardCharsets.UTF_8);
             } catch (Exception e) {
                 StringBuilder hexBuilder = new StringBuilder();
                 for (int j = 0; j < bytes.length; j++) {
@@ -580,21 +615,19 @@ public class WorldActivity extends AppCompatActivity
                 .setItems(displayItems, (dialog, which) -> {
                     byte[] selectedBytes = byteList.get(which);
                     try {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-                            EditableNBT nbt = openEditableNbtDbEntry(new String(selectedBytes, StandardCharsets.UTF_8));
-                            openNBTEditor(nbt);
-                        }
+                        EditableNBT nbt = openEditableNbtDbEntry(new String(selectedBytes, StandardCharsets.UTF_8));
+                        openNBTEditor(nbt);
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
                     dialog.dismiss();
                 })
-                .setNegativeButton("取消", (dialog, which) -> dialog.dismiss())
+                .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.dismiss())
                 .setCancelable(true)
                 .show();
     }
 
-    public void onSaved(File file){
+    public void onSaved(File file) {
         if (file == null)
             Toast.makeText(this, R.string.general_failed, Toast.LENGTH_SHORT).show();
         else {
@@ -603,14 +636,14 @@ public class WorldActivity extends AppCompatActivity
                             getString(R.string.nbt_file_saved), Snackbar.LENGTH_SHORT)
                     .setAction(R.string.general_share, v -> {
                         Uri fileUri = FileProvider.getUriForFile(
-                            WorldActivity.this,
-                            getPackageName() + ".fileprovider",
+                                WorldActivity.this,
+                                getPackageName() + ".fileprovider",
                                 file
                         );
                         Intent shareIntent = new Intent(Intent.ACTION_SEND);
                         shareIntent.setType("application/octet-stream");
-                        shareIntent.putExtra(Intent.EXTRA_STREAM,fileUri);
-                        shareIntent.putExtra(Intent.EXTRA_TITLE,file.getName());
+                        shareIntent.putExtra(Intent.EXTRA_STREAM, fileUri);
+                        shareIntent.putExtra(Intent.EXTRA_TITLE, file.getName());
                         shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
                         WorldActivity.this.startActivity(Intent.createChooser(shareIntent, this.getString(R.string.share_nbt_title)));
@@ -618,6 +651,7 @@ public class WorldActivity extends AppCompatActivity
             snackbar.show();
         }
     }
+
     private File getUniqueFile(File directory, String fileName) {
         File file = new File(directory, fileName);
         if (!file.exists()) return file;
@@ -637,6 +671,7 @@ public class WorldActivity extends AppCompatActivity
         }
         return file;
     }
+
     /**
      * Load NBT data of this key from the database, converting it into structured Java Objects.
      * These objects are wrapped in a nice EditableNBT, ready for viewing and editing.
@@ -677,17 +712,18 @@ public class WorldActivity extends AppCompatActivity
                 }
                 return false;
             }
+
             public boolean saveToFile() {
-                byte[] fileData = null;
+                byte[] fileData;
                 try {
                     fileData = DataConverter.write(workCopy);
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
                 String safeFileName;
-                if(keyName.startsWith("structuretemplate_mystructure:")){
-                    safeFileName = keyName.substring(30)+".mcstructure";
-                }else{
+                if (keyName.startsWith("structuretemplate_mystructure:")) {
+                    safeFileName = keyName.substring(30) + ".mcstructure";
+                } else {
                     safeFileName = keyName.replaceAll("[/\\\\:?\"<>|]", "_") + ".nbt";
                 }
 
@@ -791,18 +827,17 @@ public class WorldActivity extends AppCompatActivity
 //                this.openWorldMap();
 //                //TODO better handling of db problems
 //                //throw new Exception("\"" + entryType.keyName + "\" not found in DB.");
-                  //Don't do anything.
+            //Don't do anything.
 //            }
 
             Log.d(this, "Opening NBT editor for \"" + entryType.keyName + "\" from world database.");
-            if(editableEntry == null){
+            if (editableEntry == null) {
                 final View content = mBinding.getRoot();
                 Snackbar.make(content,
                                 R.string.empty_data,
                                 Snackbar.LENGTH_LONG)
                         .setAction("Action", null).show();
-                return;
-            }else{
+            } else {
                 openNBTEditor(editableEntry);
             }
 
@@ -818,7 +853,7 @@ public class WorldActivity extends AppCompatActivity
             new AlertDialog.Builder(WorldActivity.this)
                     .setMessage(msg == null ? "" : msg)
                     .setCancelable(false)
-                    .setNeutralButton(android.R.string.ok, (dialog, id) -> changeContentFragment(() -> openWorldMap())).show();
+                    .setNeutralButton(android.R.string.ok, (dialog, id) -> changeContentFragment(this::openWorldMap)).show();
         }
     }
 
@@ -835,8 +870,8 @@ public class WorldActivity extends AppCompatActivity
         final View content = mBinding.getRoot();
         if (players.length == 0) {
             Snackbar.make(content,
-                    R.string.no_multiplayer_data_found,
-                    Snackbar.LENGTH_LONG)
+                            R.string.no_multiplayer_data_found,
+                            Snackbar.LENGTH_LONG)
                     .setAction("Action", null).show();
             return;
         }
@@ -884,13 +919,13 @@ public class WorldActivity extends AppCompatActivity
                             e.printStackTrace();
                             Log.d(this, "Failed to open player entry in DB. key: " + playerKey);
                             if (content != null) Snackbar.make(content,
-                                    String.format(getString(R.string.failed_read_player_from_db_with_key_x), playerKey),
-                                    Snackbar.LENGTH_LONG)
+                                            String.format(getString(R.string.failed_read_player_from_db_with_key_x), playerKey),
+                                            Snackbar.LENGTH_LONG)
                                     .setAction("Action", null).show();
                         }
                     }
                 })
-                //or alert is cancelled
+                //or alert is canceled
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
@@ -969,7 +1004,7 @@ public class WorldActivity extends AppCompatActivity
 
             @Override
             public boolean saveToFile() {
-                byte[] fileData = null;
+                byte[] fileData;
                 try {
                     fileData = LevelDataConverter.toLevelDatNBT(workCopy);
                 } catch (IOException e) {
@@ -1036,36 +1071,33 @@ public class WorldActivity extends AppCompatActivity
     }
 
 
-
     @Override
     public boolean getShowEntityMarkers() {
         return showEntityMarkers;
     }
 
     @Override
-    public boolean getShowTileEntityMarkers() { return showTileEntityMarkers; }
+    public boolean getShowTileEntityMarkers() {
+        return showTileEntityMarkers;
+    }
+
     private boolean fatal = false;
 
     @Override
     public void onFatalDBError(WorldData.WorldDBException worldDBException) {
 
-        Log.d(this, "onFatalDBError: "+worldDBException.getMessage());
+        Log.d(this, "onFatalDBError: " + worldDBException.getMessage());
         worldDBException.printStackTrace();
 
         //already dead? (happens on multiple onFatalDBError(e) calls)
         if (fatal) return;
-        if(worldDBException.getMessage().contains("DB is null")){
-
-        }else{
+        if (!(Objects.requireNonNull(worldDBException.getMessage()).contains("DB is null")))  {
             fatal = true;
 
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setMessage(R.string.error_cannot_open_world_close_and_try_again)
                     .setCancelable(false)
-                    .setNeutralButton(android.R.string.ok, (dialog, id) -> {
-
-                        WorldActivity.this.finish();
-                    });
+                    .setNeutralButton(android.R.string.ok, (dialog, id) -> WorldActivity.this.finish());
             AlertDialog alert = builder.create();
             alert.show();
         }
@@ -1088,13 +1120,13 @@ public class WorldActivity extends AppCompatActivity
                 .setMessage(R.string.confirm_close_world)
                 .setCancelable(false)
                 .setIcon(R.drawable.ic_action_exit)
-                .setPositiveButton(android.R.string.yes,
+                .setPositiveButton(android.R.string.ok,
                         (dialog, id) -> {
                             //finish this activity
                             mapFragment.closeChunks();
                             finish();
                         })
-                .setNegativeButton(android.R.string.no, null)
+                .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 
@@ -1114,12 +1146,12 @@ public class WorldActivity extends AppCompatActivity
             new AlertDialog.Builder(this)
                     .setMessage(confirmContentClose)
                     .setCancelable(false)
-                    .setPositiveButton(android.R.string.yes,
+                    .setPositiveButton(android.R.string.ok,
                             (dialog, id) -> {
                                 manager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
                                 callback.onOpen();
                             })
-                    .setNegativeButton(android.R.string.no, null)
+                    .setNegativeButton(android.R.string.cancel, null)
                     .show();
         } else {
             manager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
@@ -1152,7 +1184,7 @@ public class WorldActivity extends AppCompatActivity
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
 //        transaction.replace(R.id.world_content, editorFragment);
 
-        transaction.add(R.id.world_content,editorFragment,"NBT_EDITOR");
+        transaction.add(R.id.world_content, editorFragment, "NBT_EDITOR");
         transaction.hide(this.mapFragment);
         transaction.addToBackStack(null);
 
@@ -1217,7 +1249,7 @@ public class WorldActivity extends AppCompatActivity
                     .setTitle(R.string.nbt_editor)
                     .setMessage(R.string.data_does_not_exist_for_chunk_ask_if_create)
                     .setIcon(R.drawable.ic_action_save_b)
-                    .setPositiveButton(android.R.string.yes,
+                    .setPositiveButton(android.R.string.ok,
                             new DialogInterface.OnClickListener() {
                                 public void onClick(DialogInterface dialog, int whichButton) {
                                     nbtChunkData.createEmpty();
@@ -1233,7 +1265,7 @@ public class WorldActivity extends AppCompatActivity
                                     }
                                 }
                             })
-                    .setNegativeButton(android.R.string.no, null)
+                    .setNegativeButton(android.R.string.cancel, null)
                     .show();
             return;
         }
@@ -1271,18 +1303,18 @@ public class WorldActivity extends AppCompatActivity
                     return false;
                 }
 
+                @SuppressLint("DefaultLocale")
                 @Override
                 public String getRootTitle() {
                     final String format = "%s (cX:%d;cZ:%d)";
-                    switch ((nbtChunkData).dataType) {
-                        case ENTITY:
-                        case NEWENTITY:
-                            return String.format(format, getString(R.string.entity_chunk_data), chunkX, chunkZ);
-                        case BLOCK_ENTITY:
-                            return String.format(format, getString(R.string.tile_entity_chunk_data), chunkX, chunkZ);
-                        default:
-                            return String.format(format, getString(R.string.nbt_chunk_data), chunkX, chunkZ);
-                    }
+                    return switch ((nbtChunkData).dataType) {
+                        case ENTITY, NEWENTITY ->
+                                String.format(format, getString(R.string.entity_chunk_data), chunkX, chunkZ);
+                        case BLOCK_ENTITY ->
+                                String.format(format, getString(R.string.tile_entity_chunk_data), chunkX, chunkZ);
+                        default ->
+                                String.format(format, getString(R.string.nbt_chunk_data), chunkX, chunkZ);
+                    };
                 }
 
                 @Override
@@ -1297,7 +1329,7 @@ public class WorldActivity extends AppCompatActivity
 
                 @Override
                 public boolean saveToFile() {
-                    byte[] fileData = null;
+                    byte[] fileData;
                     final List<Tag> saveCopy = new ArrayList<>();
                     for (Tag tag : workCopy) {
                         saveCopy.add(tag.getDeepCopy());
@@ -1307,7 +1339,7 @@ public class WorldActivity extends AppCompatActivity
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
-                    String safeFileName = (getRootTitle()+"_"+world.getWorldDisplayName() + ".nbt").replaceAll("[/\\\\:?\"<>|]", "_");
+                    String safeFileName = (getRootTitle() + "_" + world.getWorldDisplayName() + ".nbt").replaceAll("[/\\\\:?\"<>|]", "_");
                     File downloadDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
                     File downloadFile = getUniqueFile(downloadDir, safeFileName);
                     try (FileOutputStream fos = new FileOutputStream(downloadFile)) {

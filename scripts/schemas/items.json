@@ -1,0 +1,20 @@
+{
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "id": { "type": "string" },
+            "data_sub_id": { "type": "string" },
+            "legacy_id": { "type": "integer" },
+            "legacy_damage": { "type": "integer" },
+            "display_name": {
+                "type": "object",
+                "patternProperties": {
+                    ".._..": { "type": "string" }
+                }
+            },
+            "sprite_x": { "type": "integer" },
+            "sprite_y": { "type": "integer" }
+        }
+    }
+}

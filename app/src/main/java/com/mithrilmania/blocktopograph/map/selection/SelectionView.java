@@ -7,7 +7,6 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.os.Build;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -15,8 +14,8 @@ import android.view.View;
 import android.widget.FrameLayout;
 
 import androidx.annotation.IdRes;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 
 import com.mithrilmania.blocktopograph.R;
 import com.mithrilmania.blocktopograph.map.MCTileProvider;
@@ -90,7 +89,7 @@ public class SelectionView extends FrameLayout {
     private final Rect mSelectionRect = new Rect();
 
     /**
-     * The tileView we serves for.
+     * The tileView we serve for.
      */
     private WeakReference<MapTileView> mTileView;
 
@@ -125,7 +124,7 @@ public class SelectionView extends FrameLayout {
     private int HALF_MIN_DIST_DRAGGERS;
 
     /**
-     * Runnable used to frequently alter selection while user dragging a adjust button.
+     * Runnable used to frequently alter selection while user dragging an adjust button.
      */
     private final Runnable mHoldingMover = this::onMove;
 
@@ -155,7 +154,6 @@ public class SelectionView extends FrameLayout {
         init(context);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public SelectionView(Context context, @Nullable AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
         init(context);
@@ -176,11 +174,12 @@ public class SelectionView extends FrameLayout {
         mDragger = null;
     }
 
-    @SuppressLint("ClickableViewAccessibility")
     @Override
     public void onViewAdded(View child) {
         int getid = child.getId();
-        if (getid == R.id.left || getid == R.id.right || getid == R.id.top || getid == R.id.bottom) {child.setOnTouchListener(this::onTouch);}
+        if (getid == R.id.left || getid == R.id.right || getid == R.id.top || getid == R.id.bottom) {
+            child.setOnTouchListener(this::onTouch);
+        }
     }
 
     private boolean onTouch(View view, MotionEvent motionEvent) {
@@ -199,7 +198,9 @@ public class SelectionView extends FrameLayout {
         // Set current pos.
         if (which == R.id.left || which == R.id.right) {// Motion event's get x is relative to view's x. Sum 'em up.
             mDragCurrentPos = view.getX() + motionEvent.getX();
-        } else if (which == R.id.top || which == R.id.bottom) {mDragCurrentPos = view.getY() + motionEvent.getY();}
+        } else if (which == R.id.top || which == R.id.bottom) {
+            mDragCurrentPos = view.getY() + motionEvent.getY();
+        }
 
         switch (motionEvent.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
@@ -211,10 +212,15 @@ public class SelectionView extends FrameLayout {
                 View actionIcon = getChildAt(4);
                 actionIcon.setVisibility(VISIBLE);
 
-                if (which == R.id.left) {actionIcon.setRotation(270.0f);}
-                else if (which == R.id.right) {actionIcon.setRotation(90.0f);}
-                else if (which == R.id.top) {actionIcon.setRotation(0.0f);}
-                else if (which == R.id.bottom) {actionIcon.setRotation(180.0f);}
+                if (which == R.id.left) {
+                    actionIcon.setRotation(270.0f);
+                } else if (which == R.id.right) {
+                    actionIcon.setRotation(90.0f);
+                } else if (which == R.id.top) {
+                    actionIcon.setRotation(0.0f);
+                } else if (which == R.id.bottom) {
+                    actionIcon.setRotation(180.0f);
+                }
 
                 // Prevents tileView being touched while dragging.
                 tileView.setTouchable(false);
@@ -223,8 +229,7 @@ public class SelectionView extends FrameLayout {
                 mDragger = view;
                 if (which == R.id.left || which == R.id.right) {
                     mDragBeginPosCorr = motionEvent.getX();// - view.getX();
-                }
-                else if (which == R.id.top || which == R.id.bottom) {
+                } else if (which == R.id.top || which == R.id.bottom) {
                     mDragBeginPosCorr = motionEvent.getY();// - view.getY();
                 }
                 mDragAccumulation = 0.0f;
@@ -260,10 +265,10 @@ public class SelectionView extends FrameLayout {
 
     private void onMove() {
 
-        // The tileView we serves for.
+        // The tileView we serve for.
         MapTileView tileView;
 
-        // If user no longer holding or we don't have a tileView to serve for.
+        // If user no longer holding, or we don't have a tileView to serve for.
         if (mDragger == null || !isEnabled() ||
                 mTileView == null || (tileView = mTileView.get()) == null) return;
 
@@ -281,8 +286,11 @@ public class SelectionView extends FrameLayout {
             // `dragged.getX() - mDragBeginPosCorr` is the current position of user's initially
             // touched point of the View.
             distOnScreen = mDragCurrentPos - mDragger.getX() - mDragBeginPosCorr;
-        } else if (draggerId == R.id.top || draggerId == R.id.bottom) {distOnScreen = mDragCurrentPos - mDragger.getY() - mDragBeginPosCorr;}
-        else {return;}
+        } else if (draggerId == R.id.top || draggerId == R.id.bottom) {
+            distOnScreen = mDragCurrentPos - mDragger.getY() - mDragBeginPosCorr;
+        } else {
+            return;
+        }
 
         flow:
         {
@@ -324,25 +332,22 @@ public class SelectionView extends FrameLayout {
 
             // Alter selection.
             // Selection shall be at least 1x1.
-            if (draggerId== R.id.left) {
+            if (draggerId == R.id.left) {
                 if (mSelectionRect.left + distanceInBlocks >= mSelectionRect.right) {
                     mSelectionRect.left = mSelectionRect.right - 1;
                     distanceInBlocks = 0;
                 } else mSelectionRect.left += distanceInBlocks;
-            }
-            else if (draggerId == R.id.right) {
+            } else if (draggerId == R.id.right) {
                 if (mSelectionRect.right + distanceInBlocks <= mSelectionRect.left) {
                     mSelectionRect.right = mSelectionRect.left + 1;
                     distanceInBlocks = 0;
                 } else mSelectionRect.right += distanceInBlocks;
-            }
-            else if (draggerId == R.id.top) {
+            } else if (draggerId == R.id.top) {
                 if (mSelectionRect.top + distanceInBlocks >= mSelectionRect.bottom) {
                     mSelectionRect.top = mSelectionRect.bottom - 1;
                     distanceInBlocks = 0;
                 } else mSelectionRect.top += distanceInBlocks;
-            }
-            else if (draggerId == R.id.bottom) {
+            } else if (draggerId == R.id.bottom) {
                 if (mSelectionRect.bottom + distanceInBlocks <= mSelectionRect.top) {
                     mSelectionRect.bottom = mSelectionRect.top + 1;
                     distanceInBlocks = 0;
@@ -376,8 +381,7 @@ public class SelectionView extends FrameLayout {
                     tileView.setScrollX((int) (tileView.getScrollX() + movement));
                 else
                     requestLayout();
-            }
-            else if (draggerId == R.id.top || draggerId == R.id.bottom) {
+            } else if (draggerId == R.id.top || draggerId == R.id.bottom) {
                 if (mDragDirection > 0 && sh - mDragCurrentPos < minh
                         || (mDragDirection < 0 && mDragCurrentPos < minh)
                 )
@@ -408,7 +412,7 @@ public class SelectionView extends FrameLayout {
         MapTileView tileView;
         if (mTileView == null || (tileView = mTileView.get()) == null) return;
 
-        // Self's not visible now and not sure whether has measured dimensions.
+        // Self's not visible now and not sure whether it has measured dimensions.
         // Use tileView's instead.
         float scale = tileView.getScale();
         int w = tileView.getMeasuredWidth();
@@ -522,9 +526,9 @@ public class SelectionView extends FrameLayout {
 
         // To the middle of lefter bound of on-screen selection area.
         float horix = ((mSelectionPixelRange.left < 0 ? 0.0f : mSelectionPixelRange.left)
-                + (mSelectionPixelRange.right > sw ? sw : mSelectionPixelRange.right)) / 2.0f;
+                + (Math.min(mSelectionPixelRange.right, sw))) / 2.0f;
         float verty = ((mSelectionPixelRange.top < 0 ? 0.0f : mSelectionPixelRange.top)
-                + (mSelectionPixelRange.bottom > sh ? sh : mSelectionPixelRange.bottom)) / 2.0f;
+                + (Math.min(mSelectionPixelRange.bottom, sh))) / 2.0f;
 
         // In case the selection's not too small.
         if (mSelectionPixelRange.right - mSelectionPixelRange.left > BUTTON_TO_BOUND_MIN_DIST * 2) {
@@ -601,7 +605,7 @@ public class SelectionView extends FrameLayout {
     }
 
     @Override
-    protected void onDraw(Canvas canvas) {
+    protected void onDraw(@NonNull Canvas canvas) {
         super.onDraw(canvas);
 
         if (!mHasSelection) return;
@@ -612,10 +616,10 @@ public class SelectionView extends FrameLayout {
 
         if (!canvas.quickReject(mSelectionPixelRange, Canvas.EdgeType.BW)) {
 
-            mVisiblePixelRange.left = (mSelectionPixelRange.left < 0.0f) ? 0.0f : mSelectionPixelRange.left;
-            mVisiblePixelRange.top = (mSelectionPixelRange.top < 0.0f) ? 0.0f : mSelectionPixelRange.top;
-            mVisiblePixelRange.right = (mSelectionPixelRange.right > sw) ? sw : mSelectionPixelRange.right;
-            mVisiblePixelRange.bottom = (mSelectionPixelRange.bottom > sh) ? sh : mSelectionPixelRange.bottom;
+            mVisiblePixelRange.left = Math.max(mSelectionPixelRange.left, 0.0f);
+            mVisiblePixelRange.top = Math.max(mSelectionPixelRange.top, 0.0f);
+            mVisiblePixelRange.right = Math.min(mSelectionPixelRange.right, sw);
+            mVisiblePixelRange.bottom = Math.min(mSelectionPixelRange.bottom, sh);
 
             canvas.drawRect(mVisiblePixelRange, mPaint);
         }

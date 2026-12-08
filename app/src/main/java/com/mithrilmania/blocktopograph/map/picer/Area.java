@@ -82,7 +82,7 @@ public class Area {
         return mMaxZ - mMinZ;
     }
 
-    class Member {
+    static class Member {
 
         public int x;
         public int z;

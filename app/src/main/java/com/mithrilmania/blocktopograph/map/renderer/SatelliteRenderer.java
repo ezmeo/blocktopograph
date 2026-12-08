@@ -9,7 +9,7 @@ import androidx.annotation.NonNull;
 
 import com.mithrilmania.blocktopograph.WorldData;
 import com.mithrilmania.blocktopograph.minecraft.block.Block;
-import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 import com.mithrilmania.blocktopograph.chunk.Chunk;
 import com.mithrilmania.blocktopograph.chunk.Version;
 import com.mithrilmania.blocktopograph.minecraft.Dimension;
@@ -24,7 +24,7 @@ public class SatelliteRenderer implements MapRenderer {
         float finalG = 0f;
         float finalB = 0f;
 
-        // extract colour components as normalized doubles, from ARGB format
+        // extract color components as normalized doubles, from ARGB format
         int grassColor = chunk.getGrassColor(x, z);
         float biomeR = (float) Color.red(grassColor) / 255f;
         float biomeG = (float) Color.green(grassColor) / 255f;
@@ -33,15 +33,15 @@ public class SatelliteRenderer implements MapRenderer {
         int originY = y;
         y--;
         int bottomY = 0;
-        if(chunk.mDimension == Dimension.OVERWORLD) bottomY = -64;
+        if (chunk.mDimension == Dimension.OVERWORLD) bottomY = -64;
         for (; y >= bottomY && alphaRemain >= .1f; y--) {
 
             count++;
 
             Block block = chunk.getBlock(x, y, z, 0);
-            KnownBlockRepr legacyBlock = block.getLegacyBlock();
+            LegacyBlockRepr legacyBlock = block.getLegacyBlock();
 
-            if (legacyBlock == KnownBlockRepr.B_0_0_AIR) continue;//skip air blocks
+            if (legacyBlock == LegacyBlockRepr.B_0_0_AIR) continue;//skip air blocks
 
             int color = block.getColor();
 
@@ -103,7 +103,7 @@ public class SatelliteRenderer implements MapRenderer {
         Chunk dataW = worldData.getChunk(chunkX - 1, chunkZ, dimension);
         Chunk dataN = worldData.getChunk(chunkX, chunkZ - 1, dimension);
 
-        if(chunk.isVoid()) return;
+        if (chunk.isVoid()) return;
         boolean west = dataW != null && !dataW.isVoid(),
                 north = dataN != null && !dataN.isVoid();
 
@@ -126,7 +126,7 @@ public class SatelliteRenderer implements MapRenderer {
                 paint.setColor(color);
                 canvas.drawRect(new Rect(tX, tY, tX + pW, tY + pL), paint);
 
-                
+
             }
         }
 

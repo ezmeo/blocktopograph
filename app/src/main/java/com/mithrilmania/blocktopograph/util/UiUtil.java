@@ -1,5 +1,6 @@
 package com.mithrilmania.blocktopograph.util;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -20,7 +21,7 @@ import androidx.databinding.DataBindingUtil;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.mithrilmania.blocktopograph.R;
-import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 import com.mithrilmania.blocktopograph.minecraft.block.ListingBlock;
 import com.mithrilmania.blocktopograph.databinding.GeneralWaitBinding;
 import com.mithrilmania.blocktopograph.minecraft.Biome;
@@ -60,18 +61,16 @@ public final class UiUtil {
         snack(activity.getWindow().getDecorView(), resId);
     }
 
-    public static void blendBlockColor(@NonNull View view, KnownBlockRepr block) {
+    public static void blendBlockColor(@NonNull View view, LegacyBlockRepr block) {
         Drawable drawable = view.getBackground();
-        if (!(drawable instanceof GradientDrawable)) return;
-        GradientDrawable gradientDrawable = (GradientDrawable) drawable;
+        if (!(drawable instanceof GradientDrawable gradientDrawable)) return;
         int res = (block.id == 0) ? 0 : ColorUtils.blendARGB(block.color, 0x7f7f7f7f, 0.5f);
         gradientDrawable.setColor(res);
     }
 
     public static void blendBlockColor(@NonNull View view, ListingBlock block) {
         Drawable drawable = view.getBackground();
-        if (!(drawable instanceof GradientDrawable)) return;
-        GradientDrawable gradientDrawable = (GradientDrawable) drawable;
+        if (!(drawable instanceof GradientDrawable gradientDrawable)) return;
         int color = block.getColor();
         if (color != Color.TRANSPARENT)
             color = ColorUtils.blendARGB(color, 0x7f7f7f7f, 0.5f);
@@ -80,8 +79,7 @@ public final class UiUtil {
 
     public static void blendBlockColor(@NonNull View view, Biome biome) {
         Drawable drawable = view.getBackground();
-        if (!(drawable instanceof GradientDrawable)) return;
-        GradientDrawable gradientDrawable = (GradientDrawable) drawable;
+        if (!(drawable instanceof GradientDrawable gradientDrawable)) return;
         int res = ColorUtils.blendARGB(biome.color.asARGB(), 0x7f7f7f7f, 0.5f);
         gradientDrawable.setColor(res);
     }
@@ -174,6 +172,7 @@ public final class UiUtil {
         return dialog;
     }
 
+    @SuppressLint("DefaultLocale")
     public static void updateProgress(@Nullable AlertDialog dialog, int progress) {
         if (dialog == null) return;
         GeneralWaitBinding binding = sBindings.get(dialog.hashCode());

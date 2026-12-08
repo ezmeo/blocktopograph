@@ -233,7 +233,9 @@ public class SelectionMenuFragment extends FloatPaneFragment {
                 if (mSelection.bottom - mSelection.top == val) return;
                 which.removeTextChangedListener(this);
                 mSelection.bottom = mSelection.top + val;
-            } else {throw new RuntimeException();}
+            } else {
+                throw new RuntimeException();
+            }
             mBinding.content.setSelection(mSelection);
             which.addTextChangedListener(this);
         }

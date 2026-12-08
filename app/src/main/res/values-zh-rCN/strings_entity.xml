@@ -138,6 +138,9 @@
     <string name="entity_parched">焦骸</string>
     <string name="entity_camel_husk">骆驼尸壳</string>
     <string name="entity_sulfur_cube">硫方怪</string>
+    <string name="entity_cushion">坐垫</string>
+    <string name="entity_frostbite">冻尸</string>
+    <string name="entity_ice_ball">冰球</string>
     <string name="entity_trader_llama">行商羊驼</string>
     <string name="entity_chest_boat">运输船</string>
     <string name="entity_unknown">未知</string>

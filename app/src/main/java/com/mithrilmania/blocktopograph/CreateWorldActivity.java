@@ -193,9 +193,9 @@ public final class CreateWorldActivity extends AppCompatActivity {
             String verStr;
             if (mVersion == R.id.version_aqua) {
                 verStr = "1_2_13+";
-            } else if(mVersion == R.id.version_cave) {
+            } else if (mVersion == R.id.version_cave) {
                 verStr = "1_18+";
-            }else{
+            } else {
                 verStr = "unknown";
             }
 
@@ -240,11 +240,11 @@ public final class CreateWorldActivity extends AppCompatActivity {
                             && (ltest = layers.get(2)).block == ListingBlock.B_3_DIRT && ltest.amount == 29
                             && (ltest = layers.get(3)).block == ListingBlock.B_7_BEDROCK && ltest.amount == 1;
                 }
-                Layer[] alayers = new Layer[lsize < 3 ? 3 : lsize];
+                Layer[] alayers = new Layer[Math.max(lsize, 3)];
                 byte isEducation = (byte) 0;
                 for (int i = 0; i < lsize; i++) {
                     alayers[i] = layers.get(lsize - i - 1);
-                    if(alayers[i].isEducationBlock()){
+                    if (alayers[i].isEducationBlock()) {
                         isEducation = (byte) 1;
                     }
                     layerCount += alayers[i].amount;
@@ -256,7 +256,7 @@ public final class CreateWorldActivity extends AppCompatActivity {
                     air.amount = 0;
                     alayers[i] = air;
                 }
-                FlatLayers flatLayers = FlatLayers.createNew(mBiome, alayers,mVersion);
+                FlatLayers flatLayers = FlatLayers.createNew(mBiome, alayers, mVersion);
                 stag = (StringTag) tag;
                 stag.setValue(flatLayers.write());
 
@@ -264,7 +264,7 @@ public final class CreateWorldActivity extends AppCompatActivity {
                 tag = rootTag.getChildTagByKey(Keys.LAST_PLAYED);
                 LongTag ltag = (LongTag) tag;
                 ltag.setValue(System.currentTimeMillis() / 1000);
-                ByteTag isEducationTag = new ByteTag("educationFeaturesEnabled",isEducation);
+                ByteTag isEducationTag = new ByteTag("educationFeaturesEnabled", isEducation);
                 rootTag.addChildTag(isEducationTag);
             }
 
@@ -293,8 +293,7 @@ public final class CreateWorldActivity extends AppCompatActivity {
                 CompoundTag playerTag = (CompoundTag) nis.readTag();
 
                 Tag posTag = playerTag.getChildTagByKey(Keys.POSATION);
-                if (posTag instanceof ListTag) {
-                    ListTag posList = (ListTag) posTag;
+                if (posTag instanceof ListTag posList) {
                     ArrayList<Tag> pos = posList.getValue();
 
                     if (pos.size() > 1) {
@@ -303,7 +302,7 @@ public final class CreateWorldActivity extends AppCompatActivity {
                             float playerHeight = mVersion == R.id.version_cave
                                     ? layerCount - 64 + 5
                                     : layerCount + 5;
-                            Log.d(this,"playerHeight: "+playerHeight+" LayerCount; "+layerCount);
+                            Log.d(this, "playerHeight: " + playerHeight + " LayerCount; " + layerCount);
                             ((FloatTag) yTag).setValue(playerHeight);
                         }
                     }
@@ -334,7 +333,7 @@ public final class CreateWorldActivity extends AppCompatActivity {
                 SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
                 ItemTag.setPageText(page, activity.getString(
                         R.string.create_world_book_page_0, dateFormat.format(new Date())));
-                ItemTag.setPageUrl(page, "https://github.com/rukiroki/blocktopograph");
+                ItemTag.setPageUrl(page, "https://github.com/ezmeo/blocktopograph");
                 {
                     page = itag.getPage(1);
                     assert page != null;

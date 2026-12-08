@@ -48,10 +48,10 @@ import java.io.File;
 
 public final class PicerFragment extends DialogFragment {
 
-//    public static final int MAX_LENGTH = 24576;
+    //    public static final int MAX_LENGTH = 24576;
     public static final int MAX_LENGTH = 32767;
 
-//    public static final int MAX_AREA = 1536 * 1536 * 256;
+    //    public static final int MAX_AREA = 1536 * 1536 * 256;
     public static final int MAX_AREA = 2048 * 2048 * 256;
 
 //    public static final int MAX_AREA = Integer.MAX_VALUE;
@@ -163,7 +163,7 @@ public final class PicerFragment extends DialogFragment {
             dismiss();
             return;
         }
-        int len = w > h ? w : h;
+        int len = Math.max(w, h);
         int maxScale = MAX_LENGTH / len;
         len = w * h;
         w = MAX_AREA / len;
@@ -171,7 +171,7 @@ public final class PicerFragment extends DialogFragment {
         if (maxScale <= 0) {
             new AlertDialog.Builder(activity)
                     .setTitle(R.string.map_picer_selection_too_large)
-                    .setMessage(getString(R.string.map_picer_selection_too_large_detail, MAX_LENGTH, MAX_AREA,mRange.right - mRange.left,h))
+                    .setMessage(getString(R.string.map_picer_selection_too_large_detail, MAX_LENGTH, MAX_AREA, mRange.right - mRange.left, h))
                     .setPositiveButton(android.R.string.ok, null)
                     .create()
                     .show();
@@ -179,10 +179,10 @@ public final class PicerFragment extends DialogFragment {
             return;
         } else if (maxScale == 1) {
             mBinding.scaleBox.setVisibility(View.GONE);
-            if(rectH == MAX_LENGTH || rectW == MAX_LENGTH){
+            if (rectH == MAX_LENGTH || rectW == MAX_LENGTH) {
                 mBinding.scaleNotTooLarge.setText(getString(R.string.picer_warn_not_scalable_too_large, rectW, rectH));
                 mBinding.scaleNotTooLarge.setVisibility(View.VISIBLE);
-            }else{
+            } else {
                 mBinding.scaleNot.setVisibility(View.VISIBLE);
             }
 
@@ -250,9 +250,9 @@ public final class PicerFragment extends DialogFragment {
             goToScalePhase();
         } else {
             rect.top = Math.max(rect.top, -MAX_LENGTH / 2);
-            rect.bottom = Math.min(rect.bottom,(MAX_LENGTH+1)/2);
-            rect.left = Math.max(rect.left,-MAX_LENGTH/2);
-            rect.right = Math.min(rect.right,(MAX_LENGTH+1)/2);
+            rect.bottom = Math.min(rect.bottom, (MAX_LENGTH + 1) / 2);
+            rect.left = Math.max(rect.left, -MAX_LENGTH / 2);
+            rect.right = Math.min(rect.right, (MAX_LENGTH + 1) / 2);
             mRange = rect;
             goToScalePhase();
 //            new AlertDialog.Builder(activity)
@@ -308,7 +308,7 @@ public final class PicerFragment extends DialogFragment {
         mBinding.finalButton.setTag(bitmap);
         mBinding.previewCase.setVisibility(View.VISIBLE);
 
-        Glide.with(this).load(bitmap).listener(new RequestListener<Drawable>() {
+        Glide.with(this).load(bitmap).listener(new RequestListener<>() {
             @Override
             public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
                 // How could.
@@ -328,8 +328,7 @@ public final class PicerFragment extends DialogFragment {
     @UiThread
     private void onClickSave(@NonNull View view) {
         Object o = view.getTag();
-        if (!(o instanceof Bitmap)) return;
-        Bitmap bmp = (Bitmap) o;
+        if (!(o instanceof Bitmap bmp)) return;
         view.setTag(null);
         String name = mWorld.getWorldDisplayName();
         name = ConvertUtil.getLegalFileName(name);
@@ -347,11 +346,11 @@ public final class PicerFragment extends DialogFragment {
                     new String[]{file.getAbsolutePath()},
                     new String[]{"image/png"}, null);
             Snackbar snackbar = Snackbar.make(
-                    activity.getWindow().getDecorView(),
-                    getString(R.string.picer_saved), Snackbar.LENGTH_LONG)
+                            activity.getWindow().getDecorView(),
+                            getString(R.string.picer_saved), Snackbar.LENGTH_LONG)
                     .setAction(R.string.general_share, v -> {
-                        Uri fileUri = FileProvider.getUriForFile(activity,activity.getPackageName() + ".fileprovider",file);
-                        Intent shareIntent = new Intent();
+                        Uri fileUri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".fileprovider", file);
+                        Intent shareIntent = new Intent().addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.putExtra(Intent.EXTRA_STREAM, fileUri);
                         shareIntent.setType("image/jpeg");

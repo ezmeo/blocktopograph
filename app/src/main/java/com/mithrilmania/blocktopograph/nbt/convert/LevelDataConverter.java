@@ -34,6 +34,7 @@ public final class LevelDataConverter {
         in.close();
         return levelTag;
     }
+
     public static byte[] toStandardNBT(CompoundTag tag) throws IOException {
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         try (NBTOutputStream out = new NBTOutputStream(bos)) {
@@ -41,6 +42,7 @@ public final class LevelDataConverter {
         }
         return bos.toByteArray();
     }
+
     public static byte[] toLevelDatNBT(CompoundTag tag) throws IOException {
         ByteArrayOutputStream nbtBuffer = new ByteArrayOutputStream();
         try (NBTOutputStream out = new NBTOutputStream(nbtBuffer)) {
@@ -56,6 +58,7 @@ public final class LevelDataConverter {
 
         return result.toByteArray();
     }
+
     public static void write(CompoundTag levelTag, File file) throws IOException {
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         NBTOutputStream out = new NBTOutputStream(bos);

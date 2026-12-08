@@ -15,11 +15,13 @@ public abstract class EditableNBT {
 
     public abstract Iterable<? extends Tag> getTags();
 
-    public void setModified(){
+    public void setModified() {
         modified = true;
     }
 
-    public boolean isModified(){ return modified; }
+    public boolean isModified() {
+        return modified;
+    }
 
     /**
      * Save the NBT data to something.

@@ -3,6 +3,7 @@ package com.mithrilmania.blocktopograph.util;
 import androidx.annotation.NonNull;
 
 import java.io.File;
+import java.util.Objects;
 
 public final class McUtil {
 
@@ -20,11 +21,11 @@ public final class McUtil {
 
         if (internationalPath.exists() && internationalPath.canRead()) {
             return internationalPath;
-        }else if(internationalPath2.exists() && internationalPath2.canRead()){
+        } else if (internationalPath2.exists() && internationalPath2.canRead()) {
             return internationalPath2;
-        }else if(oldPath.exists() && (oldPath.list().length != 0)){
+        } else if (oldPath.exists() && (Objects.requireNonNull(oldPath.list()).length != 0)) {
             return oldPath;
-        }else{
+        } else {
             return defaultPath;
         }
     }

@@ -107,4 +107,6 @@
     <string name="biome_cherry_grove">樱花树林</string>
     <string name="biome_pale_garden">苍白之园</string>
     <string name="biome_sulfur_caves">硫黄洞穴</string>
+    <string name="biome_dappled_forest">斑驳森林</string>
+    <string name="biome_ice_caves">冰封洞穴</string>
 </resources>

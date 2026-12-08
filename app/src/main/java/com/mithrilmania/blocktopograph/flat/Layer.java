@@ -13,7 +13,9 @@ public final class Layer implements Serializable {
     public ListingBlock block;
     public int amount;
     public long uid;
-    public Set<String> educationBlocks = Set.of(
+
+    // TODO move it out of hardcoded code
+    public Set<String> extraBlocks = Set.of(
             "minecraft:element_0",
             "minecraft:element_1",
             "minecraft:element_2",
@@ -182,7 +184,8 @@ public final class Layer implements Serializable {
             "minecraft:hard_green_stained_glass",
             "minecraft:hard_red_stained_glass",
             "minecraft:hard_black_stained_glass"
-            );
+    );
+
     private synchronized void genUid() {
         // What the hell are you doing?
         // Well calm down my friend....
@@ -197,8 +200,9 @@ public final class Layer implements Serializable {
         amount = 1;
         genUid();
     }
-    public boolean isEducationBlock(){
-        return educationBlocks.contains(block.getIdentifier());
+
+    public boolean isEducationBlock() {
+        return extraBlocks.contains(block.getIdentifier());
     }
 
     Layer(ListingBlock block, int amount) {
@@ -209,8 +213,7 @@ public final class Layer implements Serializable {
 
     @Override
     public boolean equals(@Nullable Object obj) {
-        if (!(obj instanceof Layer)) return false;
-        Layer another = (Layer) obj;
+        if (!(obj instanceof Layer another)) return false;
         if (amount != another.amount) return false;
         return block == another.block;
     }

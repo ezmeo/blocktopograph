@@ -26,14 +26,14 @@
         Then choose a marker icon and a Y-coordinate.
         And then check if you can find it here!</string>
 
-    <string name="app_about">"\n        This app is created by <b>Proto Lambda</b> (Link removed as he asked to),\n        contributed by<a href="https://github.com/MithrilMania">@MithrilMania</a>,<a href="https://github.com/flagmaggot">@flagmaggot</a>,<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>,<a href="https://github.com/MiemieMethod">@MiemieMethod</a>,<a href="https://github.com/LordJunior">@Manuel</a>,<a href="https://github.com/rukiroki">@rukiroki</a>ScrapperBox25, Tcbdxh and many others as well.\n\n\n        <a href="https://github.com/ezmeo/blocktopograph/releases/latest">Download</a> on GitHub.\n\n\n        Current active GitHub repository:\n        <a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>\n        Feel free to star or fork, help with the project or simply add your own language support.\n        <b>Your GitHub contribution is welcomed!</b>\n        More information (including the roadmap, changelog and help-information) can be found at <a href="https://github.com/ezmeo/blocktopograph">Github</a>:\n\n        \n\n        Please make a backup of all your loved MCPE worlds in case of data-corruption!\n\n        NOTE: Minecraft might not load a whole world because of a single corrupt chunk of NBT!\n\n        \n\n            This app is built and tested for MCPE 0.14.x ~ 26.7x;\n\n            Older MCPE versions are not supported.\n\n        \n\n        \n\n        <i>Disclaimer</i>\n\n        <b>This app is not affiliated with Minecraft, Mojang AB or Microsoft.</b>\n\n        This is not an official but a fan made app.\n\n        Minecraft is a trademark of Mojang AB.\n\n        Please note:\n\n            • NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG.\n\n            • THE APP IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND.\n\n        \n\n        \n\n        <i>Used libraries</i>\n\n        • <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n\n        • <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">\n                    Tileview, fork by mithrilmania</a> \n\n        • <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \n\n            with <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">\n                    android-leveldb, fork by mithrilmania</a> \n\n\n        "</string>
+    <string name="app_about">"\nThis app is created by <b>Proto Lambda</b> (Link removed as he asked to),\ncontributed by<a href="https://github.com/MithrilMania">@MithrilMania</a>, <a href="https://github.com/flagmaggot">@flagmaggot</a>,<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>,<a href="https://github.com/MiemieMethod">@MiemieMethod</a>,<a href="https://github.com/LordJunior">@Manuel</a>,<a href="https://github.com/rukiroki">@rukiroki</a>ScrapperBox25, Tcbdxh and many others as well.\n\n\n<a href="https://github.com/ezmeo/blocktopograph/releases">Download</a> on GitHub.\n\n\nCurrent active GitHub repository:\n<a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>\nFeel free to star or fork, help with the project or simply add your own language support.\n<b>Your GitHub contribution is welcomed!</b>\nMore information (including the roadmap, changelog and help-information) can be found at <a href="https://github.com/ezmeo/blocktopograph">Github</a>:\n\n\n\nPlease make a backup of all your loved MCPE worlds in case of data-corruption!\n\nNOTE: Minecraft might not load a whole world because of a single corrupt chunk of NBT!\n\n\n\nThis app is built and tested for MCPE 0.14.x ~ 26.7x;\n\nOlder MCPE versions are not supported.\n\n\n\n\n\n<i>Disclaimer</i>\n\n<b>This app is not affiliated with Minecraft, Mojang AB or Microsoft.</b>\n\nThis is not an official but a community-made app.\n\nMinecraft is a trademark of Mojang AB.\n\nPlease note:\n\n• NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG.\n\n• THE APP IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND.\n\n\n\n\n\n<i>Used libraries</i>\n\n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n\n• <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">Tileview, fork by mithrilmania</a> \n\n• <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \n\nwith <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">android-leveldb, fork by mithrilmania</a> \n\n\n"</string>
 
     <string name="app_help">The help documentation for this application: Not yet ready.\nYou can check the <a href="https://github.com/ezmeo/blocktopograph">README</a> on Github.</string>
 
     <string name="app_changelog" formatted="false">
         Version: <xliff:g example="0.0.1" id="version">%1$s</xliff:g>
         <![CDATA[<br/><br/>
-        Full changelog can be found at:
+        Full changelog can be found at:<br />
         <a href="https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md">
             https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md
         </a>]]>
@@ -46,9 +46,9 @@
 
     <string name="create_marker_info">
         Marker icons:\n
-        &#8226; default_marker, blue_marker, green_marker, red_marker \n
-        &#8226; Entity data-names (case-sensitive) \n
-        &#8226; Block data-names (case-sensitive) \n
+        • default_marker, blue_marker, green_marker, red_marker \n
+        • Entity data-names (case-sensitive) \n
+        • Block data-names (case-sensitive) \n
     </string>
 
     <!-- New as of *The Translation Update* -->
@@ -501,5 +501,10 @@
     <string name="long_tag">Long Integer Tag</string>
     <string name="short_tag">Short Integer Tag</string>
     <string name="string_tag">String Tag</string>
+    <string name="themes">Themes</string>
+    <string name="themes_follow_system">Follow System</string>
+    <string name="themes_light">Light</string>
+    <string name="themes_dark">Dark</string>
+    <string name="disable_splash_screen_animation">Disable Splash Screen Animation</string>
 
 </resources>

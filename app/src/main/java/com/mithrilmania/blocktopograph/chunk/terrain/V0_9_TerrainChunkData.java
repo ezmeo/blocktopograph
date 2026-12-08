@@ -65,7 +65,7 @@ public class V0_9_TerrainChunkData extends TerrainChunkData {
         } else return true;
     }
 
-    public byte[] toByteArray() throws IOException {
+    public byte[] toByteArray() {
         //should return the original rawData array
         return buf.array();
     }
@@ -87,7 +87,7 @@ public class V0_9_TerrainChunkData extends TerrainChunkData {
             }
         }
 
-        //fill meta-data with 0
+        //fill metadata with 0
         for (; i < POS_SKY_LIGHT; i++) {
             chunk[i] = 0;
         }
@@ -108,7 +108,7 @@ public class V0_9_TerrainChunkData extends TerrainChunkData {
         }
 
         //fill biome data
-        for (; i < LENGTH; ) {
+        while (i < LENGTH) {
             chunk[i++] = 1;//biome: plains
             chunk[i++] = (byte) 42;//r
             chunk[i++] = (byte) 42;//g

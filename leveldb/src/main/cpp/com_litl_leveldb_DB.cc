@@ -1,8 +1,8 @@
-#include <string.h>
+#include <cstring>
 #include <jni.h>
 
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
 #include <android/log.h>
 
 #include "leveldbjni.h"
@@ -56,7 +56,7 @@ nativeOpen(JNIEnv *env,
 
     initDb(env);
 
-    const char *path = env->GetStringUTFChars(dbpath, 0);
+    const char *path = env->GetStringUTFChars(dbpath, nullptr);
     LOGI("Opening database %s", path);
 
     leveldb::DB *db;
@@ -107,7 +107,7 @@ static jstring nativeFixLdb(JNIEnv *env,
 
     initDb(env);
 
-    const char *path = env->GetStringUTFChars(dbpath, 0);
+    const char *path = env->GetStringUTFChars(dbpath, nullptr);
     LOGI("Fixing database %s", path);
 
     leveldb::DB *db = nullptr;
@@ -169,8 +169,8 @@ nativeGet(JNIEnv *env,
     options.decompress_allocator = decompressAllocatorInstance;
     //options.snapshot = reinterpret_cast<leveldb::Snapshot *>(snapshotPtr);
 
-    size_t keyLen = static_cast<size_t>(env->GetArrayLength(keyObj));
-    jbyte *buffer = env->GetByteArrayElements(keyObj, NULL);
+    auto keyLen = static_cast<size_t>(env->GetArrayLength(keyObj));
+    jbyte *buffer = env->GetByteArrayElements(keyObj, nullptr);
     jbyteArray result;
 
     leveldb::Slice key = leveldb::Slice((const char *) buffer, keyLen);
@@ -185,10 +185,10 @@ nativeGet(JNIEnv *env,
         size_t len = str.size();
         result = env->NewByteArray(static_cast<jsize>(len));
         env->SetByteArrayRegion(result, 0, static_cast<jsize>(len), (const jbyte *) str.c_str());
-    } else if (status.IsNotFound())result = NULL;
+    } else if (status.IsNotFound())result = nullptr;
     else {
         throwException(env, status);
-        result = NULL;
+        result = nullptr;
     }
 
     //} else {
@@ -205,7 +205,7 @@ nativeGetBB(JNIEnv *env,
             jlong dbPtr,
             jlong snapshotPtr,
             jobject keyObj) {
-    leveldb::DB *db = reinterpret_cast<leveldb::DB *>(dbPtr);
+    auto *db = reinterpret_cast<leveldb::DB *>(dbPtr);
     leveldb::ReadOptions options = leveldb::ReadOptions();
     options.snapshot = reinterpret_cast<leveldb::Snapshot *>(snapshotPtr);
 
@@ -216,10 +216,10 @@ nativeGetBB(JNIEnv *env,
     void *key;
     if (keyIsDirect) {
         key = env->GetDirectBufferAddress(keyObj);
-        keyArray = NULL;
+        keyArray = nullptr;
     } else {
         keyArray = (jbyteArray) env->CallObjectMethod(keyObj, gByteBuffer_arrayMethodID);
-        key = (void *) env->GetByteArrayElements(keyArray, NULL);
+        key = (void *) env->GetByteArrayElements(keyArray, nullptr);
     }
 
     jbyteArray result;
@@ -233,7 +233,7 @@ nativeGetBB(JNIEnv *env,
         result = env->NewByteArray(static_cast<jsize>(len));
         env->SetByteArrayRegion(result, 0, static_cast<jsize>(len), (const jbyte *) value.data());
     } else {
-        result = NULL;
+        result = nullptr;
     }
 
     if (keyArray) {
@@ -251,13 +251,13 @@ nativePut(JNIEnv *env,
           jlong dbPtr,
           jbyteArray keyObj,
           jbyteArray valObj) {
-    leveldb::DB *db = reinterpret_cast<leveldb::DB *>(dbPtr);
+    auto *db = reinterpret_cast<leveldb::DB *>(dbPtr);
 
     size_t keyLen = env->GetArrayLength(keyObj);
-    jbyte *keyBuf = env->GetByteArrayElements(keyObj, NULL);
+    jbyte *keyBuf = env->GetByteArrayElements(keyObj, nullptr);
 
     size_t valLen = env->GetArrayLength(valObj);
-    jbyte *valBuf = env->GetByteArrayElements(valObj, NULL);
+    jbyte *valBuf = env->GetByteArrayElements(valObj, nullptr);
 
     leveldb::Status status = db->Put(leveldb::WriteOptions(),
                                      leveldb::Slice((const char *) keyBuf, keyLen),
@@ -276,10 +276,10 @@ nativeDelete(JNIEnv *env,
              jclass clazz,
              jlong dbPtr,
              jbyteArray keyObj) {
-    leveldb::DB *db = reinterpret_cast<leveldb::DB *>(dbPtr);
+    auto *db = reinterpret_cast<leveldb::DB *>(dbPtr);
 
     size_t keyLen = env->GetArrayLength(keyObj);
-    jbyte *buffer = env->GetByteArrayElements(keyObj, NULL);
+    jbyte *buffer = env->GetByteArrayElements(keyObj, nullptr);
 
     leveldb::Status status = db->Delete(leveldb::WriteOptions(),
                                         leveldb::Slice((const char *) buffer, keyLen));
@@ -295,9 +295,9 @@ nativeWrite(JNIEnv *env,
             jclass clazz,
             jlong dbPtr,
             jlong batchPtr) {
-    leveldb::DB *db = reinterpret_cast<leveldb::DB *>(dbPtr);
+    auto *db = reinterpret_cast<leveldb::DB *>(dbPtr);
 
-    leveldb::WriteBatch *batch = (leveldb::WriteBatch *) batchPtr;
+    auto *batch = (leveldb::WriteBatch *) batchPtr;
     leveldb::Status status = db->Write(leveldb::WriteOptions(), batch);
     if (!status.ok()) {
         throwException(env, status);
@@ -309,7 +309,7 @@ nativeIterator(JNIEnv *env,
                jclass clazz,
                jlong dbPtr,
                jlong snapshotPtr) {
-    leveldb::DB *db = reinterpret_cast<leveldb::DB *>(dbPtr);
+    auto *db = reinterpret_cast<leveldb::DB *>(dbPtr);
     leveldb::ReadOptions options = leveldb::ReadOptions();
     options.snapshot = reinterpret_cast<leveldb::Snapshot *>(snapshotPtr);
 
@@ -321,7 +321,7 @@ static jlong
 nativeGetSnapshot(JNIEnv *env,
                   jclass clazz,
                   jlong dbPtr) {
-    leveldb::DB *db = reinterpret_cast<leveldb::DB *>(dbPtr);
+    auto *db = reinterpret_cast<leveldb::DB *>(dbPtr);
     const leveldb::Snapshot *snapshot = db->GetSnapshot();
     return reinterpret_cast<jlong>(snapshot);
 }
@@ -331,7 +331,7 @@ nativeReleaseSnapshot(JNIEnv *env,
                       jclass clazz,
                       jlong dbPtr,
                       jlong snapshotPtr) {
-    leveldb::DB *db = reinterpret_cast<leveldb::DB *>(dbPtr);
+    auto *db = reinterpret_cast<leveldb::DB *>(dbPtr);
     const leveldb::Snapshot *snapshot = reinterpret_cast<leveldb::Snapshot *>(snapshotPtr);
     db->ReleaseSnapshot(snapshot);
 }
@@ -340,7 +340,7 @@ static void
 nativeDestroy(JNIEnv *env,
               jclass clazz,
               jstring dbpath) {
-    const char *path = env->GetStringUTFChars(dbpath, 0);
+    const char *path = env->GetStringUTFChars(dbpath, nullptr);
     leveldb::Options options;
     options.create_if_missing = true;
     leveldb::Status status = DestroyDB(path, options);

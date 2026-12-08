@@ -3,6 +3,7 @@
 .settings
 *~
 temp*
+texturesrc_extra/
 
 # Gradle files
 .gradle/
@@ -22,6 +23,7 @@ captures/
 *.aab
 *.apk
 output-metadata.json
+release/
 
 # IntelliJ
 *.iml

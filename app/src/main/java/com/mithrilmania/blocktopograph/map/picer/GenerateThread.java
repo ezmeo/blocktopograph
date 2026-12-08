@@ -69,7 +69,7 @@ class GenerateThread extends Thread {
         int height = area.bottom - area.top;
 
         Bitmap bitmap = Bitmap.createBitmap(width * scale, height * scale, config);
-        Log.d(this,"Create bitmap: "+bitmap.getWidth()+"x"+bitmap.getHeight());
+        Log.d(this, "Create bitmap: " + bitmap.getWidth() + "x" + bitmap.getHeight());
         Canvas canvas = new Canvas(bitmap);
 
         ExecutorService executor = new ThreadPoolExecutor(
@@ -77,7 +77,7 @@ class GenerateThread extends Thread {
                 new ArrayBlockingQueue<>(POOL_SIZE << 1),
                 new ThreadPoolExecutor.CallerRunsPolicy());
 
-        ThreadLocal<Paint> paintSub = new ThreadLocal<Paint>() {
+        ThreadLocal<Paint> paintSub = new ThreadLocal<>() {
             @NonNull
             @Override
             protected Paint initialValue() {
@@ -98,7 +98,7 @@ class GenerateThread extends Thread {
             }
         };
         uiHandler.post(progressTask);
-        owner.mWorld.setHaveBackgroundJob(this,true);
+        owner.mWorld.setHaveBackgroundJob(this, true);
 
         new RectEditTarget(wdata, area, dimension).forEachChunk(
                 (chunk, fromX, toX, fromY, toY, fromZ, toZ) -> {
@@ -145,14 +145,14 @@ class GenerateThread extends Thread {
                     dialog.dismiss();
                 }
                 UiUtil.releaseDialog(dialog);
-                world.setHaveBackgroundJob(this,false);
+                world.setHaveBackgroundJob(this, false);
                 PicerFragment fragment = this.owner.get();
                 if (fragment != null) {
                     fragment.onGenerationDone(bitmap, dialog);
                 }
             });
         } else {
-            owner.mWorld.setHaveBackgroundJob(this,false);
+            owner.mWorld.setHaveBackgroundJob(this, false);
         }
 
 
@@ -166,9 +166,9 @@ class GenerateThread extends Thread {
         if (owner != null) {
             FragmentActivity activity = owner.getActivity();
             if (activity != null) {
-                activity.runOnUiThread(() -> owner.mWorld.setHaveBackgroundJob(this,false));
+                activity.runOnUiThread(() -> owner.mWorld.setHaveBackgroundJob(this, false));
             } else {
-                owner.mWorld.setHaveBackgroundJob(this,false);
+                owner.mWorld.setHaveBackgroundJob(this, false);
             }
         }
     }

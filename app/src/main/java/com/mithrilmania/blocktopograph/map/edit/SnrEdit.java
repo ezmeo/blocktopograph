@@ -8,7 +8,7 @@ import com.mithrilmania.blocktopograph.chunk.Chunk;
 
 public class SnrEdit implements EditTarget.RandomAccessEdit {
 
-    private SnrConfig config;
+    private final SnrConfig config;
     private SnrConfig.SearchConditionBlock b1;
     private SnrConfig.SearchConditionBlock b2;
     private Block b3;

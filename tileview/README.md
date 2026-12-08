@@ -10,7 +10,7 @@ The TileView widget is a subclass of ViewGroup that provides a mechanism to asyn
 
 ![Demo](https://cloud.githubusercontent.com/assets/701344/17538476/6933099e-5e6b-11e6-9e18-45e924c19c91.gif)
 
-Properly configured, TileView can render tiles quickly enough be appear seamless.
+Properly configured, TileView can render tiles quickly enough to appear seamless.
 [](https://cloud.githubusercontent.com/assets/701344/10954033/d20843bc-8310-11e5-83ad-4e062b9b1be0.gif)
 
 ## News
@@ -30,12 +30,12 @@ Note that the original version of this library was written in early 2011.  Versi
 Major goals were:
 
 1. Optimize tiling.  Tiles are now simply POJOs that manage Bitmaps, and are no longer ImageView instances.
-2. Leverage the gestures framework.  In order to behave more consistently with other Android widgets, several (all?) framework-provided gesture detector classes are used in version 2.
-3. Leverage the threading framework; take advantage of multi-core devices and multi-threading more aggressively.  Threading is managed using a ThreadPoolExecutor.
+2. Leverage the gesture framework.  In order to behave more consistently with other Android widgets, several (all?) framework-provided gesture detector classes are used in version 2.
+3. Leverage the threading framework; take advantage of multicore devices and multi-threading more aggressively.  Threading is managed using a ThreadPoolExecutor.
 4. Simplify and expose.  The API provides fewer overloaded signatures, but public access to nearly all core classes.
 5. Defer caching to the user.  Built-in caching has been removed.  The user can supply their own (or a third party) caching mechanism using the BitmapProvider interface.
 6. General refactoring.  There are too many simplifications and optimization to mention, but each class and each method has been revisited.
-7. Hooks hooks hooks!  While pan and zoom events are broadcast using a familiar listener mechanism, and should be sufficient for most use-cases, public hooks exist for a large number of operations that can be overriden by subclasses for custom functionality.
+7. Hooks hooks hooks!  While pan and zoom events are broadcast using a familiar listener mechanism, and should be sufficient for most use-cases, public hooks exist for a large number of operations that can be overridden by subclasses for custom functionality.
 
 ## Change Log
 
@@ -76,7 +76,7 @@ A demo application, built in Android Studio, is available in the `demo` folder o
 at the 2nd column from left and 3rd row from top.
 3. Create a new application with a single activity ('Main').
 4. Save the image tiles to your `assets` directory.
-5. Add `compile 'com.qozix:tileview:2.2.2'` to your gradle dependencies.
+5. Add `compile 'com.qozix:tileview:2.2.2'` to your Gradle dependencies.
 6. In the Main Activity, use this for `onCreate`:
 
 ```java
@@ -98,7 +98,7 @@ That's it.  You should have a tiled image that only renders the pieces of the im
 
 ![detail-levels](https://cloud.githubusercontent.com/assets/701344/10954031/d2059c3e-8310-11e5-821d-26dd8691d4d3.gif)
 
-A TileView instance can have any number of detail levels, which is a single image made up of many tiles; each DetailLevel exists in the same space, but are useful to show different levels of details (thus the class name), and to further break down large images into smaller tiles sets.  These tiles are positioned appropriately to show the portion of the image that the device's viewport is displayed - other tiles are recycled (and their memory freed) as they move out of the visible area.  Detail levels often show the same content at different magnifications, but may show different details as well - for example, a detail level showing a larger area will probably label features differently than a detail level showing a smaller area (imagine a TileView representing the United States may show the Rocky Mountains at a very low detail level, while a higher detail level may show individual streets or addresses.
+A TileView instance can have any number of detail levels, which is a single image made up of many tiles; each DetailLevel exists in the same space, but are useful to show different levels of details (thus the class name), and to further break down large images into smaller tiles sets.  These tiles are positioned appropriately to show the portion of the image that the device's viewport is displayed - other tiles are recycled (and their memory freed) as they move out of the visible area.  Detail levels often show the same content at different magnifications, but may show different details as well - for example, a detail level showing a larger area will probably label features differently than a detail level showing a smaller area (imagine a TileView representing the United States may show the Rocky Mountains at a very low detail level, while a higher detail level may show individual streets or addresses).
 
 Each detail level is passed a float value, indicating the scale value that it represents (e.g., a detail level passed 0.5f scale would be displayed when the TileView was zoomed out by 50%). Additionally, each detail level is passed an arbitrary data object that is attached to each tile and can provide instructions on how to generate the tile's bitmap.  That data object is often a String, formatted to provide the path to the bitmap image for that Tile, but can be any kind of Object whatsoever - during the decode process, each tile has access to the data object for the  detail level.
 
@@ -112,7 +112,7 @@ Each TileView instance must reference a `BitmapProvider` implementation to gener
 
 ![markers-callouts](https://cloud.githubusercontent.com/assets/701344/10954032/d207ffc4-8310-11e5-926d-038549987d47.gif)
 
-A marker is just a View - any type of View - TextView, ImageView, RelativeLayout, whatever.  A marker does not scale, but it's position updates as the TileView scales, so it's always attached to the original position.  Markers are always laid as as if passed WRAP_CONTENT on both axes.  Markers can have anchor points supplied, which are applied to width and height as offsets - to have a marker center horizontally to a point, and align at the bottom edge (like a typical map pin would do), you'd pass -0.5f and -1.0f (thus, left position is offset by half the width, and top is offset by the full height).
+A marker is just a View - any type of View - TextView, ImageView, RelativeLayout, whatever.  A marker does not scale, but it's position updates as the TileView scales, so it's always attached to the original position.  Markers are always laid as if passed WRAP_CONTENT on both axes.  Markers can have anchor points supplied, which are applied to width and height as offsets - to have a marker center horizontally to a point, and align at the bottom edge (like a typical map pin would do), you'd pass -0.5f and -1.0f (thus, left position is offset by half the width, and top is offset by the full height).
 
 Markers can have traditional touch handlers, like `View.OnClickListener`, but these usually consume the event, so a drag operation might be interrupted when a user's finger crossed a marker View that had a consuming listener.  Instead, consider `TileView.setMarkerTapListener`, which will react when a marker is tapped but will not consume the event.
 
@@ -151,7 +151,7 @@ tileView.addHotSpot( hotSpot, new HotSpot.HotSpotTapListener(){
 
 TileView uses `DrawablePath` instances to draw paths above the tile layer.  Paths will transform with the TileView as it scales, but do not deform - that's to say that a 10DP wide stroke will always be 10DP wide, but the points of the path will be scaled with the TileView.
 
-`DrawablePath` instances are objects that relate an instance of `android.graphics.Path` with an instance of `android.graphics.Paint` - there is no additional direct access API.  Scaling is managed by a singel instance of `CompositePathView`, which also supplies a default `Paint` instance that's used if any individual `DrawablePath` has a `null` value for it `paint` property.
+`DrawablePath` instances are objects that relate an instance of `android.graphics.Path` with an instance of `android.graphics.Paint` - there is no additional direct access API.  Scaling is managed by a single instance of `CompositePathView`, which also supplies a default `Paint` instance that's used if any individual `DrawablePath` has a `null` value for it `paint` property.
 
 Paths are not Views, and cannot be clicked.  It is possible, however, to use the same `Path` instance on a `HotSpot` and a `DrawablePath`.
 
@@ -172,7 +172,7 @@ The `setScale(1)` method sets the initial scale of the TileView.
 
 `setScaleLimits(0, 1)` sets the minimum and maximum scale which controls how far a TileView can be zoomed in or out. `0` means completely zoomed out, `1` means zoomed in to the most detailed level (with the pixels of the tiles matching the screen dpi). For example by using `setScaleLimits(0, 3)` you allow users to zoom in even further then the most detailed level (stretching the image).
 
-`setMinimumScaleMode(ZoomPanLayout.MinimumScaleMode.FILL)` controls how far a image can be zoomed out based on the dimensions of the image:
+`setMinimumScaleMode(ZoomPanLayout.MinimumScaleMode.FILL)` controls how far an image can be zoomed out based on the dimensions of the image:
 
 - `FILL`: Limit the minimum scale to no less than what would be required to fill the container
 - `FIT`: Limit the minimum scale to no less than what would be required to fit inside the container
@@ -240,16 +240,16 @@ See the [wiki entry here](https://github.com/moagrius/TileView/wiki/Creating-Til
 
 #### ...use relative coordinates (like latitude and longitude)?
 
-The TileView method `defineBounds( double left, double top, double right, double bottom )` establishes a coordinate system for further positioning method calls (e.g., `scrollTo`, `addMarker`, etc).  After relative coordinates are established by invoking the `defineBounds` method, any subsequent method invocations that affect position *and* accept `double` parameters will compute the value as relative of the provided bounds, rather than absolute pixels.  That's to say that:
+The TileView method `defineBounds( double left, double top, double right, double bottom )` establishes a coordinate system for further positioning method calls (e.g., `scrollTo`, `addMarker`, etc.).  After relative coordinates are established by invoking the `defineBounds` method, any subsequent method invocations that affect position *and* accept `double` parameters will compute the value as relative of the provided bounds, rather than absolute pixels.  That's to say that:
 
  1. A TileView instance is initialized with `setSize( 5000, 5000 );`
- 1. That TileView instance calls `defineBounds( 0, 100, 0, 100 );`
- 1. That TileView instance calls `scrollTo( 25d, 50d );`
- 1. That TileView will immediately scroll to the pixel at 1250, 2500.
+ 2. That TileView instance calls `defineBounds( 0, 100, 0, 100 );`
+ 3. That TileView instance calls `scrollTo( 25d, 50d );`
+ 4. That TileView will immediately scroll to the pixel at 1250, 2500.
 
 This same logic can be used to supply latitude and longitude values to the TileView, by supplying the left and rightmost longitudes, and the top and bottommost latitudes.  Remember that traditional coordinates are expressed (lat, lng), but TileView (and most UI frameworks) expect position values to be expressed as (x, y) - so positioning methods should be sent (lng, lat).
 
-#### ...use a third party image loading library like Picasso, Glide, UIL, etc?
+#### ...use a third party image loading library like Picasso, Glide, UIL, etc.?
 
 Implement your own `BitmapProvider`, which has only a single method, then pass an instance of that class to `TileView.setImageProvider`.  Here's an example using Picasso (untested):
 
@@ -333,4 +333,4 @@ See [here](https://github.com/moagrius/TileView/wiki/Contributing).
 
 ### Contributors
 
-Several members of the github community have contributed and made `TileView` better, but over the last year or so, @peterLaurence has been as involved as myself and been integral in the last few major updates.  Thanks Peter.
+Several members of the GitHub community have contributed and made `TileView` better, but over the last year or so, @peterLaurence has been as involved as myself and been integral in the last few major updates.  Thanks Peter.

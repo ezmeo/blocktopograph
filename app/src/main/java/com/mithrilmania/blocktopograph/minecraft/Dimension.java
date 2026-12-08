@@ -15,7 +15,7 @@ public enum Dimension {
     NETHER(1, "nether", "Nether", 16, 16, 128, 1, MapType.NETHER),
     END(2, "end", "End", 16, 16, 128, 1, MapType.END_SATELLITE),
 
-    UNKNOWN(3,null,"Unknown",16,16,128,1,null);
+    UNKNOWN(3, null, "Unknown", 16, 16, 128, 1, null);
     // TODO THE_SIFT
 
     public final int id;

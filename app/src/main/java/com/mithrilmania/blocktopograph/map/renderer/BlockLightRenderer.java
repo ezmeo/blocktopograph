@@ -35,7 +35,7 @@ public class BlockLightRenderer implements MapRenderer {
             for (x = 0, tX = pX; x < 16; x++, tX += pW) {
 
                 l = light[(z * rW) + x];
-                l = l < 0 ? 0 : ((l > 0xff) ? 0xff : l);
+                l = l < 0 ? 0 : (Math.min(l, 0xff));
 
                 color = (l << 16) | (l << 8) | (l) | 0xff000000;
 

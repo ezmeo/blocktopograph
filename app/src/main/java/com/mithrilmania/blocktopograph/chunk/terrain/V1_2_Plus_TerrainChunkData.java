@@ -1,7 +1,7 @@
 package com.mithrilmania.blocktopograph.chunk.terrain;
 
 import com.mithrilmania.blocktopograph.WorldData;
-import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 import com.mithrilmania.blocktopograph.chunk.Chunk;
 import com.mithrilmania.blocktopograph.chunk.ChunkTag;
 import com.mithrilmania.blocktopograph.minecraft.Biome;
@@ -20,7 +20,7 @@ import java.util.List;
 
 public class V1_2_Plus_TerrainChunkData extends TerrainChunkData {
 
-    //There could be multiple BlockStorage but we can just display the main.
+    //There could be multiple BlockStorage, but we can just display the main.
     public volatile IntBuffer mainStorage;
     public volatile ByteBuffer data2D;
     public volatile List<Integer> palette;
@@ -36,7 +36,7 @@ public class V1_2_Plus_TerrainChunkData extends TerrainChunkData {
     public static final int POS_BIOME_DATA = POS_HEIGHTMAP + area + area;
     public static final int DATA2D_LENGTH = POS_BIOME_DATA + area;
 
-    //Masks used to extract BlockState bits of a certain block out of a int32, and vice-versa.
+    //Masks used to extract BlockState bits of a certain block out of an int32, and vice versa.
     private static final int[] msk = {0b1, 0b11, 0b111, 0b1111, 0b11111, 0b111111, 0b1111111,
             0b11111111,
             0b111111111, 0b1111111111, 0b11111111111,
@@ -131,7 +131,7 @@ public class V1_2_Plus_TerrainChunkData extends TerrainChunkData {
             int data = ((ShortTag) tag.getChildTagByKey("val")).getValue();
             palette.add(
 //                    BlockNameResolver.resolve(name)
-                    KnownBlockRepr.resolve(name)
+                    LegacyBlockRepr.resolve(name)
                             << 8 | data);
         }
 
@@ -166,13 +166,13 @@ public class V1_2_Plus_TerrainChunkData extends TerrainChunkData {
             byte[] data2d = new byte[DATA2D_LENGTH];
 
             //fill heightmap
-            for (; i < POS_BIOME_DATA; ) {
+            while (i < POS_BIOME_DATA) {
                 data2d[i++] = 0;
                 data2d[i++] = 32;
             }
 
             //fill biome data
-            for (; i < DATA2D_LENGTH; ) {
+            while (i < DATA2D_LENGTH) {
                 data2d[i++] = 1;//biome: plains
                 data2d[i++] = (byte) 42;//r
                 data2d[i++] = (byte) 42;//g
@@ -189,7 +189,7 @@ public class V1_2_Plus_TerrainChunkData extends TerrainChunkData {
 
         if (!mNotFailed) return 0;
 
-        //The codeOffset'th BlockState is wanted.
+        //The codeOffset BlockState is wanted.
         int codeOffset = getOffset(x, y, z);
 
         //How much BlockStates can one int32 hold?
@@ -270,21 +270,21 @@ public class V1_2_Plus_TerrainChunkData extends TerrainChunkData {
     @Override
     public byte getGrassR(int x, int z) {
         Biome biome = Biome.getBiome(getBiome(x, z) & 0xff);
-        int res = getNoise(30 + (biome.color.red / 5), x, z);
-        return (byte) (res > 0xff ? 0xff : (res < 0 ? 0 : res));
+        int res = getNoise(30 + (biome.color.red() / 5), x, z);
+        return (byte) (res > 0xff ? 0xff : (Math.max(res, 0)));
     }
 
     @Override
     public byte getGrassG(int x, int z) {
         Biome biome = Biome.getBiome(getBiome(x, z) & 0xff);
-        int res = getNoise(120 + (biome.color.green / 5), x, z);
-        return (byte) (res > 0xff ? 0xff : (res < 0 ? 0 : res));
+        int res = getNoise(120 + (biome.color.green() / 5), x, z);
+        return (byte) (res > 0xff ? 0xff : (Math.max(res, 0)));
     }
 
     @Override
     public byte getGrassB(int x, int z) {
         Biome biome = Biome.getBiome(getBiome(x, z) & 0xff);
-        int res = getNoise(30 + (biome.color.blue / 5), x, z);
+        int res = getNoise(30 + (biome.color.blue() / 5), x, z);
         return (byte) (res > 0xff ? 0xff : (res < 0 ? 0 : res));
     }
 

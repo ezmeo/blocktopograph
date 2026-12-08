@@ -4,8 +4,10 @@ android {
     namespace = 'com.qozix.tileview'
     compileSdkVersion rootProject.compileSdkVersion
     defaultConfig {
+        targetSdk rootProject.targetSdkVersion
         minSdkVersion rootProject.minSdkVersion
     }
+
     buildTypes {
         release {
             minifyEnabled true
@@ -13,10 +15,7 @@ android {
         }
     }
     lint {
-        targetSdk rootProject.targetSdkVersion
-    }
-    testOptions {
-        targetSdk rootProject.targetSdkVersion
+        disable 'ExpiredTargetSdkVersion'
     }
 }
 

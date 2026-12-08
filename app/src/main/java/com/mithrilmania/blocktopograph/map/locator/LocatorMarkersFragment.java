@@ -98,7 +98,7 @@ public final class LocatorMarkersFragment extends LocatorPageFragment {
                 LocatorPageFragment owner = MarkersAdapter.this.owner.get();
                 if (owner == null) return;
                 if (owner.mCameraMoveCallback != null) {
-                    int index = getAdapterPosition();
+                    int index = getBindingAdapterPosition();
                     AbstractMarker marker = markers[index];
                     owner.mCameraMoveCallback.moveCamera(marker.x, marker.z);
                 }

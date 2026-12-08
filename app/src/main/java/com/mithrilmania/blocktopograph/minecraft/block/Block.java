@@ -15,7 +15,9 @@ public class Block implements Serializable {
     private final BlockType blockType;
 
     @NonNull
-    private final KnownBlockRepr legacyBlock;
+    private final LegacyBlockRepr legacyBlock;
+
+    private ListingBlock listingBlock;
 
     @NonNull
     private final CompoundTag states;
@@ -26,19 +28,19 @@ public class Block implements Serializable {
         this.blockType = blockType;
         this.states = states;
         this.version = version;
-        KnownBlockRepr legacyBlock = BlockWithStatesToLegacyBlockMapper.getBestRepr(this);
+        LegacyBlockRepr legacyBlock = BlockWithStatesToLegacyBlockMapper.getBestRepr(this);
         if (legacyBlock == null) {
             for (ListingBlock lb : ListingBlock.values()) {
-                if (lb.getIdentifier().equals(blockType.getName())) {
+                if (lb.getIdentifier().equals(blockType.name())) {
                     break;
                 }
             }
-            legacyBlock = KnownBlockRepr.guessBlockNew(blockType.getName());
+            legacyBlock = LegacyBlockRepr.guessBlockNew(blockType.name());
         }
         this.legacyBlock = legacyBlock;
     }
 
-    Block(@NonNull BlockType blockType, @NonNull KnownBlockRepr legacyBlock, int version) {
+    Block(@NonNull BlockType blockType, @NonNull LegacyBlockRepr legacyBlock, int version) {
         this.blockType = blockType;
         this.states = new CompoundTag("states", new ArrayList<>());
         this.version = version;
@@ -47,7 +49,7 @@ public class Block implements Serializable {
 
     @NonNull
     public String getBlockType() {
-        return blockType.getName();
+        return blockType.name();
     }
 
     public int getVersion() {
@@ -63,7 +65,7 @@ public class Block implements Serializable {
     }
 
     @NonNull
-    public KnownBlockRepr getLegacyBlock() {
+    public LegacyBlockRepr getLegacyBlock() {
         return legacyBlock;
     }
 

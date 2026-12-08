@@ -3,8 +3,8 @@ apply plugin: 'com.android.library'
 android {
     namespace = 'com.jbvincey.nestedradiobutton'
     compileSdkVersion rootProject.compileSdkVersion
-
     defaultConfig {
+        targetSdk rootProject.targetSdkVersion
         minSdkVersion rootProject.minSdkVersion
     }
 
@@ -21,10 +21,6 @@ android {
 
     lint {
         disable 'ExpiredTargetSdkVersion'
-        targetSdk rootProject.targetSdkVersion
-    }
-    testOptions {
-        targetSdk rootProject.targetSdkVersion
     }
 }
 

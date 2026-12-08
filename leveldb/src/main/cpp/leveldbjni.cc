@@ -6,8 +6,7 @@ extern int register_com_litl_leveldb_WriteBatch(JNIEnv *env);
 
 extern int register_com_litl_leveldb_Iterator(JNIEnv *env);
 
-jint
-throwException(JNIEnv *env, leveldb::Status status) {
+jint throwException(JNIEnv *env, const leveldb::Status& status) {
     const char *exceptionClass;
 
     if (status.IsNotFound()) {

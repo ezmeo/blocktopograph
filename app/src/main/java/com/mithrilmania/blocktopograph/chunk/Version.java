@@ -11,12 +11,12 @@ public enum Version {
 
     ERROR("ERROR", "failed to retrieve version number", -2, 16, 16),
     NULL("NULL", "no data", -1, 16, 16),
-    OLD_LIMITED("v0.2.0", "classic mcpe, 16x16x16x16x18 world, level.dat; introduced in v0.2.0", 1, 128, 1),
+    OLD_LIMITED("v0.2.0", "classic MCPE, 16x16x16x16x18 world, level.dat; introduced in v0.2.0", 1, 128, 1),
     v0_9("v0.9.0", "infinite xz, zlib leveldb; introduced in v0.9.0", 2, 128, 1),
     V1_0("v1.0.0", "Stacked sub-chunks, 256 world-height, 16 high sub-chunks; introduced in alpha v1.0.0 (v0.17)", 3, 16, 16),
     V1_1("v1.1.0", "KnownBlockRepr-light is not stored anymore", 4, 16, 16),
     V1_2_PLUS("v1.2.0.13", "Global numeric id replaced with string id and per-chunk numeric id", 7, 16, 16),
-    V1_18_PLUS("v1.18.30","id support 9 and entity storage changed",9,16,24);
+    V1_18_PLUS("v1.18.30", "id support 9 and entity storage changed", 9, 16, 24);
     public static final int LATEST_SUPPORTED_VERSION = V1_18_PLUS.id;
 
     public final String displayName, description;
@@ -46,7 +46,7 @@ public enum Version {
         //`data` is supposed to be one byte,
         // but it might grow to contain more data later on, or larger version ids.
         // Looking up the first byte is sufficient for now.
-        if (data == null || data.length <= 0) {
+        if (data == null || data.length == 0) {
             return NULL;
         } else {
             int versionNumber = data[0] & 0xff;
@@ -65,32 +65,27 @@ public enum Version {
 
     @Nullable
     public NBTChunkData createEntityChunkData(Chunk chunk) throws VersionException {
-        switch (this) {
-            case ERROR:
-            case NULL:
-                return null;
-            case OLD_LIMITED:
-                throw new VersionException("Handling terrain chunk data is NOT supported for this version!", this);
-            case V1_2_PLUS:
-                return new NBTChunkData(chunk, ChunkTag.ENTITY);
-            default:
+        return switch (this) {
+            case ERROR, NULL -> null;
+            case OLD_LIMITED ->
+                    throw new VersionException("Handling terrain chunk data is NOT supported for this version!", this);
+            case V1_2_PLUS -> new NBTChunkData(chunk, ChunkTag.ENTITY);
+            default ->
                 //use the latest version, like nothing will ever happen...
-                return new NBTChunkData(chunk, ChunkTag.NEWENTITY);
-        }
+                    new NBTChunkData(chunk, ChunkTag.NEWENTITY);
+        };
     }
 
     @Nullable
     public NBTChunkData createBlockEntityChunkData(Chunk chunk) throws VersionException {
-        switch (this) {
-            case ERROR:
-            case NULL:
-                return null;
-            case OLD_LIMITED:
-                throw new VersionException("Handling terrain chunk data is NOT supported for this version!", this);
-            default:
+        return switch (this) {
+            case ERROR, NULL -> null;
+            case OLD_LIMITED ->
+                    throw new VersionException("Handling terrain chunk data is NOT supported for this version!", this);
+            default ->
                 //use the latest version, like nothing will ever happen...
-                return new NBTChunkData(chunk, ChunkTag.BLOCK_ENTITY);
-        }
+                    new NBTChunkData(chunk, ChunkTag.BLOCK_ENTITY);
+        };
     }
 
     @NonNull
@@ -103,7 +98,7 @@ public enum Version {
     public static class VersionException extends Exception {
 
         VersionException(String msg, @NonNull Version version) {
-            super(msg + " " + version.toString());
+            super(msg + " " + version);
         }
     }
 }

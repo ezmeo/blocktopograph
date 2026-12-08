@@ -17,8 +17,8 @@ The only external dependencies are Android SDK and NDK.
 ## Building
 
 1. Clone the project with git. (Including the leveldb git-submodule, change it to a different fork if you want)
-2. Open it with Android Studio. (Easiest way, but building could also be done with just gradle)
-3. Build the project with gradle (if it was not already started automatically)
+2. Open it with Android Studio. (Easiest way, but building could also be done with just Gradle)
+3. Build the project with Gradle (if it was not already started automatically)
 4. Make the project (Build > Make project)
 5. Library should be ready now!
 

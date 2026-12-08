@@ -8,7 +8,7 @@ import android.graphics.Rect;
 
 import com.mithrilmania.blocktopograph.WorldData;
 import com.mithrilmania.blocktopograph.minecraft.block.Block;
-import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 import com.mithrilmania.blocktopograph.chunk.Chunk;
 import com.mithrilmania.blocktopograph.chunk.Version;
 import com.mithrilmania.blocktopograph.minecraft.Dimension;
@@ -41,7 +41,8 @@ public class NetherRenderer implements MapRenderer {
                 cavefloor = chunk.getHeightMapValue(x, z);//TODO test this
                 cavefloor = 127;
 
-                outerWhile: while (cavefloor > 0) {
+                outerWhile:
+                while (cavefloor > 0) {
                     caveceil = chunk.getCaveYUnderAt(x, z, cavefloor - 1);
 
 
@@ -58,7 +59,7 @@ public class NetherRenderer implements MapRenderer {
 
                     //check if it is supported, default to full brightness to not lose details.
                     if (chunk.supportsBlockLightValues()) {
-                        lightShading = (float) chunk.getBlockLightValue(x, y+64, z) / 15f + 1;
+                        lightShading = (float) chunk.getBlockLightValue(x, y + 64, z) / 15f + 1;
                     } else {
                         lightShading = 0.9f;
                     }
@@ -77,12 +78,12 @@ public class NetherRenderer implements MapRenderer {
 
                     for (y = caveceil; y >= cavefloor; y--) {
 //                    for (y = cavefloor;a >= .1f; y--) {
-                        if(y<0) break;
+                        if (y < 0) break;
                         Block block = chunk.getBlock(x, y, z, 0);
                         String blockType = block.getBlockType();
 //                        if(!blockType.equals("minecraft:air"))
 
-                        if (block.getLegacyBlock() == KnownBlockRepr.B_0_0_AIR)
+                        if (block.getLegacyBlock() == LegacyBlockRepr.B_0_0_AIR)
                             continue;//skip air blocks
 
                         //try the default meta value: 0
@@ -128,9 +129,9 @@ public class NetherRenderer implements MapRenderer {
                 int b = (int) (avgShading * sumBf / layers * 255f);
 
 
-                r = r < 0 ? 0 : r > 255 ? 255 : r;
-                g = g < 0 ? 0 : g > 255 ? 255 : g;
-                b = b < 0 ? 0 : b > 255 ? 255 : b;
+                r = r < 0 ? 0 : Math.min(r, 255);
+                g = g < 0 ? 0 : Math.min(g, 255);
+                b = b < 0 ? 0 : Math.min(b, 255);
 
 //                for (y = 0; y < chunk.getHeightLimit(); y++) {
 //

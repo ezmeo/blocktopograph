@@ -14,6 +14,7 @@ import com.mithrilmania.blocktopograph.nbt.tags.Tag;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -39,12 +40,12 @@ public class NBTChunkData extends ChunkData {
         WorldData worldData = chunk.getWorldData();
         if (dataType == ChunkTag.NEWENTITY) {
             ByteBuffer buf;
-            if(chunk.mDimension == Dimension.OVERWORLD) {
+            if (chunk.mDimension == Dimension.OVERWORLD) {
                 buf = ByteBuffer.allocate(12).order(ByteOrder.LITTLE_ENDIAN);
                 buf.put("digp".getBytes());
                 buf.putInt(chunk.mChunkX);
                 buf.putInt(chunk.mChunkZ);
-            }else{
+            } else {
                 buf = ByteBuffer.allocate(16).order(ByteOrder.LITTLE_ENDIAN);
                 buf.put("digp".getBytes());
                 buf.putInt(chunk.mChunkX);
@@ -52,19 +53,19 @@ public class NBTChunkData extends ChunkData {
                 buf.putInt(chunk.mDimension.id);
             }
             byte[] actorprofix = chunk.getWorldData().getDataWithKey(buf);
-            if(actorprofix == null) return;
+            if (actorprofix == null) return;
 
             actorKeys = parseDigpValue(actorprofix);
-            if (actorprofix != null){
+            if (actorprofix != null) {
                 ArrayList<Tag> tags = new ArrayList<>();
                 ArrayList<Tag> tag = null;
-                for(byte[] actorKey : actorKeys){
+                for (byte[] actorKey : actorKeys) {
                     byte[] actorData = worldData.getDataWithKey(ByteBuffer.wrap(actorKey));
-                    if(actorData != null){
+                    if (actorData != null) {
                         tag = DataConverter.read(actorData);
                     }
-                    
-                    if(tag != null){
+
+                    if (tag != null) {
                         tags.addAll(tag);
                     }
                 }
@@ -80,7 +81,7 @@ public class NBTChunkData extends ChunkData {
         List<byte[]> actorKeys = new ArrayList<>();
         ByteBuffer buf = ByteBuffer.wrap(value).order(ByteOrder.LITTLE_ENDIAN);
         ByteBuffer idBuf = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
-        while (buf.remaining() >= 8){
+        while (buf.remaining() >= 8) {
             long actorId = buf.getLong();
             idBuf.clear();
             idBuf.putLong(actorId);
@@ -89,7 +90,7 @@ public class NBTChunkData extends ChunkData {
         return actorKeys;
     }
 
-    public static byte[] makeActorKey(byte[] actorId){
+    public static byte[] makeActorKey(byte[] actorId) {
         ByteBuffer buf = ByteBuffer.allocate(19).order(ByteOrder.LITTLE_ENDIAN);
         buf.put("actorprefix".getBytes());
 //        System.out.println("actorId.length = " + actorId.length);
@@ -120,7 +121,7 @@ public class NBTChunkData extends ChunkData {
     public void write() throws WorldData.WorldDBException, IOException {
         if (this.tags == null) this.tags = new ArrayList<>();
 
-        if(dataType == ChunkTag.NEWENTITY){
+        if (dataType == ChunkTag.NEWENTITY) {
             if (actorKeys == null) {
                 return;
             }
@@ -135,14 +136,11 @@ public class NBTChunkData extends ChunkData {
             HashMap<ByteArrayKey, Integer> storageKeyProcessed = new HashMap<>();
 
             for (Tag tag : this.tags) {
-                if (tag instanceof CompoundTag) {
-                    CompoundTag compound = (CompoundTag) tag;
+                if (tag instanceof CompoundTag compound) {
                     Tag internalComponents = compound.getChildTagByKey("internalComponents");
-                    if (internalComponents instanceof CompoundTag) {
-                        CompoundTag internalComp = (CompoundTag) internalComponents;
+                    if (internalComponents instanceof CompoundTag internalComp) {
                         Tag entityStorageKeyComp = internalComp.getChildTagByKey("EntityStorageKeyComponent");
-                        if (entityStorageKeyComp instanceof CompoundTag) {
-                            CompoundTag storageKeyComp = (CompoundTag) entityStorageKeyComp;
+                        if (entityStorageKeyComp instanceof CompoundTag storageKeyComp) {
                             Tag storageKeyTag = storageKeyComp.getChildTagByKey("StorageKey");
                             if (storageKeyTag != null) {
                                 byte[] storageKey = getStorageKeyBytes(storageKeyTag);
@@ -202,8 +200,7 @@ public class NBTChunkData extends ChunkData {
 
                 if (storageKey.length != 8) {
                     needNewKey = true;
-                }
-                else if (count > 1 && processed > 0) {
+                } else if (count > 1 && processed > 0) {
                     needNewKey = true;
                 }
                 storageKeyProcessed.put(currentKey, processed + 1);
@@ -253,10 +250,7 @@ public class NBTChunkData extends ChunkData {
                             existingData = worldData.db.get(newActorKey);
                             entityCount++;
 
-                            if (existingData == null) {
-                                break;
-                            }
-                        } while (true);
+                        } while (existingData != null);
 
                         updateTagStorageKey((CompoundTag) tag, newStorageKey);
                         updateTagUniqueId((CompoundTag) tag, uniqueId);
@@ -284,7 +278,7 @@ public class NBTChunkData extends ChunkData {
             byte[] digpValue = buildDigpValue(this.actorKeys);
 
             ByteBuffer digpBuf;
-            if(chunk.mDimension == Dimension.OVERWORLD) {
+            if (chunk.mDimension == Dimension.OVERWORLD) {
                 digpBuf = ByteBuffer.allocate(12).order(ByteOrder.LITTLE_ENDIAN);
                 digpBuf.put("digp".getBytes());
                 digpBuf.putInt(chunk.mChunkX);
@@ -330,12 +324,11 @@ public class NBTChunkData extends ChunkData {
     }
 
     private byte[] getStorageKeyBytes(Tag storageKeyTag) {
-        if (storageKeyTag instanceof StringTag) {
-            StringTag stringTag = (StringTag) storageKeyTag;
+        if (storageKeyTag instanceof StringTag stringTag) {
             String value = stringTag.getValue();
             if (value != null) {
                 try {
-                    return value.getBytes("ISO-8859-1");
+                    return value.getBytes(StandardCharsets.ISO_8859_1);
                 } catch (Exception e) {
                     return value.getBytes();
                 }
@@ -353,13 +346,11 @@ public class NBTChunkData extends ChunkData {
 
     private void updateTagStorageKey(CompoundTag compound, byte[] newStorageKey) {
         Tag internalComponents = compound.getChildTagByKey("internalComponents");
-        if (internalComponents instanceof CompoundTag) {
-            CompoundTag internalComp = (CompoundTag) internalComponents;
+        if (internalComponents instanceof CompoundTag internalComp) {
             Tag entityStorageKeyComp = internalComp.getChildTagByKey("EntityStorageKeyComponent");
-            if (entityStorageKeyComp instanceof CompoundTag) {
-                CompoundTag storageKeyComp = (CompoundTag) entityStorageKeyComp;
+            if (entityStorageKeyComp instanceof CompoundTag storageKeyComp) {
                 try {
-                    String storageKeyStr = new String(newStorageKey, "ISO-8859-1");
+                    String storageKeyStr = new String(newStorageKey, StandardCharsets.ISO_8859_1);
                     ArrayList<Tag> tags = storageKeyComp.getValue();
                     if (tags != null) {
                         for (int i = 0; i < tags.size(); i++) {

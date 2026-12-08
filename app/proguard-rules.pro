@@ -20,3 +20,5 @@
 -keep public class com.litl.leveldb.** {
   public private protected *;
 }
+
+-dontwarn org.jetbrains.annotations.*

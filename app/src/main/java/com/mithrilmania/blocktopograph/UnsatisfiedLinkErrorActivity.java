@@ -1,6 +1,7 @@
 package com.mithrilmania.blocktopograph;
 
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,5 +11,9 @@ public class UnsatisfiedLinkErrorActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_unsatisfied_link_error);
+    }
+
+    public void onClickClose(View view){
+        this.finish();
     }
 }

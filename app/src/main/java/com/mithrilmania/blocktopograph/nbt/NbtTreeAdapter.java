@@ -276,196 +276,230 @@ public class NbtTreeAdapter extends RecyclerView.Adapter<NbtTreeAdapter.ViewHold
                 };
 
                 checkBox.setOnCheckedChangeListener(currentCheckedListener);
-            }
-            else if (layoutId == R.layout.tag_byte_layout) {
-                    EditText editText = itemView.findViewById(R.id.byteField);
-                    final ByteTag byteTag = (ByteTag) tag;
+            } else if (layoutId == R.layout.tag_byte_layout) {
+                EditText editText = itemView.findViewById(R.id.byteField);
+                final ByteTag byteTag = (ByteTag) tag;
 
-                    if (currentTextWatcher != null) {
-                        editText.removeTextChangedListener(currentTextWatcher);
-                    }
-
-                    editText.setText("" + (((int) byteTag.getValue()) & 0xFF));
-
-                    currentTextWatcher = new TextWatcher() {
-                        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                int value = Integer.parseInt(sValue);
-                                if (value < 0 || value > 0xff)
-                                    throw new NumberFormatException("No unsigned byte.");
-                                byteTag.setValue((byte) value);
-                                markModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    };
-                    editText.addTextChangedListener(currentTextWatcher);
+                if (currentTextWatcher != null) {
+                    editText.removeTextChangedListener(currentTextWatcher);
                 }
-            else if (layoutId == R.layout.tag_short_layout) {
-                    EditText editText = itemView.findViewById(R.id.shortField);
-                    final ShortTag shortTag = (ShortTag) tag;
 
-                    if (currentTextWatcher != null) {
-                        editText.removeTextChangedListener(currentTextWatcher);
+                editText.setText("" + (((int) byteTag.getValue()) & 0xFF));
+
+                currentTextWatcher = new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
                     }
 
-                    editText.setText(shortTag.getValue().toString());
-
-                    currentTextWatcher = new TextWatcher() {
-                        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                shortTag.setValue(Short.valueOf(sValue));
-                                markModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    };
-                    editText.addTextChangedListener(currentTextWatcher);
-                }
-            else if (layoutId == R.layout.tag_int_layout) {
-                    EditText editText = itemView.findViewById(R.id.intField);
-                    final IntTag intTag = (IntTag) tag;
-
-                    if (currentTextWatcher != null) {
-                        editText.removeTextChangedListener(currentTextWatcher);
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
                     }
 
-                    editText.setText(intTag.getValue().toString());
-
-                    currentTextWatcher = new TextWatcher() {
-                        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                intTag.setValue(Integer.valueOf(sValue));
-                                markModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    };
-                    editText.addTextChangedListener(currentTextWatcher);
-                }
-            else if (layoutId == R.layout.tag_long_layout) {
-                    EditText editText = itemView.findViewById(R.id.longField);
-                    final LongTag longTag = (LongTag) tag;
-
-                    if (currentTextWatcher != null) {
-                        editText.removeTextChangedListener(currentTextWatcher);
-                    }
-
-                    editText.setText(longTag.getValue().toString());
-
-                    currentTextWatcher = new TextWatcher() {
-                        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                longTag.setValue(Long.valueOf(sValue));
-                                markModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    };
-                    editText.addTextChangedListener(currentTextWatcher);
-                }
-            else if (layoutId == R.layout.tag_float_layout) {
-                    EditText editText = itemView.findViewById(R.id.floatField);
-                    final FloatTag floatTag = (FloatTag) tag;
-
-                    if (currentTextWatcher != null) {
-                        editText.removeTextChangedListener(currentTextWatcher);
-                    }
-
-                    editText.setText(floatTag.getValue().toString());
-
-                    currentTextWatcher = new TextWatcher() {
-                        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                floatTag.setValue(Float.valueOf(sValue));
-                                markModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    };
-                    editText.addTextChangedListener(currentTextWatcher);
-                }
-            else if (layoutId == R.layout.tag_double_layout) {
-                    EditText editText = itemView.findViewById(R.id.doubleField);
-                    final DoubleTag doubleTag = (DoubleTag) tag;
-
-                    if (currentTextWatcher != null) {
-                        editText.removeTextChangedListener(currentTextWatcher);
-                    }
-
-                    editText.setText(doubleTag.getValue().toString());
-
-                    currentTextWatcher = new TextWatcher() {
-                        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-                        @Override
-                        public void afterTextChanged(Editable s) {
-                            String sValue = s.toString();
-                            try {
-                                doubleTag.setValue(Double.valueOf(sValue));
-                                markModified();
-                            } catch (NumberFormatException e) {
-                                editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
-                            }
-                        }
-                    };
-                    editText.addTextChangedListener(currentTextWatcher);
-                }
-            else if (layoutId == R.layout.tag_string_layout) {
-                    EditText editText = itemView.findViewById(R.id.stringField);
-                    final StringTag stringTag = (StringTag) tag;
-
-                    if (currentTextWatcher != null) {
-                        editText.removeTextChangedListener(currentTextWatcher);
-                    }
-
-                    editText.setText(stringTag.getValue());
-
-                    currentTextWatcher = new TextWatcher() {
-                        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-                        @Override
-                        public void afterTextChanged(Editable s) {
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            int value = Integer.parseInt(sValue);
+                            if (value < 0 || value > 0xff)
+                                throw new NumberFormatException("No unsigned byte.");
+                            byteTag.setValue((byte) value);
                             markModified();
-                            stringTag.setValue(s.toString());
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
                         }
-                    };
-                    editText.addTextChangedListener(currentTextWatcher);
-                }
-            else if (layoutId == R.layout.tag_compound_layout || layoutId == R.layout.tag_list_layout) {
-                    List<Tag> children = currentNode.getChildren();
-                    TextView tagName = itemView.findViewById(R.id.tag_name);
-                    if (tagName != null) {
-                        String name = currentNode.self.getName();
-                        tagName.setText(name + " (" + children.size() + " items)");
                     }
+                };
+                editText.addTextChangedListener(currentTextWatcher);
+            } else if (layoutId == R.layout.tag_short_layout) {
+                EditText editText = itemView.findViewById(R.id.shortField);
+                final ShortTag shortTag = (ShortTag) tag;
+
+                if (currentTextWatcher != null) {
+                    editText.removeTextChangedListener(currentTextWatcher);
+                }
+
+                editText.setText(shortTag.getValue().toString());
+
+                currentTextWatcher = new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            shortTag.setValue(Short.valueOf(sValue));
+                            markModified();
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
+                        }
+                    }
+                };
+                editText.addTextChangedListener(currentTextWatcher);
+            } else if (layoutId == R.layout.tag_int_layout) {
+                EditText editText = itemView.findViewById(R.id.intField);
+                final IntTag intTag = (IntTag) tag;
+
+                if (currentTextWatcher != null) {
+                    editText.removeTextChangedListener(currentTextWatcher);
+                }
+
+                editText.setText(intTag.getValue().toString());
+
+                currentTextWatcher = new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            intTag.setValue(Integer.valueOf(sValue));
+                            markModified();
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
+                        }
+                    }
+                };
+                editText.addTextChangedListener(currentTextWatcher);
+            } else if (layoutId == R.layout.tag_long_layout) {
+                EditText editText = itemView.findViewById(R.id.longField);
+                final LongTag longTag = (LongTag) tag;
+
+                if (currentTextWatcher != null) {
+                    editText.removeTextChangedListener(currentTextWatcher);
+                }
+
+                editText.setText(longTag.getValue().toString());
+
+                currentTextWatcher = new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            longTag.setValue(Long.valueOf(sValue));
+                            markModified();
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
+                        }
+                    }
+                };
+                editText.addTextChangedListener(currentTextWatcher);
+            } else if (layoutId == R.layout.tag_float_layout) {
+                EditText editText = itemView.findViewById(R.id.floatField);
+                final FloatTag floatTag = (FloatTag) tag;
+
+                if (currentTextWatcher != null) {
+                    editText.removeTextChangedListener(currentTextWatcher);
+                }
+
+                editText.setText(floatTag.getValue().toString());
+
+                currentTextWatcher = new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            floatTag.setValue(Float.valueOf(sValue));
+                            markModified();
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
+                        }
+                    }
+                };
+                editText.addTextChangedListener(currentTextWatcher);
+            } else if (layoutId == R.layout.tag_double_layout) {
+                EditText editText = itemView.findViewById(R.id.doubleField);
+                final DoubleTag doubleTag = (DoubleTag) tag;
+
+                if (currentTextWatcher != null) {
+                    editText.removeTextChangedListener(currentTextWatcher);
+                }
+
+                editText.setText(doubleTag.getValue().toString());
+
+                currentTextWatcher = new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String sValue = s.toString();
+                        try {
+                            doubleTag.setValue(Double.valueOf(sValue));
+                            markModified();
+                        } catch (NumberFormatException e) {
+                            editText.setError(String.format(activity.getString(R.string.x_is_invalid), sValue));
+                        }
+                    }
+                };
+                editText.addTextChangedListener(currentTextWatcher);
+            } else if (layoutId == R.layout.tag_string_layout) {
+                EditText editText = itemView.findViewById(R.id.stringField);
+                final StringTag stringTag = (StringTag) tag;
+
+                if (currentTextWatcher != null) {
+                    editText.removeTextChangedListener(currentTextWatcher);
+                }
+
+                editText.setText(stringTag.getValue());
+
+                currentTextWatcher = new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        markModified();
+                        stringTag.setValue(s.toString());
+                    }
+                };
+                editText.addTextChangedListener(currentTextWatcher);
+            } else if (layoutId == R.layout.tag_compound_layout || layoutId == R.layout.tag_list_layout) {
+                List<Tag> children = currentNode.getChildren();
+                TextView tagName = itemView.findViewById(R.id.tag_name);
+                if (tagName != null) {
+                    String name = currentNode.self.getName();
+                    tagName.setText(name + " (" + children.size() + " items)");
                 }
             }
+        }
 
 
         private void markModified() {
@@ -591,7 +625,7 @@ public class NbtTreeAdapter extends RecyclerView.Adapter<NbtTreeAdapter.ViewHold
                         NBTConstants.NBTType existingType = existing.get(0).getType();
                         if (existingType != newTag.getType()) {
                             Toast.makeText(activity,
-                                    activity.getString(R.string.nbt_editor_cannot_different_tag_in_liat,existingType.displayName),
+                                    activity.getString(R.string.nbt_editor_cannot_different_tag_in_liat, existingType.displayName),
                                     Toast.LENGTH_LONG).show();
                             return;
                         }
@@ -649,7 +683,7 @@ public class NbtTreeAdapter extends RecyclerView.Adapter<NbtTreeAdapter.ViewHold
                     NBTConstants.NBTType existingType = existing.get(0).getType();
                     if (existingType != copy.getType()) {
                         Toast.makeText(activity,
-                                activity.getString(R.string.nbt_editor_cannot_different_tag_in_liat,existingType.displayName),
+                                activity.getString(R.string.nbt_editor_cannot_different_tag_in_liat, existingType.displayName),
                                 Toast.LENGTH_LONG).show();
                         return;
                     }
@@ -723,7 +757,7 @@ public class NbtTreeAdapter extends RecyclerView.Adapter<NbtTreeAdapter.ViewHold
             String newName = editText.getText() != null ? editText.getText().toString() : "";
             if (newName.isEmpty()) newName = null;
 
-            if ( node.parent != virtualRoot.self
+            if (node.parent != virtualRoot.self
                     && node.parent instanceof CompoundTag
                     && checkKeyCollision(newName, ((CompoundTag) node.parent).getValue())) {
                 Toast.makeText(activity, R.string.error_parent_already_contains_child_with_same_key, Toast.LENGTH_LONG).show();
@@ -763,14 +797,11 @@ public class NbtTreeAdapter extends RecyclerView.Adapter<NbtTreeAdapter.ViewHold
 
     @Nullable
     private List<Tag> getTagChildren(Tag parent) {
-        switch (parent.getType()) {
-            case LIST:
-                return ((ListTag) parent).getValue();
-            case COMPOUND:
-                return ((CompoundTag) parent).getValue();
-            default:
-                return null;
-        }
+        return switch (parent.getType()) {
+            case LIST -> ((ListTag) parent).getValue();
+            case COMPOUND -> ((CompoundTag) parent).getValue();
+            default -> null;
+        };
     }
 
     boolean checkKeyCollision(String key, List<Tag> content) {
@@ -798,7 +829,10 @@ public class NbtTreeAdapter extends RecyclerView.Adapter<NbtTreeAdapter.ViewHold
         ADD_SUBTAG(R.string.edit_add_sub_tag);
 
         public final int stringId;
-        NBTEditOption(int stringId) { this.stringId = stringId; }
+
+        NBTEditOption(int stringId) {
+            this.stringId = stringId;
+        }
     }
 
     public String[] getNBTEditOptions() {
@@ -816,7 +850,10 @@ public class NbtTreeAdapter extends RecyclerView.Adapter<NbtTreeAdapter.ViewHold
         REMOVE_ALL_TAGS(R.string.edit_root_remove_all);
 
         public final int stringId;
-        RootNBTEditOption(int stringId) { this.stringId = stringId; }
+
+        RootNBTEditOption(int stringId) {
+            this.stringId = stringId;
+        }
     }
 
     public String[] getRootNBTEditOptions() {

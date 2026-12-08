@@ -1,6 +1,6 @@
 # Changelog
 
-## By @rukiroki
+## Maintained by [@rukiroki](https://github.com/rukiroki)
 
 ### v2.0.3 NBT Editor: Major UI Performance Boost
 
@@ -116,7 +116,7 @@ Changes
 - 新版本游戏存档路径 – 新增对最新版本游戏存档目录的支持，在部分设备上可直接读取和编辑，无需手动复制到旧版本游戏存储目录。
 - 高级选择 NBT 查询选项 – 在高级选择面板中扩展了更多 NBT 查询选项。
 
-🔧追加修复
+🔧 追加修复
 
 - **修复了一些关于y<0的bug。
 
@@ -156,7 +156,7 @@ Changes
 
 Note: This release is fully compatible with game version 1.26.30 and earlier.
 
-## By @oO0oO0oO0o0o00 and @MithrilMania
+## Maintained by [@oO0oO0oO0o0o00](https://github.com/oO0oO0oO0o0o00), [@flagmaggot](https://github.com/flagmaggot) and [@MithrilMania](https://github.com/MithrilMania)
 
 ### v1.9.4 Nether Biome Support | Traditional Chinese Support
 
@@ -196,9 +196,9 @@ Supported and only poorly supported.
 
 ### v1.8.8 Support for unsupported blocks
 
-Unsupportted blocks will now remain as-is after editing.
+Unsupported blocks will now remain as-is after editing.
 
-### v1.8.7 Chage Biome | Export Picture
+### v1.8.7 Change Biome | Export Picture
 
 Features added:
 
@@ -216,7 +216,7 @@ Other updates:
 
 ### v1.8.6 Selection, find and replace
 
-We've planned to make Blocktopograph not only a map viewer but also a visual editor, with similiar functionalities of PC's MCEdit. This update was a first step.
+We've planned to make Blocktopograph not only a map viewer but also a visual editor, with similar functionalities of PC's MCEdit. This update was a first step.
 
 Well, we may give up at any time haha so don't expect much :)
 
@@ -235,9 +235,9 @@ Entity display bug fix
 
 As title.
 
-### v1.8 Hardware acceleration and code clean-up
+### v1.8 Hardware acceleration and code cleanup
 
-- Hardware acceleration enabled by simply replacing `Bitmap.setPixel` within 2x loops to `Canvas.drawRect`, how could they draw pixels mannually like that... Now it's 20 times faster.
+- Hardware acceleration enabled by simply replacing `Bitmap.setPixel` within 2x loops to `Canvas.drawRect`, how could they draw pixels manually like that... Now it's 20 times faster.
 - Tried to solve (some of) memory leak problem by using lots of `WeakReference` and making `AsyncTask`s static. Still pretty much leaks that we've no idea about.
 - Support for MCPE 1.2.13+ chunk format rewritten in Java, to overcome the fucking JNI latency and better fit into the existing design pattern.
 - All features works for new level format now.
@@ -251,13 +251,13 @@ As title.
 
 （仅在原作者更新前临时使用，权利仍归原作者。崩溃频繁，功能有限。emmm至少不会搞♂坏地图）
 
-Original version（原版）: [https://github.com/MithrilMania/blocktopograph](https://github.com/MithrilMania/blocktopograph)
+Original version（原版）: https://github.com/MithrilMania/blocktopograph
 
-## By ProtoLambda
+## Maintained by Proto Lambda
 
 ### v1.7
 
-Update 1.7, experimental support for mcpe 1.1.0 (beta)
+Update 1.7, experimental support for MCPE 1.1.0 (beta)
 
 ### v1.6.1
 
@@ -279,7 +279,7 @@ New features:
 - Nether support!
 - Markers show up in only one dimension (Overworld, Nether, etc.) at a time.
 - Teleport your player to the nether! And back! Just long-press on the map to open a menu, then tap teleport.
-- You can switch between the dimensions - and maptypes - by tapping on an option in the drawer menu (swipe inwards from left edge of the screen).
+- You can switch between the dimensions - and map types - by tapping on an option in the drawer menu (swipe inwards from left edge of the screen).
 
 ### v1.4.0
 
@@ -287,7 +287,7 @@ Beta release, missing some features (see roadmap).
 
 New features:
 
-- Slime chunks maptype! Reverse engineered the MCPE slimechunk algorithm with @jocopa3.
+- Slime chunks map type! Reverse engineered the MCPE slime chunk algorithm with @jocopa3.
 - The algorithm itself can be found on: this gist on GitHub (click).
 - Bugfixes.
 
@@ -298,7 +298,7 @@ Beta release, missing some features (see roadmap).
 New features:
 
 - Immersive mode, good for making screenshots. Advertisement is moved to world list screen.
-- Improved cave maptype: dungeons and mineshafts show on the map.
+- Improved cave map type: dungeons and mineshafts show on the map.
 - Improved heightmap: smooth-step function between blue and red, height contrast with green.
 - Experimental support for custom markers, saved in "markers.txt" in the world folder.
 - Less memory usage, map uses RGB_565 instead of ARGB_8888.
@@ -334,7 +334,7 @@ Beta release, missing some features (see roadmap).
 Included features:
 
 - NBT Editor: copy (overwrite, subtag), delete, create (subtag, sub-root), rename, change-value.
-- Worldmap:
+- World map:
    - Coordinate grid
    - map-types:
       - Overworld

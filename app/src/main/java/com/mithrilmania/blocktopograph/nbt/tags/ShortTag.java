@@ -2,8 +2,11 @@ package com.mithrilmania.blocktopograph.nbt.tags;
 
 import com.mithrilmania.blocktopograph.nbt.convert.NBTConstants;
 
+import java.io.Serial;
+
 public class ShortTag extends Tag<Short> {
 
+    @Serial
     private static final long serialVersionUID = 8478629669505321780L;
 
     public ShortTag(String name, short value) {

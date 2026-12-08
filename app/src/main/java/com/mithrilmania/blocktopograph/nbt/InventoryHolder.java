@@ -31,8 +31,7 @@ public final class InventoryHolder {
     @Nullable
     public Item getItemOfSlot(short slot) {
         for (Tag tag : mContent.getValue()) {
-            if (!(tag instanceof CompoundTag)) continue;
-            CompoundTag itemTag = (CompoundTag) tag;
+            if (!(tag instanceof CompoundTag itemTag)) continue;
             Tag sub = itemTag.getChildTagByKey(Keys.INV_SLOT);
 //            if(sub instanceof ShortTag) {
 //                Short sh = ((ShortTag) sub).getValue();
@@ -65,15 +64,13 @@ public final class InventoryHolder {
         @Nullable
         public String getName() {
             Tag tag = mContent.getChildTagByKey(Keys.INV_NAME);
-            if (!(tag instanceof StringTag)) return null;
-            StringTag curr = (StringTag) tag;
+            if (!(tag instanceof StringTag curr)) return null;
             return curr.getValue();
         }
 
         public boolean setName(String name) {
             Tag tag = mContent.getChildTagByKey(Keys.INV_NAME);
-            if (!(tag instanceof StringTag)) return false;
-            StringTag curr = (StringTag) tag;
+            if (!(tag instanceof StringTag curr)) return false;
             curr.setValue(name);
             return true;
         }
@@ -81,15 +78,13 @@ public final class InventoryHolder {
         @Nullable
         public Short getId() {
             Tag tag = mContent.getChildTagByKey(Keys.INV_ID);
-            if (!(tag instanceof ShortTag)) return null;
-            ShortTag curr = (ShortTag) tag;
+            if (!(tag instanceof ShortTag curr)) return null;
             return curr.getValue();
         }
 
         public boolean setId(short id) {
             Tag tag = mContent.getChildTagByKey(Keys.INV_ID);
-            if (!(tag instanceof ShortTag)) return false;
-            ShortTag curr = (ShortTag) tag;
+            if (!(tag instanceof ShortTag curr)) return false;
             curr.setValue(id);
             return true;
         }
@@ -97,15 +92,13 @@ public final class InventoryHolder {
         @Nullable
         public Byte getCount() {
             Tag tag = mContent.getChildTagByKey(Keys.INV_COUNT);
-            if (!(tag instanceof ByteTag)) return null;
-            ByteTag curr = (ByteTag) tag;
+            if (!(tag instanceof ByteTag curr)) return null;
             return curr.getValue();
         }
 
         public boolean setCount(byte count) {
             Tag tag = mContent.getChildTagByKey(Keys.INV_COUNT);
-            if (!(tag instanceof ByteTag)) return false;
-            ByteTag curr = (ByteTag) tag;
+            if (!(tag instanceof ByteTag curr)) return false;
             curr.setValue(count);
             return true;
         }
@@ -113,15 +106,13 @@ public final class InventoryHolder {
         @Nullable
         public Short getDamage() {
             Tag tag = mContent.getChildTagByKey(Keys.INV_DAMAGE);
-            if (!(tag instanceof ShortTag)) return null;
-            ShortTag curr = (ShortTag) tag;
+            if (!(tag instanceof ShortTag curr)) return null;
             return curr.getValue();
         }
 
         public boolean setDamage(short damage) {
             Tag tag = mContent.getChildTagByKey(Keys.INV_DAMAGE);
-            if (!(tag instanceof ShortTag)) return false;
-            ShortTag curr = (ShortTag) tag;
+            if (!(tag instanceof ShortTag curr)) return false;
             curr.setValue(damage);
             return true;
         }
@@ -150,8 +141,7 @@ public final class InventoryHolder {
                 mContent.getValue().add(itemTag.getContent());
                 return itemTag;
             }
-            if (!(tag instanceof CompoundTag)) return null;
-            CompoundTag curr = (CompoundTag) tag;
+            if (!(tag instanceof CompoundTag curr)) return null;
             return new ItemTag(curr);
         }
 

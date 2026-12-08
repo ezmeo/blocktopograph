@@ -38,15 +38,15 @@ public class Log {
     }
 
     public static void enableFirebaseAnalytics(@NonNull Context context) {
-    //    getFirebaseAnalytics(context).setAnalyticsCollectionEnabled(true);
-    //    mIsFirebaseAnalyticsEnabled = true;
+        //    getFirebaseAnalytics(context).setAnalyticsCollectionEnabled(true);
+        //    mIsFirebaseAnalyticsEnabled = true;
     }
 
     public static void enableCrashlytics(@NonNull Context context) {
-    //    if (!BuildConfig.DEBUG) {
-    //        mCrashlytics = FirebaseCrashlytics.getInstance();
-    //        mIsCrashlyticsEnabled = true;
-    //    }
+        //    if (!BuildConfig.DEBUG) {
+        //        mCrashlytics = FirebaseCrashlytics.getInstance();
+        //        mIsCrashlyticsEnabled = true;
+        //    }
     }
 
     public static void d(@NonNull Object caller, @NonNull String msg) {
@@ -78,22 +78,22 @@ public class Log {
     //    if (mFirebaseAnalytics == null) {
     //        mFirebaseAnalytics = FirebaseAnalytics.getInstance(context);
 
-            //don't measure the test devices in analytics ...Meow but why?
-            //How would a single test device influences data from all over the world...
-            //mFirebaseAnalytics.setAnalyticsCollectionEnabled(true);
+    //    don't measure the test devices in analytics ...Meow but why?
+    //    How would a single test device influences data from all over the world...
+    //    mFirebaseAnalytics.setAnalyticsCollectionEnabled(true);
     //    }
     //    return mFirebaseAnalytics;
     //}
 
     public static void logFirebaseEvent(@NonNull Context context, @NonNull CustomFirebaseEvent firebaseEvent) {
-    //    if (mIsFirebaseAnalyticsEnabled)
-    //        getFirebaseAnalytics(context).logEvent(firebaseEvent.eventID, new Bundle());
+        //    if (mIsFirebaseAnalyticsEnabled)
+        //        getFirebaseAnalytics(context).logEvent(firebaseEvent.eventID, new Bundle());
         // TODO fill in the blanks
     }
 
     public static void logFirebaseEvent(@NonNull Context context, @NonNull CustomFirebaseEvent firebaseEvent, @NonNull Bundle eventContent) {
-    //    if (mIsFirebaseAnalyticsEnabled)
-    //        getFirebaseAnalytics(context).logEvent(firebaseEvent.eventID, eventContent);
+        //    if (mIsFirebaseAnalyticsEnabled)
+        //        getFirebaseAnalytics(context).logEvent(firebaseEvent.eventID, eventContent);
         // TODO fill in the blanks
     }
 

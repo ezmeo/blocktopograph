@@ -1,4 +1,5 @@
 <div align="center">
+
 # Blocktopograph
 
 <p>
@@ -9,7 +10,7 @@
 </div>
 
 By *Proto Lambda* (Link removed, as he asked to), [@MithrilMania](https://github.com/MithrilMania),
-[@flagmaggot](https://github.com/flagmaggot) [@oO0oO0oO0o0o00](https://github.com/oO0oO0oO0o0o00) [@rukiroki](https://github.com/rukiroki) and many other community contributors, including translation.  
+[@flagmaggot](https://github.com/flagmaggot), [@oO0oO0oO0o0o00](https://github.com/oO0oO0oO0o0o00), [@rukiroki](https://github.com/rukiroki) and many other community contributors, including translation.  
 
 ## Introduction
 
@@ -65,16 +66,15 @@ This application is a Minecraft Bedrock Edition save‑editor for Android.
 - [x] Screen (map) capture feature.
 
 - [ ] Easier mob-spawning.
-- [ ] Faster NBT editor
-- [ ] Easy cheats (give, kill, change game-mode)
-- [ ] Redstone support; maptype "redstone circuits", circuits importer
-- [ ] Minecart-track maptype, easy mapping of transportation
-- [ ] Realtime screen-overlay, if Minecraft releases the lock on the save folder when it does nothing.
-- [ ] World import (from .zip, dropbox maybe?)
-- [ ] World export (to .zip, dropbox maybe, other backup/share services?)
+- [ ] Easy cheats (give, kill, change game mode)
+- [ ] Redstone support; map type "redstone circuits", circuits importer
+- [ ] Minecart-track map type, easy mapping of transportation
+- [ ] Realtime screen-overlay, which does nothing if Minecraft releases the lock on the save folder.
+- [ ] World import (from local .zip, .mcworld, online backup/share services maybe?)
+- [ ] World export (to local .zip, .mcworld, online backup/share services maybe?)
 - [ ] Terrain editing (Some basic copy/paste would be nice)
-- [ ] Flat terrain configurator (terrain layer settings)
-- [ ] Structure importer (import MCPC(java version) structures, when MCPE is more up-to-date with MCPC(java version))
+- [ ] Structure importer (import Java Edition .nbt, .schematic, .litematic structures or Bedrock .mcstructure)
+- [ ] Structure exporter (export structures that are "saved to disk")
 
 Suggestions are welcome!
 
@@ -139,7 +139,7 @@ LICENSE-head:
 
 ## Support
 
-For support, please open a [GitHub issue](https://github.com/ezmeo/blocktopograph/issues/new). We welcome bug reports, feature requests, and questions about using blocktopograph.
+For support, please open a [GitHub issue](https://github.com/ezmeo/blocktopograph/issues/new). We welcome bug reports, feature requests, and questions about using Blocktopograph.
 
 ## Contributing
 

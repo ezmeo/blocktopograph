@@ -32,19 +32,12 @@ public class WorldListUtil {
         String gameMode;
         try {
             int gameType = (int) world.getLevel().getChildTagByKey("GameType").getValue();
-            switch (gameType) {
-                case 0:
-                    gameMode = context.getString(R.string.gamemode_survival);
-                    break;
-                case 1:
-                    gameMode = context.getString(R.string.gamemode_creative);
-                    break;
-                case 2:
-                    gameMode = context.getString(R.string.gamemode_adventure);
-                    break;
-                default:
-                    gameMode = "?";
-            }
+            gameMode = switch (gameType) {
+                case 0 -> context.getString(R.string.gamemode_survival);
+                case 1 -> context.getString(R.string.gamemode_creative);
+                case 2 -> context.getString(R.string.gamemode_adventure);
+                default -> "?";
+            };
         } catch (Exception e) {
             Log.d(WorldListUtil.class, e);
             gameMode = "??";

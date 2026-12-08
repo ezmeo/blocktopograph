@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" tools:ignore="TypographyEllipsis">
-    <string name="brand_sub">由Proto Lambda制作</string>
+    <string name="brand_sub">一款由社区开发的应用程序</string>
     <string name="title_worlditem_list">请选择一个世界</string>
     <string name="title_worlditem_detail">世界</string>
     <string name="title_activity_world">世界</string>
@@ -20,20 +20,20 @@
         最后在地图上检查一下你有没有成功创建它！</string>
     <string name="app_help">本应用的帮助文档：还未准备好。\n你可以去Github查看<a href="https://github.com/ezmeo/blocktopograph">README</a>。</string>
     <string name="world_seed_prefix">世界种子：</string>
-    <string name="app_about">"\n        本应用由<b>Proto Lambda</b>（应其要求，已移除链接）原创，<a href="https://github.com/MithrilMania">@MithrilMania</a>、<a href="https://github.com/flagmaggot">@flagmaggot</a>、<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>、<a href="https://github.com/MiemieMethod">@MiemieMethod</a>、<a href="https://github.com/LordJunior">@Manuel</a>、<a href="https://github.com/rukiroki">@rukiroki</a>和其他人参与更新和维护。感谢群友们提供的帮助和反馈。\n\n\n        可以在Github的项目<a href="https://github.com/ezmeo/blocktopograph/releases">release页面</a>下载。\n\n\n        有账号的可以点一下Star~\n\n        <i>欢迎在Github查看源代码，并参与更新维护（包括增强翻译）：</i>\n\n        <a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>\n        \n使用前请备份你的重要存档，以免发生意外。一点小问题都可能导致Minecraft无法加载整个存档→_→\n        \n本应用支持MCPE 0.14至26.70（当前）的存档格式，更旧或者更新的版本【可能】不完全兼容。\n        \n        <i>免责声明</i>\n\n        <b>此应用程序与Minecraft、Mojang AB和Microsoft无关。</b>\n\n        这不是一个官方的而是一个社区制作的APP。\n\n        Minecraft是Mojang的一个商标。\n\n        请注意：\n\n            • 【这不是一个官方的MINECRAFT产品。并未经MOJANG批准并且与其无关。】\n\n            • 【该APP“按原样”提供，不提供任何形式的保证。】\n\n        \n<i>使用的库</i>\n\n        • <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n\n        • <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">\n                    Tileview，mithrilmania的版本库分支</a> \n\n        • <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \n\n            和 <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">\n                    android-leveldb，mithrilmania的版本库分支</a> \n\n        \n\n    "</string>
+    <string name="app_about">"\n本应用由<b>Proto Lambda</b>（应其要求，已移除链接）原创，<a href="https://github.com/MithrilMania">@MithrilMania</a>、<a href="https://github.com/flagmaggot">@flagmaggot</a>、<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>、<a href="https://github.com/MiemieMethod">@MiemieMethod</a>、<a href="https://github.com/LordJunior">@Manuel</a>、<a href="https://github.com/rukiroki">@rukiroki</a>和其他人参与更新和维护。感谢群友们提供的帮助和反馈。\n\n\n可以在Github的项目<a href="https://github.com/ezmeo/blocktopograph/releases">release页面</a>下载。\n\n\n有账号的可以点一下Star~\n\n<i>欢迎在Github查看源代码，并参与更新维护（包括增强翻译）：</i>\n\n<a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>\n\n使用前请备份你的重要存档，以免发生意外。一点小问题都可能导致Minecraft无法加载整个存档→_→\n\n本应用支持MCPE 0.14.x ~ 26.7x的存档格式，更旧或者更新的版本【可能】不完全兼容。\n\n<i>免责声明</i>\n\n<b>此应用程序与Minecraft、Mojang AB和Microsoft无关。</b>\n\n这不是一个官方的而是一个社区制作的APP。\n\nMinecraft是Mojang的一个商标。\n\n请注意：\n\n• 【这不是一个官方的MINECRAFT产品。并未经MOJANG批准并且与其无关。】\n\n• 【该APP“按原样”提供，不提供任何形式的保证。】\n\n\n<i>使用的库</i>\n\n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n\n• <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">Tileview，mithrilmania的版本库分支</a> \n\n• <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \n\n和 <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">android-leveldb，mithrilmania的版本库分支</a> \n\n\n\n"</string>
     <string name="app_changelog" formatted="false">
         版本: <xliff:g example="0.0.1" id="version">%1$s</xliff:g>
         <![CDATA[<br/><br/>
-        更新记录可以到:
+        更新记录可以到:<br />
         <a href="https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md">
             https://github.com/ezmeo/blocktopograph/tree/main/CHANGELOG.md
-        </a>查看。]]>
+        </a><br />查看。]]>
     </string>
     <string name="create_marker_info">
         标记图标：\n
-        &#8226; default_marker（默认标记）、blue_marker（蓝标记）、green_marker（绿标记）、red_marker（红标记）\n
-        &#8226; 实体的数据名（大小写敏感）\n
-        &#8226; 方块的数据名（大小写敏感）\n
+        • default_marker（默认标记）、blue_marker（蓝标记）、green_marker（绿标记）、red_marker（红标记）\n
+        • 实体的数据名（大小写敏感）\n
+        • 方块的数据名（大小写敏感）\n
     </string>
     <string name="reloaded_world_list">已刷新世界列表</string>
     <string name="could_not_find_worlds">找不到任何世界！</string>
@@ -256,7 +256,7 @@
         -->\n§r该世界由<!--
         -->\n§3Blocktopograph<!--
         -->\n§r生成。<!--
-        -->\n§1从Github/b站<!--
+        -->\n§1从Github/B站<!--
         -->\n§1/QQ群获取，<!--
         -->\n§5创建你的自定义世界。<!--
         -->\n<!--
@@ -323,7 +323,7 @@
     <string name="map_edit_snr_bg_slot">背景层：</string>
     <string name="map_edit_snr_place_in">然后放置在</string>
     <string name="map_edit_snr_and_long">前景和背景</string>
-    <string name="map_edit_func_snr">查找&amp;替换</string>
+    <string name="map_edit_func_snr">查找与替换</string>
     <string name="map_edit_snr_ignore_subtype">忽略子类型</string>
     <string name="map_edit_snr_help_background">简单的查找替换可以无视背景层。从Minecraft BE 1.4.x开始，背景层被用于存储与其他方块共存的水，不过其实可以放任何方块。作为高级地图作者，您可以利用这个特性。</string>
     <string name="map_sel_warn_backup">使用前先备份，请！（震声）</string>

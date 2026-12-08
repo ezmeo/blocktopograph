@@ -50,12 +50,13 @@ import com.mithrilmania.blocktopograph.Log;
 import com.mithrilmania.blocktopograph.R;
 import com.mithrilmania.blocktopograph.World;
 import com.mithrilmania.blocktopograph.WorldActivityInterface;
+import com.mithrilmania.blocktopograph.map.edit.SelectionBasedContextFreeEditTask;
 import com.mithrilmania.blocktopograph.minecraft.Biome;
 import com.mithrilmania.blocktopograph.minecraft.Dimension;
 import com.mithrilmania.blocktopograph.minecraft.Entity;
 import com.mithrilmania.blocktopograph.minecraft.TileEntity;
 import com.mithrilmania.blocktopograph.minecraft.block.Block;
-import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 import com.mithrilmania.blocktopograph.minecraft.block.ListingBlock;
 import com.mithrilmania.blocktopograph.chunk.Chunk;
 import com.mithrilmania.blocktopograph.chunk.ChunkTag;
@@ -63,7 +64,6 @@ import com.mithrilmania.blocktopograph.chunk.NBTChunkData;
 import com.mithrilmania.blocktopograph.databinding.MapFragmentBinding;
 import com.mithrilmania.blocktopograph.map.edit.EditFunction;
 import com.mithrilmania.blocktopograph.map.edit.RectEditTarget;
-import com.mithrilmania.blocktopograph.map.edit.SelectionBasedContextFreeEditTask;
 import com.mithrilmania.blocktopograph.map.locator.AdvancedLocatorFragment;
 import com.mithrilmania.blocktopograph.map.marker.AbstractMarker;
 import com.mithrilmania.blocktopograph.map.marker.CustomNamedBitmapProvider;
@@ -108,8 +108,8 @@ public class MapFragment extends Fragment {
     private static final String PREF_KEY_HAS_USED_SELECTION = "hasUsedSelection";
     private static final String KEY_HAS_DOUBLE_TAP = "hasDoubleTap";
     //static, remember choice while app is open.
-    private static Map<NamedBitmapProvider, BitmapChoiceListAdapter.NamedBitmapChoice> entityMarkerFilter = new LinkedHashMap<>();
-    private static Map<NamedBitmapProvider, BitmapChoiceListAdapter.NamedBitmapChoice> tileEntityMarkerFilter = new LinkedHashMap<>();
+    private static final Map<NamedBitmapProvider, BitmapChoiceListAdapter.NamedBitmapChoice> entityMarkerFilter = new LinkedHashMap<>();
+    private static final Map<NamedBitmapProvider, BitmapChoiceListAdapter.NamedBitmapChoice> tileEntityMarkerFilter = new LinkedHashMap<>();
     private boolean iconsLoaded = false;
 
 
@@ -133,11 +133,10 @@ public class MapFragment extends Fragment {
 
     //procedural markers can be iterated while other threads add things to it;
     // iterating performance is not really affected because of the small size;
-    private CopyOnWriteArraySet<AbstractMarker> proceduralMarkers = new CopyOnWriteArraySet<>();
+    private final CopyOnWriteArraySet<AbstractMarker> proceduralMarkers = new CopyOnWriteArraySet<>();
 
-    private Set<AbstractMarker> staticMarkers = new HashSet<>();
+    private final Set<AbstractMarker> staticMarkers = new HashSet<>();
 
-    private AbstractMarker spawnMarker;
     private AbstractMarker localPlayerMarker;
     private WeakReference<WorldActivityInterface> worldProvider;
     public World world;
@@ -160,10 +159,10 @@ public class MapFragment extends Fragment {
         mBinding.fabMenu.setVisibility(View.INVISIBLE);
         int v1 = mBinding.floatWindowContainer.getVisibility();
         int v2 = mBinding.selectionBoard.getVisibility();
-        if(v1 == View.VISIBLE){
+        if (v1 == View.VISIBLE) {
             mBinding.floatWindowContainer.setVisibility(View.INVISIBLE);
         }
-        if(v2 == View.VISIBLE){
+        if (v2 == View.VISIBLE) {
             mBinding.selectionBoard.setVisibility(View.INVISIBLE);
         }
 
@@ -176,15 +175,16 @@ public class MapFragment extends Fragment {
             rootView.setDrawingCacheEnabled(false);
 
             mBinding.fabMenu.setVisibility(View.VISIBLE);
-            if(v1 == View.VISIBLE){
+            if (v1 == View.VISIBLE) {
                 mBinding.floatWindowContainer.setVisibility(View.VISIBLE);
             }
-            if(v2 == View.VISIBLE){
+            if (v2 == View.VISIBLE) {
                 mBinding.selectionBoard.setVisibility(View.VISIBLE);
             }
             saveBitmap(bitmap);
         });
     }
+
     private File getUniqueFile(File directory, String fileName) {
         File file = new File(directory, fileName);
         if (!file.exists()) return file;
@@ -204,6 +204,7 @@ public class MapFragment extends Fragment {
         }
         return file;
     }
+
     private void saveBitmap(Bitmap bitmap) {
         File picturesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
         File file = getUniqueFile(picturesDir, "map_" + System.currentTimeMillis() + ".png");
@@ -334,9 +335,9 @@ public class MapFragment extends Fragment {
 
             assert playerPos != null;
             Snackbar.make(mBinding.tileView,
-                    getString(R.string.something_at_xyz_dim_float, getString(R.string.player),
-                            playerPos.x, playerPos.y, playerPos.z),
-                    Snackbar.LENGTH_SHORT)
+                            getString(R.string.something_at_xyz_dim_float, getString(R.string.player),
+                                    playerPos.x, playerPos.y, playerPos.z),
+                            Snackbar.LENGTH_SHORT)
                     .setAction("Action", null).show();
 
             WorldActivityInterface worldProvider = this.worldProvider.get();
@@ -373,9 +374,9 @@ public class MapFragment extends Fragment {
             DimensionVector3<Integer> spawnPos = world.getSpawnPos();
 
             Snackbar.make(mBinding.tileView,
-                    getString(R.string.something_at_xyz_dim_int, getString(R.string.spawn),
-                            spawnPos.x, spawnPos.y, spawnPos.z),
-                    Snackbar.LENGTH_SHORT)
+                            getString(R.string.something_at_xyz_dim_int, getString(R.string.spawn),
+                                    spawnPos.x, spawnPos.y, spawnPos.z),
+                            Snackbar.LENGTH_SHORT)
                     .setAction("Action", null).show();
 
             WorldActivityInterface worldProvider = MapFragment.this.worldProvider.get();
@@ -569,9 +570,7 @@ public class MapFragment extends Fragment {
         });
         mBinding.fabMenuGpsPicer.setImageDrawable(
                 VectorDrawableCompat.create(resources, R.drawable.ic_menu_camera, null));
-        mBinding.fabMenuScreenshot.setOnClickListener(unusedView -> {
-            captureMapWithoutFAB();
-        });
+        mBinding.fabMenuScreenshot.setOnClickListener(unusedView -> captureMapWithoutFAB());
         mBinding.fabMenuScreenshot.setImageDrawable(
                 VectorDrawableCompat.create(resources, R.drawable.baseline_wallpaper_24, null));
         // Show the toolbar if the fab menu is opened
@@ -591,7 +590,7 @@ public class MapFragment extends Fragment {
         }
 
         try {
-            KnownBlockRepr.loadBitmaps(activity.getAssets());
+            LegacyBlockRepr.loadBitmaps(activity.getAssets());
         } catch (IOException e) {
             Log.d(this, e);
         }
@@ -688,14 +687,14 @@ public class MapFragment extends Fragment {
 
         } catch (Exception e) {
             e.printStackTrace();
-            Log.d(this, "Failed to place player marker. " + e.toString());
+            Log.d(this, "Failed to place player marker. " + e);
         }
 
 
         try {
             DimensionVector3<Integer> spawnPos = world.getSpawnPos();
 
-            spawnMarker = new AbstractMarker(spawnPos.x, spawnPos.y, spawnPos.z, spawnPos.dimension,
+            AbstractMarker spawnMarker = new AbstractMarker(spawnPos.x, spawnPos.y, spawnPos.z, spawnPos.dimension,
                     new CustomNamedBitmapProvider(CustomIcon.SPAWN_MARKER, "Spawn"), false);
             this.staticMarkers.add(spawnMarker);
             addMarker(spawnMarker);
@@ -729,7 +728,6 @@ public class MapFragment extends Fragment {
                 builder
                         .setTitle(String.format(getString(R.string.marker_info), marker.getNamedBitmapProvider().getBitmapDisplayName(), marker.x, marker.y, marker.z))
                         .setItems(getMarkerTapOptions(), new DialogInterface.OnClickListener() {
-                            @SuppressWarnings("RedundantCast")
                             public void onClick(DialogInterface dialog, int which) {
 
                                 final MarkerTapOption chosen = MarkerTapOption.values()[which];
@@ -781,8 +779,8 @@ public class MapFragment extends Fragment {
 
                                                 //TODO could be improved for translation friendliness
                                                 Snackbar.make(mBinding.tileView,
-                                                        activity.getString(R.string.teleported_player_to_xyz_dimension) + newX + ";" + newY + ";" + newZ + " [" + newDimension.name + "] (" + marker.getNamedBitmapProvider().getBitmapDisplayName() + ")",
-                                                        Snackbar.LENGTH_LONG)
+                                                                activity.getString(R.string.teleported_player_to_xyz_dimension) + newX + ";" + newY + ";" + newZ + " [" + newDimension.name + "] (" + marker.getNamedBitmapProvider().getBitmapDisplayName() + ")",
+                                                                Snackbar.LENGTH_LONG)
                                                         .setAction("Action", null).show();
 
                                             } else throw new Exception("Failed saving player");
@@ -791,7 +789,7 @@ public class MapFragment extends Fragment {
                                             Log.d(this, e.toString());
 
                                             Snackbar.make(mBinding.tileView, R.string.failed_teleporting_player,
-                                                    Snackbar.LENGTH_LONG)
+                                                            Snackbar.LENGTH_LONG)
                                                     .setAction("Action", null).show();
                                         }
                                         return;
@@ -807,7 +805,7 @@ public class MapFragment extends Fragment {
                                         } else {
                                             //only custom markers are meant to be removable
                                             Snackbar.make(mBinding.tileView, R.string.marker_is_not_removable,
-                                                    Snackbar.LENGTH_LONG)
+                                                            Snackbar.LENGTH_LONG)
                                                     .setAction("Action", null).show();
                                         }
                                     }
@@ -871,12 +869,11 @@ public class MapFragment extends Fragment {
             case LAMPSHADE:
             case CHBIOME:
             case DCHUNK:
-                new SelectionBasedContextFreeEditTask(func, args, this, world.getWorldData().mBlockRegistry).execute(
+                new SelectionBasedContextFreeEditTask(func,args,this,world.getWorldData().mBlockRegistry).execute(
                         new RectEditTarget(
                                 world.getWorldData(),
                                 mBinding.selectionBoard.getSelection(),
-                                worldActivityInterface.getDimension())
-                );
+                                worldActivityInterface.getDimension()));
                 break;
             case PICER: {
                 PicerFragment fragment = PicerFragment.create(
@@ -1013,6 +1010,7 @@ public class MapFragment extends Fragment {
 //            //resetTileView();
 //        }
     }
+
     public void toggleTileEntityMarkers() {
         WorldActivityInterface worldProvider = this.worldProvider.get();
         if (worldProvider == null) return;
@@ -1090,26 +1088,26 @@ public class MapFragment extends Fragment {
             return;
         }
 
-        Chunk chunk = world.getWorldData().getChunk(chunkXint,chunkZint,dim);
+        Chunk chunk = world.getWorldData().getChunk(chunkXint, chunkZint, dim);
 //        int y = chunk.getHeightMapValue(((int) worldX) & 15, ((int) worldZ) & 15);
-        int y = chunk.getHighestBlockYUnderAt(((int) worldX) & 15, ((int) worldZ) & 15,319);
+        int y = chunk.getHighestBlockYUnderAt(((int) worldX) & 15, ((int) worldZ) & 15, 319);
 
         Block block = chunk.getBlock(((int) worldX) & 15, y, ((int) worldZ) & 15);
-        Log.d(this,"getBlockType: "+block.getBlockType());
+        Log.d(this, "getBlockType: " + block.getBlockType());
         ListingBlock listingblock = ListingBlock.getBlock(block.getBlockType());
-        Log.d(this,"ListingB: "+listingblock);
-        if(listingblock == null){
+        Log.d(this, "ListingB: " + listingblock);
+        if (listingblock == null) {
             listingblock = ListingBlock.getBlock("minecraft:air");
         }
-        String blockName =getString(Objects.requireNonNull(listingblock).getNameResId());
-        int biomeId = world.getWorldData().getChunk(chunkXint,chunkZint,dim).getBiome(((int) worldX) & 15, ((int) worldZ) & 15) & 0xff;
-        Biome biome  = Biome.getBiome(biomeId);
+        String blockName = getString(Objects.requireNonNull(listingblock).getNameResId());
+        int biomeId = world.getWorldData().getChunk(chunkXint, chunkZint, dim).getBiome(((int) worldX) & 15, ((int) worldZ) & 15) & 0xff;
+        Biome biome = Biome.getBiome(biomeId);
 
         AlertDialog alertDialog = new AlertDialog.Builder(new ContextThemeWrapper(activity, R.style.AppTheme_Floating))
-                .setTitle(getString(R.string.postion_2D_floats_with_chunkpos,(int) worldX,(int) worldZ, chunkXint, chunkZint)
-                        +" "+getString(R.string.height)+": "+y
-                        +" "+getString(R.string.block)+": "+blockName
-                        +" "+getString(R.string.biomes)+": "+getString(biome.nameResId)
+                .setTitle(getString(R.string.postion_2D_floats_with_chunkpos, (int) worldX, (int) worldZ, chunkXint, chunkZint)
+                        + " " + getString(R.string.height) + ": " + y
+                        + " " + getString(R.string.block) + ": " + blockName
+                        + " " + getString(R.string.biomes) + ": " + getString(biome.nameResId)
                 )
                 .setItems(getLongClickOptions(), (dialog, which) -> {
 
@@ -1179,9 +1177,9 @@ public class MapFragment extends Fragment {
 
         if (!chunkDataNBT(chunk, isEntity)) {
             Snackbar.make(container, String.format(getString(R.string.failed_to_load_x),
-                    getString(isEntity ?
-                            R.string.open_chunk_entity_nbt : R.string.open_chunk_tile_entity_nbt)),
-                    Snackbar.LENGTH_LONG)
+                                    getString(isEntity ?
+                                            R.string.open_chunk_entity_nbt : R.string.open_chunk_tile_entity_nbt)),
+                            Snackbar.LENGTH_LONG)
                     .setAction("Action", null).show();
         }
     }
@@ -1208,7 +1206,7 @@ public class MapFragment extends Fragment {
 
                     void failParseSnackbarReport(int msg) {
                         Snackbar.make(container, msg,
-                                Snackbar.LENGTH_LONG)
+                                        Snackbar.LENGTH_LONG)
                                 .setAction("Action", null).show();
                     }
 
@@ -1217,12 +1215,12 @@ public class MapFragment extends Fragment {
 
                         try {
                             String displayName = markerNameInput.getText().toString();
-                            if (displayName.equals("") || displayName.contains("\"")) {
+                            if (displayName.isEmpty() || displayName.contains("\"")) {
                                 failParseSnackbarReport(R.string.marker_invalid_name);
                                 return;
                             }
                             String iconName = markerIconNameInput.getText().toString();
-                            if (iconName.equals("") || iconName.contains("\"")) {
+                            if (iconName.isEmpty() || iconName.contains("\"")) {
                                 failParseSnackbarReport(R.string.invalid_icon_name);
                                 return;
                             }
@@ -1343,13 +1341,13 @@ public class MapFragment extends Fragment {
                                     (int) newX, (int) newY, (int) newZ, dim);
 
                             Snackbar.make(container,
-                                    getString(R.string.teleported_player_to_xyz_dim, newX, newY, newZ),
-                                    Snackbar.LENGTH_LONG)
+                                            getString(R.string.teleported_player_to_xyz_dim, newX, newY, newZ),
+                                            Snackbar.LENGTH_LONG)
                                     .setAction("Action", null).show();
                         } else {
                             Snackbar.make(container,
-                                    R.string.failed_teleporting_player,
-                                    Snackbar.LENGTH_LONG)
+                                            R.string.failed_teleporting_player,
+                                            Snackbar.LENGTH_LONG)
                                     .setAction("Action", null).show();
                         }
                     })
@@ -1360,7 +1358,7 @@ public class MapFragment extends Fragment {
         } catch (Exception e) {
             e.printStackTrace();
             Snackbar.make(container, R.string.failed_to_find_or_edit_local_player_data,
-                    Snackbar.LENGTH_LONG)
+                            Snackbar.LENGTH_LONG)
                     .setAction("Action", null).show();
         }
     }
@@ -1434,6 +1432,7 @@ public class MapFragment extends Fragment {
                 })
                 .show();
     }
+
     public void openTileEntityMarkerFilter() {
 
         final Activity activity = this.getActivity();
@@ -1472,39 +1471,39 @@ public class MapFragment extends Fragment {
         }
     }
 
-public void filterMarker(AbstractMarker marker) {
-    View markerView = marker.getView(this.getActivity());
-    WorldActivityInterface worldProvider = this.worldProvider.get();
-    Dimension currentDim = worldProvider.getDimension();
-    boolean sameDimension = marker.dimension == currentDim;
+    public void filterMarker(AbstractMarker marker) {
+        View markerView = marker.getView(this.getActivity());
+        WorldActivityInterface worldProvider = this.worldProvider.get();
+        Dimension currentDim = worldProvider.getDimension();
+        boolean sameDimension = marker.dimension == currentDim;
 
-    NamedBitmapProvider provider = marker.getNamedBitmapProvider();
+        NamedBitmapProvider provider = marker.getNamedBitmapProvider();
 
-    boolean shouldBeVisible;
+        boolean shouldBeVisible;
 
-    if (entityMarkerFilter.containsKey(provider)) {
-        BitmapChoiceListAdapter.NamedBitmapChoice choice = entityMarkerFilter.get(provider);
-        if(worldProvider.getShowEntityMarkers()) {
-            shouldBeVisible = sameDimension && choice.enabled;
-        }else{
-            shouldBeVisible = false;
+        if (entityMarkerFilter.containsKey(provider)) {
+            BitmapChoiceListAdapter.NamedBitmapChoice choice = entityMarkerFilter.get(provider);
+            if (worldProvider.getShowEntityMarkers()) {
+                shouldBeVisible = sameDimension && choice.enabled;
+            } else {
+                shouldBeVisible = false;
+            }
+
+        } else if (tileEntityMarkerFilter.containsKey(provider)) {
+            BitmapChoiceListAdapter.NamedBitmapChoice choice = tileEntityMarkerFilter.get(provider);
+            if (worldProvider.getShowTileEntityMarkers()) {
+                shouldBeVisible = sameDimension && choice.enabled;
+            } else {
+                shouldBeVisible = false;
+            }
+
+
+        } else {
+            shouldBeVisible = sameDimension;
         }
 
-    } else if (tileEntityMarkerFilter.containsKey(provider)) {
-        BitmapChoiceListAdapter.NamedBitmapChoice choice = tileEntityMarkerFilter.get(provider);
-        if(worldProvider.getShowTileEntityMarkers()){
-            shouldBeVisible = sameDimension && choice.enabled;
-        }else{
-            shouldBeVisible = false;
-        }
-
-
-    } else {
-        shouldBeVisible = sameDimension;
+        markerView.setVisibility(shouldBeVisible ? View.VISIBLE : View.INVISIBLE);
     }
-
-    markerView.setVisibility(shouldBeVisible ? View.VISIBLE : View.INVISIBLE);
-}
 
     public void refreshAfterEdit() {
         mBinding.tileView.getTileCanvasViewGroup().clear();
@@ -1639,16 +1638,13 @@ public void filterMarker(AbstractMarker marker) {
 
     public static class BitmapChoiceListAdapter extends ArrayAdapter<BitmapChoiceListAdapter.NamedBitmapChoice> {
 
-        private CompoundButton.OnCheckedChangeListener changeListener = new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-                Object tag = compoundButton.getTag();
-                if (tag == null) return;
-                int position = (int) tag;
-                final NamedBitmapChoice m = getItem(position);
-                if (m == null) return;
-                m.enabledTemp = b;
-            }
+        private final CompoundButton.OnCheckedChangeListener changeListener = (compoundButton, b) -> {
+            Object tag = compoundButton.getTag();
+            if (tag == null) return;
+            int position = (int) tag;
+            final NamedBitmapChoice m = getItem(position);
+            if (m == null) return;
+            m.enabledTemp = b;
         };
 
         BitmapChoiceListAdapter(Context context, List<NamedBitmapChoice> objects) {
@@ -1745,43 +1741,40 @@ public void filterMarker(AbstractMarker marker) {
                 new AlertDialog.Builder(activity.get())
                         .setTitle(R.string.go_to_player)
                         .setView(spinner)
-                        .setPositiveButton(R.string.go_loud, new DialogInterface.OnClickListener() {
+                        .setPositiveButton(R.string.go_loud, (dialog, whichButton) -> {
 
-                            public void onClick(DialogInterface dialog, int whichButton) {
+                            //new tag type
+                            int spinnerIndex = spinner.getSelectedItemPosition();
+                            String playerKey = players[spinnerIndex];
 
-                                //new tag type
-                                int spinnerIndex = spinner.getSelectedItemPosition();
-                                String playerKey = players[spinnerIndex];
+                            try {
+                                DimensionVector3<Float> playerPos = owner.get().world.getMultiPlayerPos(playerKey);
 
-                                try {
-                                    DimensionVector3<Float> playerPos = owner.get().world.getMultiPlayerPos(playerKey);
+                                Snackbar.make(owner.get().mBinding.tileView,
+                                                owner.get().getString(R.string.something_at_xyz_dim_float,
+                                                        playerKey,
+                                                        playerPos.x,
+                                                        playerPos.y,
+                                                        playerPos.z),
+                                                Snackbar.LENGTH_LONG)
+                                        .setAction("Action", null).show();
 
-                                    Snackbar.make(owner.get().mBinding.tileView,
-                                            owner.get().getString(R.string.something_at_xyz_dim_float,
-                                                    playerKey,
-                                                    playerPos.x,
-                                                    playerPos.y,
-                                                    playerPos.z),
-                                            Snackbar.LENGTH_LONG)
-                                            .setAction("Action", null).show();
+                                WorldActivityInterface worldProvider = owner.get().worldProvider.get();
+                                Log.logFirebaseEvent(activity.get(), Log.CustomFirebaseEvent.GPS_LOCATE);
 
-                                    WorldActivityInterface worldProvider = owner.get().worldProvider.get();
-                                    Log.logFirebaseEvent(activity.get(), Log.CustomFirebaseEvent.GPS_LOCATE);
-
-                                    if (playerPos.dimension != worldProvider.getDimension()) {
-                                        worldProvider.changeMapType(playerPos.dimension.defaultMapType, playerPos.dimension);
-                                    }
-
-                                    owner.get().frameTo((double) playerPos.x, (double) playerPos.z);
-
-                                } catch (Exception e) {
-                                    Snackbar.make(view.get(), e.getMessage(), Snackbar.LENGTH_LONG)
-                                            .setAction("Action", null).show();
+                                if (playerPos.dimension != worldProvider.getDimension()) {
+                                    worldProvider.changeMapType(playerPos.dimension.defaultMapType, playerPos.dimension);
                                 }
 
+                                owner.get().frameTo((double) playerPos.x, (double) playerPos.z);
+
+                            } catch (Exception e) {
+                                Snackbar.make(view.get(), Objects.requireNonNull(e.getMessage()), Snackbar.LENGTH_LONG)
+                                        .setAction("Action", null).show();
                             }
+
                         })
-                        //or alert is cancelled
+                        //or alert is canceled
                         .setNegativeButton(android.R.string.cancel, null)
                         .show();
             });

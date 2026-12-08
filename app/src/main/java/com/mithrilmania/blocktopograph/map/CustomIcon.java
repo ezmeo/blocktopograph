@@ -3,6 +3,7 @@ package com.mithrilmania.blocktopograph.map;
 import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+
 import androidx.annotation.NonNull;
 
 import com.mithrilmania.blocktopograph.util.NamedBitmapProvider;
@@ -32,25 +33,25 @@ public enum CustomIcon implements NamedBitmapProviderHandle, NamedBitmapProvider
 
     public Bitmap bitmap;
 
-    CustomIcon(String iconName, UV uv){
+    CustomIcon(String iconName, UV uv) {
         this.iconName = iconName;
         this.uv = uv;
     }
 
     @Override
-    public Bitmap getBitmap(){
+    public Bitmap getBitmap() {
         return this.bitmap;
     }
 
     @NonNull
     @Override
-    public NamedBitmapProvider getNamedBitmapProvider(){
+    public NamedBitmapProvider getNamedBitmapProvider() {
         return this;
     }
 
     @NonNull
     @Override
-    public String getBitmapDisplayName(){
+    public String getBitmapDisplayName() {
         return this.iconName;
     }
 
@@ -64,27 +65,27 @@ public enum CustomIcon implements NamedBitmapProviderHandle, NamedBitmapProvider
     public static void loadCustomBitmaps(AssetManager assetManager) throws IOException {
 
         Bitmap sheet = BitmapFactory.decodeStream(assetManager.open("custom_icons.png"));
-        for(CustomIcon icon : CustomIcon.values()){
-            if(icon.bitmap == null && icon.uv != null){
+        for (CustomIcon icon : CustomIcon.values()) {
+            if (icon.bitmap == null && icon.uv != null) {
                 icon.bitmap = Bitmap.createBitmap(sheet,
-                        icon.uv.uX, icon.uv.uY,
-                        icon.uv.vX - icon.uv.uX, icon.uv.vY - icon.uv.uY,
+                        icon.uv.uX(), icon.uv.uY(),
+                        icon.uv.vX() - icon.uv.uX(), icon.uv.vY() - icon.uv.uY(),
                         null, false);
             }
         }
     }
 
-    private static HashMap<String, CustomIcon> iconsByName;
+    private static final HashMap<String, CustomIcon> iconsByName;
 
     static {
         iconsByName = new HashMap<>();
 
-        for(CustomIcon icon : CustomIcon.values()){
+        for (CustomIcon icon : CustomIcon.values()) {
             iconsByName.put(icon.iconName, icon);
         }
     }
 
-    public static CustomIcon getCustomIcon(String iconName){
+    public static CustomIcon getCustomIcon(String iconName) {
         return iconsByName.get(iconName);
     }
 

@@ -1,7 +1,9 @@
 package com.mithrilmania.blocktopograph.map.marker;
 
 import android.content.Context;
+
 import androidx.annotation.NonNull;
+
 import android.widget.ImageView;
 
 import com.mithrilmania.blocktopograph.R;
@@ -9,6 +11,8 @@ import com.mithrilmania.blocktopograph.minecraft.Dimension;
 import com.mithrilmania.blocktopograph.util.NamedBitmapProvider;
 import com.mithrilmania.blocktopograph.util.NamedBitmapProviderHandle;
 import com.mithrilmania.blocktopograph.util.math.Vector3;
+
+import java.util.Objects;
 
 public class AbstractMarker implements NamedBitmapProviderHandle {
 
@@ -29,9 +33,7 @@ public class AbstractMarker implements NamedBitmapProviderHandle {
     }
 
     public String getPositionDescription(Context context) {
-        return context.getString(R.string.player_position_desc,
-                Math.round(x), Math.round(y),
-                Math.round(z), context.getString(dimension.getName()));
+        return context.getString(R.string.player_position_desc, x, y, z, context.getString(dimension.getName()));
     }
 
     public int getChunkX() {
@@ -82,9 +84,7 @@ public class AbstractMarker implements NamedBitmapProviderHandle {
                 && y == that.y
                 && z == that.z
                 && dimension == that.dimension
-                && (namedBitmapProvider != null
-                ? namedBitmapProvider.equals(that.namedBitmapProvider)
-                : that.namedBitmapProvider == null);
+                && (Objects.equals(namedBitmapProvider, that.namedBitmapProvider));
 
     }
 

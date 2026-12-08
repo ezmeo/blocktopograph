@@ -1,4 +1,5 @@
 <div align="center">
+
 # Blocktopograph
 
 <p>
@@ -64,19 +65,18 @@
 - [ ] 硬编码生成区域（HSA）和生物生成点显示。
 - [x] 屏幕（地图）截图功能。
 
-- [ ] Easier mob-spawning.
-- [ ] Faster NBT editor
-- [ ] Easy cheats (give, kill, change game-mode)
-- [ ] Redstone support; maptype "redstone circuits", circuits importer
-- [ ] Minecart-track maptype, easy mapping of transportation
-- [ ] Realtime screen-overlay, if Minecraft releases the lock on the save folder when it does nothing.
-- [ ] World import (from .zip, dropbox maybe?)
-- [ ] World export (to .zip, dropbox maybe, other backup/share services?)
-- [ ] Terrain editing (Some basic copy/paste would be nice)
-- [ ] Flat terrain configurator (terrain layer settings)
-- [ ] Structure importer (import MCPC(java version) structures, when MCPE is more up-to-date with MCPC(java version))
+- [ ] 简易生物生成。
+- [ ] 简易作弊系统（给予物品、杀死、游戏模式更改）
+- [ ] 红石支持，地图类型“红石电路”，红石电路导入
+- [ ] 地图类型“矿车轨道”，简易交通地图
+- [ ] 实时屏幕叠加层，在 Minecraft 锁定存档时拒绝运行
+- [ ] 导入存档（从本地 .zip、.mcworld 文件，或是网盘？）
+- [ ] 导出存档（到本地 .zip、.mcworld，或是网盘？）
+- [ ] 地形编辑（基本的复制粘贴操作挺好的）
+- [ ] 结构导入（导入 Java 版 .nbt、.schematic、.litematic 结构或基岩版 .mcstructure 结构）
+- [ ] 结构到处（导出“保存到磁盘”的 .mcstructure 结构）
 
-Suggestions are welcome!
+欢迎大家来提建议！
 
 ## 下载
 
@@ -132,8 +132,7 @@ Suggestions are welcome!
 
 ## 支持
 
-如需支持，请提交 [GitHub Issue](https://github.com/ezmeo/blocktopograph/issues/new)。
-我们欢迎 Bug 报告、功能请求以及关于使用 Blocktopograph 的问题。
+如需支持，请提交 [GitHub Issue](https://github.com/ezmeo/blocktopograph/issues/new)。 我们欢迎 Bug 报告、功能请求以及关于使用 Blocktopograph 的问题。
 
 ## 贡献
 

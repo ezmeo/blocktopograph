@@ -3,12 +3,18 @@ package com.mithrilmania.blocktopograph.flat;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.res.AssetManager;
-import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -33,6 +39,8 @@ import java.io.Serializable;
 import java.lang.ref.WeakReference;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public final class EditFlatFragment extends Fragment {
 
@@ -41,29 +49,34 @@ public final class EditFlatFragment extends Fragment {
     static final String EXTRA_KEY_LIST_LAYER = "layer";
     static final String EXTRA_KEY_LIST_EXISTING_SUM = "existingSum";
     public static final String EXTRA_KEY_LIST_MAX_HEIGHT = "max_height";
-    private static final int REQUEST_CODE_EDIT_LAYER = 2013;
     private FragLayersBinding mBinding;
     private MeowAdapter mMeowAdapter;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mBinding = DataBindingUtil.inflate(inflater, R.layout.frag_layers, container, false);
-        new LoadTask(this).execute();
+        new load_task(this).execute();
         return mBinding.getRoot();
     }
 
     private void onClickAddOrEditLayer(int index, Layer layer, boolean isAdd, int existingSum) {
         Activity activity = getActivity();
         if (activity == null) return;
-        startActivityForResult(
-                new Intent(activity, EditLayerDialog.class)
+//        startActivityForResult(
+//                new Intent(activity, EditLayerDialog.class)
+//                        .putExtra(EXTRA_KEY_LIST_INDEX, index)
+//                        .putExtra(EXTRA_KEY_LIST_LAYER, layer)
+//                        .putExtra(EXTRA_KEY_LIST_IS_ADD, isAdd)
+//                        .putExtra(EXTRA_KEY_LIST_EXISTING_SUM, existingSum)
+//                        .putExtra(EXTRA_KEY_LIST_MAX_HEIGHT, getMaxHeight()),
+//                REQUEST_CODE_EDIT_LAYER
+//        );
+        launcher.launch(new Intent(activity, EditLayerDialog.class)
                         .putExtra(EXTRA_KEY_LIST_INDEX, index)
                         .putExtra(EXTRA_KEY_LIST_LAYER, layer)
                         .putExtra(EXTRA_KEY_LIST_IS_ADD, isAdd)
                         .putExtra(EXTRA_KEY_LIST_EXISTING_SUM, existingSum)
-                        .putExtra(EXTRA_KEY_LIST_MAX_HEIGHT, getMaxHeight()),
-                REQUEST_CODE_EDIT_LAYER
-        );
+                        .putExtra(EXTRA_KEY_LIST_MAX_HEIGHT, getMaxHeight()));
     }
 
     private int getMaxHeight() {
@@ -71,58 +84,64 @@ public final class EditFlatFragment extends Fragment {
         if (activity == null) return 128;
         return activity.getMaxHeight();
     }
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        if (requestCode == REQUEST_CODE_EDIT_LAYER) {
+
+    ActivityResultLauncher<Intent> launcher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<>() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+
+            int resultCode = result.getResultCode();
+            Intent data = result.getData();
             if (resultCode != Activity.RESULT_OK) return;
+            assert data != null;
             int index = data.getIntExtra(EXTRA_KEY_LIST_INDEX, 0);
-            Serializable ser = data.getSerializableExtra(EXTRA_KEY_LIST_LAYER);
-            Layer layer = (Layer) ser;
+            Serializable ser;
+            Layer layer;
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                ser = data.getSerializableExtra(EXTRA_KEY_LIST_LAYER);
+                layer = (Layer) ser;
+            } else {
+                layer = data.getSerializableExtra(EXTRA_KEY_LIST_LAYER, Layer.class);
+            }
             if (data.getBooleanExtra(EXTRA_KEY_LIST_IS_ADD, true)) {
                 mMeowAdapter.insert(index + 1, layer);
             } else {
                 mMeowAdapter.change(index, layer);
             }
-            return;
         }
-        super.onActivityResult(requestCode, resultCode, data);
-    }
+    });
+
 
     public List<Layer> getResultLayers() {
         return mMeowAdapter.getItemList();
     }
 
-    private static class LoadTask extends AsyncTask<Void, Void, Void> {
+
+    private static class load_task {
 
         private final WeakReference<EditFlatFragment> thiz;
         private AlertDialog mWaitDialog;
 
-        private LoadTask(EditFlatFragment thiz) {
+        private load_task(EditFlatFragment thiz) {
             this.thiz = new WeakReference<>(thiz);
         }
-
-        @Override
-        protected void onPreExecute() {
+        protected void pre_task(){
             Activity activity = thiz.get().getActivity();
             if (activity == null) return;
             mWaitDialog = UiUtil.buildProgressWaitDialog(activity, 0, null);
             mWaitDialog.show();
         }
 
-        @Override
-        protected Void doInBackground(Void... voids) {
+        protected void run_background_task(){
             try {
                 Activity activity = thiz.get().getActivity();
-                if (activity == null) return null;
+                if (activity == null) return;
                 ListingBlock.B_1_STONE.getIcon(activity.getAssets());
             } catch (Exception e) {
                 Log.d(this, e);
             }
-            return null;
         }
 
-        @Override
-        protected void onPostExecute(Void aVoid) {
+        protected void post_task(){
             EditFlatFragment thiz = this.thiz.get();
             //If the activity quit nothing needs to be done.
             if (thiz == null) return;
@@ -141,12 +160,26 @@ public final class EditFlatFragment extends Fragment {
             }
             mWaitDialog.dismiss();
         }
+
+        final ExecutorService executor_service = Executors.newFixedThreadPool(2);
+
+        public void execute(){
+
+            executor_service.execute(() -> {
+                Handler ui_thread = new Handler(Looper.getMainLooper());
+                ui_thread.post(this::pre_task);
+                run_background_task();
+                ui_thread.post(this::post_task);
+            });
+
+            executor_service.shutdown();
+        }
     }
 
     private class MeowAdapter extends DragItemAdapter<Layer, MeowAdapter.MeowHolder> implements ListSwipeHelper.OnSwipeListener {
 
         @NonNull
-        private AssetManager assMan;
+        private final AssetManager assMan;
 
         MeowAdapter(@NonNull AssetManager assMan) {
             setItemList(new LinkedList<>());
@@ -188,7 +221,7 @@ public final class EditFlatFragment extends Fragment {
                     getLayoutInflater(), R.layout.item_world_layer, mBinding.list, false);
             MeowHolder holder = new MeowHolder(binding);
             holder.binding.add.setOnClickListener(view -> {
-                int sum = 0;//Existing height. Total height shall be less then 128 we need to ensure.
+                int sum = 0;//Existing height. Total height shall be less than 128 we need to ensure.
                 for (Layer l : mItemList) {
                     sum += l.amount;
                 }
@@ -196,7 +229,7 @@ public final class EditFlatFragment extends Fragment {
             });
             holder.binding.root.setOnClickListener(view -> {
                 int index = holder.getLayoutPosition();
-                int sum = 0;//Existing height. Total height shall be less then 128 we need to ensure.
+                int sum = 0;//Existing height. Total height shall be less than 128 we need to ensure.
                 for (int i = 0, mItemListSize = mItemList.size(); i < mItemListSize; i++) {
                     if (i == index) continue;
                     Layer l = mItemList.get(i);
@@ -223,8 +256,7 @@ public final class EditFlatFragment extends Fragment {
         @Nullable
         private MeowHolder getHolderFromTag(@NonNull ListSwipeItem view) {
             Object tag = view.getTag();
-            if (!(tag instanceof WeakReference)) return null;
-            WeakReference ref = (WeakReference) tag;
+            if (!(tag instanceof WeakReference ref)) return null;
             Object mho = ref.get();
             return (MeowHolder) mho;
         }
@@ -234,7 +266,7 @@ public final class EditFlatFragment extends Fragment {
             if (swipedDirection != ListSwipeItem.SwipeDirection.LEFT) return;
             MeowHolder mh = getHolderFromTag(item);
             if (mh == null) return;
-            int position = mh.getAdapterPosition();
+            int position = mh.getAbsoluteAdapterPosition();
             int size = mItemList.size();
             if (size > 1) {
                 mItemList.remove(position);
@@ -254,7 +286,7 @@ public final class EditFlatFragment extends Fragment {
             mh.binding.itemRight.setAlpha(alpha);
         }
 
-        private class MeowHolder extends DragItemAdapter.ViewHolder {
+        private static class MeowHolder extends DragItemAdapter.ViewHolder {
 
             ItemWorldLayerBinding binding;
 

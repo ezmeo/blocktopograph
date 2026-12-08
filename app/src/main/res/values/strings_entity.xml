@@ -138,6 +138,9 @@
     <string name="entity_parched">Parched</string>
     <string name="entity_camel_husk">Camel Husk</string>
     <string name="entity_sulfur_cube">Sulfur Cube</string>
+    <string name="entity_cushion">Cushion</string>
+    <string name="entity_frostbite">Frostbite</string>
+    <string name="entity_ice_ball">Ice Ball</string>
     <string name="entity_trader_llama">Trader Llama</string>
     <string name="entity_chest_boat">Chest Boat</string>
     <string name="entity_unknown">Unknown</string>

@@ -1,6 +1,6 @@
 [**Original**](https://github.com/jbvincey/NestedRadioButton)
 
-Modded to remove dependency on legacy android.support in favor of androidx
+Modded to remove dependency on legacy `com.android.support` in favor of `androidx`
 
 [![Maven Central release](https://img.shields.io/badge/MavenCentral-1.1-blue.svg?style=flat)](https://s01.oss.sonatype.org/service/local/repositories/releases/content/com/github/jbvincey/nestedradiobutton/1.1/)
 [![GitHub license](https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg?style=flat)](http://www.apache.org/licenses/LICENSE-2.0)

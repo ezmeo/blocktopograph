@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.mithrilmania.blocktopograph.Log;
 import com.mithrilmania.blocktopograph.R;
-import com.mithrilmania.blocktopograph.minecraft.block.KnownBlockRepr;
+import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -20,14 +20,13 @@ public final class FlatLayers {
     private static final String KEY_COUNT = "count";
     private static final String KEY_VERSION = "encoding_version";
     private static final String KEY_STRUCTURE_OPS = "structure_options";
-    private static final String  WORLD_VERSION = "world_version";
+    private static final String WORLD_VERSION = "world_version";
 
     private boolean hasStructureOps;
     private int biomeId;
     private int encodingVersion;
     private Layer[] mLayers;
     private int mVersion;
-    private String caveWorldVersion = "version.post_1_18";
 
     @Nullable
     public static FlatLayers parse(String json) {
@@ -41,10 +40,10 @@ public final class FlatLayers {
             for (int i = 0; i < alayers.length; i++) {
                 JSONObject jlayer = jlayers.getJSONObject(i);
                 String name = jlayer.getString(KEY_BLOCK_NAME);
-                int id = KnownBlockRepr.resolve(name);
+                int id = LegacyBlockRepr.resolve(name);
                 int data = jlayer.getInt(KEY_BLOCK_DATA);
                 int count = jlayer.getInt(KEY_COUNT);
-                KnownBlockRepr block = KnownBlockRepr.getBestBlock(id, data);
+                LegacyBlockRepr block = LegacyBlockRepr.getBestBlock(id, data);
                 //alayers[i] = new Layer(block, count);
             }
             layers.hasStructureOps = root.has(KEY_STRUCTURE_OPS);
@@ -56,10 +55,10 @@ public final class FlatLayers {
     }
 
     @NonNull
-    public static FlatLayers createNew(int biomeId, Layer[] layers,int mVersion) {
+    public static FlatLayers createNew(int biomeId, Layer[] layers, int mVersion) {
         FlatLayers ret = new FlatLayers();
         ret.biomeId = biomeId;
-        ret.encodingVersion = mVersion == R.id.version_aqua?4:6;
+        ret.encodingVersion = mVersion == R.id.version_aqua ? 4 : 6;
         ret.mLayers = layers;
         ret.mVersion = mVersion;
         return ret;
@@ -108,7 +107,8 @@ public final class FlatLayers {
             }
             root.put(KEY_BLOCK_LAYERS, jlayers);
             if (hasStructureOps) root.put(KEY_STRUCTURE_OPS, null);
-            if (mVersion == R.id.version_cave) root.put(WORLD_VERSION,caveWorldVersion);
+            String caveWorldVersion = "version.post_1_18";
+            if (mVersion == R.id.version_cave) root.put(WORLD_VERSION, caveWorldVersion);
             return root.toString(4);
         } catch (JSONException e) {
             Log.d(FlatLayers.class, e);

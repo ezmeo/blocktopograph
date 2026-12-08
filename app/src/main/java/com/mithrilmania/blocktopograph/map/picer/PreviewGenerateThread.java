@@ -55,6 +55,6 @@ public class PreviewGenerateThread extends AsyncTask<Area, Pair<Integer, Bitmap>
     @SafeVarargs
     @Override
     protected final void onProgressUpdate(Pair<Integer, Bitmap>... values) {
-       //
+        //
     }
 }

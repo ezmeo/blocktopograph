@@ -24,7 +24,7 @@ public class BiomeRenderer implements MapRenderer {
                 biomeID = chunk.getBiome(x, z) & 0xff;
                 biome = Biome.getBiome(biomeID);
 
-                color = biome == null ? 0xff000000 : (biome.color.red << 16) | (biome.color.green << 8) | (biome.color.blue) | 0xff000000;
+                color = biome == null ? 0xff000000 : (biome.color.red() << 16) | (biome.color.green() << 8) | (biome.color.blue()) | 0xff000000;
 
                 paint.setColor(color);
                 canvas.drawRect(new Rect(tX, tY, tX + pW, tY + pL), paint);

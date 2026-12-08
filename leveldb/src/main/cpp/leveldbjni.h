@@ -10,6 +10,6 @@
 #define  LOGI(...)  __android_log_print(ANDROID_LOG_INFO,LOG_TAG,__VA_ARGS__)
 #define  LOGE(...)  __android_log_print(ANDROID_LOG_ERROR,LOG_TAG,__VA_ARGS__)
 
-jint throwException(JNIEnv* env, leveldb::Status status);
+jint throwException(JNIEnv* env, const leveldb::Status& status);
 
 #endif /* LEVELDBJNI_H_ */

@@ -31,12 +31,13 @@ public class WorldBackups {
     private static final String AUTO_BACKUP = "auto_backup";
     private static final String AUTO_DELETE = "auto_delete";
     // We're using this in file name so it should not be location-specific.
+    @SuppressWarnings("SuspiciousDateFormat")
     @SuppressLint("SimpleDateFormat")
     private static SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyyMMdd-HHmm-SSss'-'");
     public boolean autoBackup;
     public boolean autoDelete = true;
     @NonNull
-    private World mWorld;
+    private final World mWorld;
 
     public WorldBackups(@NonNull World world) {
         mWorld = world;
@@ -54,18 +55,16 @@ public class WorldBackups {
         return new File(getBackupDir(), "config.json");
     }
 
-    public boolean hasDir(){
+    public boolean hasDir() {
         File dir = getBackupDir();
-        if(dir.exists()){
-            return true;
-        }
-        return false;
+        return dir.exists();
     }
+
     public void loadConfig() {
         File cfg = getConfigFile();
         if (!cfg.isFile()) return;
         try {
-            JSONObject obj = new JSONObject(FileUtils.readFileToString(cfg,"UTF-8"));
+            JSONObject obj = new JSONObject(FileUtils.readFileToString(cfg, "UTF-8"));
             autoBackup = obj.getBoolean(AUTO_BACKUP);
             autoDelete = obj.getBoolean(AUTO_DELETE);
         } catch (Exception e) {
@@ -94,7 +93,7 @@ public class WorldBackups {
             JSONObject obj = new JSONObject();
             obj.put(AUTO_BACKUP, autoBackup);
             obj.put(AUTO_DELETE, autoDelete);
-            FileUtils.writeStringToFile(getConfigFile(), obj.toString(4),"UTF-8");
+            FileUtils.writeStringToFile(getConfigFile(), obj.toString(4), "UTF-8");
         } catch (Exception e) {
             Log.d(this, e);
         }
@@ -106,7 +105,7 @@ public class WorldBackups {
         File file = new File(dir, "readme.txt");
         if (file.exists()) return;
         try {
-            FileUtils.writeStringToFile(file, readMe,"UTF-8");
+            FileUtils.writeStringToFile(file, readMe, "UTF-8");
         } catch (IOException e) {
             Log.d(this, e);
         }
@@ -117,6 +116,7 @@ public class WorldBackups {
             File bakDir = getBackupDir();
             if (IoUtil.makeSureDirIsDir(bakDir) != IoUtil.Errno.OK) return false;
             File zfile = IoUtil.getFileWithFirstAvailableName(bakDir, DATE_FORMAT.format(time) + name, ".zip", "(", ")");
+            assert zfile != null;
             ZipFile zip = new ZipFile(zfile);
             for (File file : Objects.requireNonNull(getFilesInWorldDirExceptBackupDir())) {
                 if (file.isDirectory()) zip.addFolder(file);

@@ -96,7 +96,7 @@ public class V1_0_TerrainChunkData extends TerrainChunkData {
         }
 
 
-        //fill meta-data with 0
+        //fill metadata with 0
         for (; i < POS_META_DATA; i++) {
             terrain[i] = (byte) 0;
         }
@@ -120,13 +120,13 @@ public class V1_0_TerrainChunkData extends TerrainChunkData {
             byte[] data2d = new byte[DATA2D_LENGTH];
 
             //fill heightmap
-            for (; i < POS_BIOME_DATA; ) {
+            while (i < POS_BIOME_DATA) {
                 data2d[i++] = 0;
                 data2d[i++] = 32;
             }
 
             //fill biome data
-            for (; i < DATA2D_LENGTH; ) {
+            while (i < DATA2D_LENGTH) {
                 data2d[i++] = 1;//biome: plains
                 data2d[i++] = (byte) 42;//r
                 data2d[i++] = (byte) 42;//g
@@ -226,22 +226,22 @@ public class V1_0_TerrainChunkData extends TerrainChunkData {
     @Override
     public byte getGrassR(int x, int z) {
         Biome biome = Biome.getBiome(getBiome(x, z) & 0xff);
-        int res = getNoise(30 + (biome.color.red / 5), x, z);
-        return (byte) (res > 0xff ? 0xff : (res < 0 ? 0 : res));
+        int res = getNoise(30 + (biome.color.red() / 5), x, z);
+        return (byte) (res > 0xff ? 0xff : (Math.max(res, 0)));
     }
 
     @Override
     public byte getGrassG(int x, int z) {
         Biome biome = Biome.getBiome(getBiome(x, z) & 0xff);
-        int res = getNoise(120 + (biome.color.green / 5), x, z);
-        return (byte) (res > 0xff ? 0xff : (res < 0 ? 0 : res));
+        int res = getNoise(120 + (biome.color.green() / 5), x, z);
+        return (byte) (res > 0xff ? 0xff : (Math.max(res, 0)));
     }
 
     @Override
     public byte getGrassB(int x, int z) {
         Biome biome = Biome.getBiome(getBiome(x, z) & 0xff);
-        int res = getNoise(30 + (biome.color.blue / 5), x, z);
-        return (byte) (res > 0xff ? 0xff : (res < 0 ? 0 : res));
+        int res = getNoise(30 + (biome.color.blue() / 5), x, z);
+        return (byte) (res > 0xff ? 0xff : (Math.max(res, 0)));
     }
 
     private int get2Di(int x, int z) {

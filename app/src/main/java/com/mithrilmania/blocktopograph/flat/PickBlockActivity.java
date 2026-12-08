@@ -2,8 +2,9 @@ package com.mithrilmania.blocktopograph.flat;
 
 import android.content.Intent;
 import android.content.res.AssetManager;
-import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
@@ -25,6 +26,8 @@ import com.mithrilmania.blocktopograph.util.UiUtil;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public final class PickBlockActivity extends AppCompatActivity {
 
@@ -56,25 +59,20 @@ public final class PickBlockActivity extends AppCompatActivity {
 
             @Override
             public void afterTextChanged(Editable editable) {
-                new UpdateListTask(PickBlockActivity.this).execute();
+                new update_list_task(PickBlockActivity.this).execute();
             }
         });
 
-        new UpdateListTask(PickBlockActivity.this).execute();
+        new update_list_task(PickBlockActivity.this).execute();
     }
 
-    private static class UpdateListTask extends AsyncTask<Void, Void, Void> {
-
+    private static class update_list_task {
         private final WeakReference<PickBlockActivity> thiz;
         private String keyword;
         private int index1, index2;
+        private update_list_task(PickBlockActivity thiz){this.thiz = new WeakReference<>(thiz);}
 
-        private UpdateListTask(PickBlockActivity thiz) {
-            this.thiz = new WeakReference<>(thiz);
-        }
-
-        @Override
-        protected void onPreExecute() {
+        protected void pre_task() {
             PickBlockActivity activity = thiz.get();
             if (activity == null) return;
             keyword = activity.mBinding.text.getText().toString();
@@ -85,10 +83,9 @@ public final class PickBlockActivity extends AppCompatActivity {
             if (index2 <= index1) index2 = index1;
         }
 
-        @Override
-        protected Void doInBackground(Void... voids) {
+        protected void run_background_task() {
             PickBlockActivity activity = thiz.get();
-            if (activity == null) return null;
+            if (activity == null) return;
             List<ListingBlock> list = activity.mAdapter.getListControl();
 
             //Backup all candidates.
@@ -124,15 +121,28 @@ public final class PickBlockActivity extends AppCompatActivity {
                 }
             }
             index1 = position;
-            return null;
         }
 
-        @Override
-        protected void onPostExecute(Void aVoid) {
+        protected void post_task() {
             PickBlockActivity activity = thiz.get();
             if (activity == null) return;
             activity.mAdapter.notifyDataSetChanged();
             if (index1 >= 0) activity.mListManager.scrollToPosition(index1);
+        }
+
+        final ExecutorService executor_service = Executors.newFixedThreadPool(2);
+
+        public void execute(){
+
+            executor_service.execute(() -> {
+                Handler ui_thread = new Handler(Looper.getMainLooper());
+                pre_task();
+                run_background_task();
+                ui_thread.post(this::post_task);
+            });
+
+
+            executor_service.shutdown();
         }
     }
 
@@ -141,7 +151,7 @@ public final class PickBlockActivity extends AppCompatActivity {
         private final List<ListingBlock> mBlocks;
 
         @NonNull
-        private AssetManager assMan;
+        private final AssetManager assMan;
 
         private MeowAdapter(@NonNull AssetManager assMan) {
             mBlocks = new ArrayList<>(512);
@@ -184,7 +194,7 @@ public final class PickBlockActivity extends AppCompatActivity {
             return mBlocks;
         }
 
-        class MeowHolder extends RecyclerView.ViewHolder {
+        static class MeowHolder extends RecyclerView.ViewHolder {
 
             ItemPickBlockBinding binding;
 
