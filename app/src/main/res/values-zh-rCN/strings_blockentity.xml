@@ -52,7 +52,7 @@
     <string name="blockentity_sculk_shrieker">幽匿尖啸体</string>
     <string name="blockentity_lodestone">磁石</string>
     <string name="blockentity_board">黑板</string>
-    <string name="blockentity_chemistry_table">元素构造器/化合物创建器//实验台材料分解器</string>
+    <string name="blockentity_chemistry_table">元素构造器/化合物创建器/实验台/材料分解器</string>
     <string name="blockentity_decorated_pot">饰纹陶罐</string>
     <string name="blockentity_vault">宝库</string>
     <string name="blockentity_creaking_heart">嘎枝之心</string>

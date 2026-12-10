@@ -28,6 +28,7 @@ public enum LegacyBlockRepr implements NamedBitmapProviderHandle, NamedBitmapPro
 
 
     B_0_0_AIR("minecraft:air", null, 0, 0, null, 0x00000000, false),
+    B_9999_0_UNKNOWN("minecraft:unknown", null, 9999, 0, null,0x00000000, false),
     B_1_0_STONE("minecraft:stone", "stone", 1, 0, "blocks/stone.png", 0xff808080, false),
     B_1_1_STONE_GRANITE("minecraft:stone", "granite", 1, 1, "blocks/stone_granite.png", 0xff8c7167, false),
     B_1_2_STONE_GRANITE_SMOOTH("minecraft:stone", "granite_smooth", 1, 2, "blocks/stone_granite_smooth.png", 0xff946251, false),
@@ -2168,7 +2169,7 @@ public enum LegacyBlockRepr implements NamedBitmapProviderHandle, NamedBitmapPro
                 }
             }
         }
-        return (ret == null) ? LegacyBlockRepr.B_0_0_AIR : ret;
+        return (ret == null) ? LegacyBlockRepr.B_9999_0_UNKNOWN : ret;
     }
 
     @Nullable
@@ -2205,7 +2206,7 @@ public enum LegacyBlockRepr implements NamedBitmapProviderHandle, NamedBitmapPro
         if (subMap == null) return B_0_0_AIR;
         for (int i = 0; i <= 15; i++)
             if (subMap[i] != null) return subMap[i];
-        return B_0_0_AIR;
+        return B_9999_0_UNKNOWN;
     }
 
 

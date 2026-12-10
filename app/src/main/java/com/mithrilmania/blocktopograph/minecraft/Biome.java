@@ -130,10 +130,10 @@ public enum Biome {
 
     CHERRY_GROVE(192, R.string.biome_cherry_grove, ColorWrapper.fromRGB(255, 200, 220)),
 
-    PALE_GARDEN(193, R.string.biome_pale_garden, ColorWrapper.fromRGB(160, 170, 160)),
+    PALE_GARDEN(193, R.string.biome_pale_garden, ColorWrapper.fromRGB(160, 170, 160), true),
 
     SULFUR_CAVES(194, R.string.biome_sulfur_caves, ColorWrapper.fromRGB(200, 180, 60)),
-    DAPPLED_FOREST(195, R.string.biome_dappled_forest, ColorWrapper.fromRGB(223, 104, 39)),
+    DAPPLED_FOREST(195, R.string.biome_dappled_forest, ColorWrapper.fromRGB(223, 104, 39), true),
     ICE_CAVES(196, R.string.biome_ice_caves, ColorWrapper.fromRGB(127, 161, 255)),
     NULL(255, R.string.biome_null, ColorWrapper.fromRGB(1, 1, 1));
 
@@ -149,11 +149,20 @@ public enum Biome {
     public final int id;
     public final int nameResId;
     public final ColorWrapper color;
+    public final boolean colorOverride;
 
     Biome(int id, int nameResId, ColorWrapper color) {
         this.id = id;
         this.nameResId = nameResId;
         this.color = color;
+        this.colorOverride = false;
+    }
+
+    Biome(int id, int nameResId, ColorWrapper color, boolean colorOverride){
+        this.id = id;
+        this.nameResId = nameResId;
+        this.color = color;
+        this.colorOverride = colorOverride;
     }
 
     public static Biome getBiome(int id) {

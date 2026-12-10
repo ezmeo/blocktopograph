@@ -64,6 +64,21 @@ def parse_list():
     List = []
     doc = Soup(open(Wiki_html).read(), features="lxml")
     cnt = 0
+    entry_0 = {}
+    entry_0['icon_src'] = '[]'
+    entry_0['id'] = 0
+    entry_0['id_color'] = "blue"
+    entry_0['identifier'] = "air"
+    entry_0['note_i'] = False
+    entry_0['note_d'] = False
+    entry_0['note_s'] = False
+    entry_0['note_b'] = False
+    entry_0['note_n'] = False
+    entry_0['note_e'] = False
+    entry_0['page'] = "/w/%E7%A9%BA%E6%B0%94"
+    entry_0['name'] = "\u7a7a\u6c14"
+    List.append(entry_0)
+    
     for row in doc.select('tbody>tr'):
         cols = row.select('td')
         if len(cols) > 4:
@@ -217,8 +232,6 @@ def upgrade_list_get_icons():
             src = block.get('icon_src')
             if src is None:
                 input(f"empty {block['identifier']}")
-            #elif 'http' not in src:
-            #    input(f"404 {block['identifier']}")
             elif block.get("id_color") != "gray" :
                 if block.get('identifier', '').endswith('_sign'):
                     repl = '/84px'
@@ -341,6 +354,7 @@ def generate_listing_block_json():
 def __main__():
     parse_list()
     upgrade_list_get_icons()
+    input("...")
     update_list_generate_icons()
     generate_listing_blocks_enum()
     #generate_listing_block_json()

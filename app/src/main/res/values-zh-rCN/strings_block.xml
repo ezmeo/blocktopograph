@@ -483,7 +483,7 @@
     <string name="block_crimson_fungus">绯红菌</string>
     <string name="block_warped_fungus">诡异菌</string>
     <string name="block_shroomlight">菌光体</string>
-    <string name="block_weeping_vines_plant">垂泪藤植株</string>
+    <string name="block_weeping_vines">垂泪藤</string>
     <string name="block_crimson_nylium">绯红菌岩</string>
     <string name="block_warped_nylium">诡异菌岩</string>
     <string name="block_basalt">玄武岩</string>
@@ -623,8 +623,8 @@
     <string name="block_waxed_double_cut_copper_slab">涂蜡的切制铜双层台阶</string>
     <string name="block_waxed_exposed_double_cut_copper_slab">涂蜡的斑驳切制铜双层台阶</string>
     <string name="block_waxed_weathered_double_cut_copper_slab">涂蜡的锈蚀切制铜双层台阶</string>
-    <string name="block_cave_vines_body_berries">洞穴藤蔓（带浆果）</string>
-    <string name="block_cave_vines_head_berries">洞穴藤蔓首部（带浆果）</string>
+    <string name="block_cave_vines_body_with_berries">洞穴藤蔓（带浆果）</string>
+    <string name="block_cave_vines_head_with_berries">洞穴藤蔓首部（带浆果）</string>
     <string name="block_smooth_basalt">平滑玄武岩</string>
     <string name="block_deepslate">深板岩</string>
     <string name="block_cobbled_deepslate">深板岩圆石</string>
@@ -1189,7 +1189,7 @@
     <string name="block_deprecated_purpur_block_2">平滑紫珀块</string>
     <string name="block_chiseled_quartz_block">雕纹石英块</string>
     <string name="block_quartz_pillar">石英柱</string>
-    <string name="block_smooth_quartz_block">平滑石英块</string>
+    <string name="block_smooth_quartz">平滑石英块</string>
     <string name="block_chiseled_red_sandstone">雕纹红砂岩</string>
     <string name="block_cut_red_sandstone">切制红砂岩</string>
     <string name="block_smooth_red_sandstone">平滑红砂岩</string>

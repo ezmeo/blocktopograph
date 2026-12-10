@@ -506,5 +506,6 @@
     <string name="themes_light">Light</string>
     <string name="themes_dark">Dark</string>
     <string name="disable_splash_screen_animation">Disable Splash Screen Animation</string>
+    <string name="languages">Languages</string>
 
 </resources>

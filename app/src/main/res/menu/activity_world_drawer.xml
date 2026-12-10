@@ -24,7 +24,7 @@
             android:title="Inventory" />-->
         <item
             android:id="@+id/nav_world_nbt"
-            android:icon="@drawable/ic_action_settings"
+            android:icon="@drawable/ic_action_settings_black"
             android:title="@string/world_nbt" />
 <!--        <item-->
 <!--            android:id="@+id/nav_tools"-->

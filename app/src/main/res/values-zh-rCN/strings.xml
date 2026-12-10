@@ -20,7 +20,7 @@
         最后在地图上检查一下你有没有成功创建它！</string>
     <string name="app_help">本应用的帮助文档：还未准备好。\n你可以去Github查看<a href="https://github.com/ezmeo/blocktopograph">README</a>。</string>
     <string name="world_seed_prefix">世界种子：</string>
-    <string name="app_about">"\n本应用由<b>Proto Lambda</b>（应其要求，已移除链接）原创，<a href="https://github.com/MithrilMania">@MithrilMania</a>、<a href="https://github.com/flagmaggot">@flagmaggot</a>、<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>、<a href="https://github.com/MiemieMethod">@MiemieMethod</a>、<a href="https://github.com/LordJunior">@Manuel</a>、<a href="https://github.com/rukiroki">@rukiroki</a>和其他人参与更新和维护。感谢群友们提供的帮助和反馈。\n\n\n可以在Github的项目<a href="https://github.com/ezmeo/blocktopograph/releases">release页面</a>下载。\n\n\n有账号的可以点一下Star~\n\n<i>欢迎在Github查看源代码，并参与更新维护（包括增强翻译）：</i>\n\n<a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>\n\n使用前请备份你的重要存档，以免发生意外。一点小问题都可能导致Minecraft无法加载整个存档→_→\n\n本应用支持MCPE 0.14.x ~ 26.7x的存档格式，更旧或者更新的版本【可能】不完全兼容。\n\n<i>免责声明</i>\n\n<b>此应用程序与Minecraft、Mojang AB和Microsoft无关。</b>\n\n这不是一个官方的而是一个社区制作的APP。\n\nMinecraft是Mojang的一个商标。\n\n请注意：\n\n• 【这不是一个官方的MINECRAFT产品。并未经MOJANG批准并且与其无关。】\n\n• 【该APP“按原样”提供，不提供任何形式的保证。】\n\n\n<i>使用的库</i>\n\n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n\n• <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">Tileview，mithrilmania的版本库分支</a> \n\n• <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \n\n和 <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">android-leveldb，mithrilmania的版本库分支</a> \n\n\n\n"</string>
+    <string name="app_about">"\n本应用由<b>Proto Lambda</b>（应其要求，已移除链接）原创，<a href="https://github.com/MithrilMania">@MithrilMania</a>、<a href="https://github.com/flagmaggot">@flagmaggot</a>、<a href="https://github.com/oO0oO0oO0o0o00">@MeowCat</a>、<a href="https://github.com/MiemieMethod">@MiemieMethod</a>、<a href="https://github.com/LordJunior">@Manuel</a>、<a href="https://github.com/rukiroki">@rukiroki</a>和其他人参与更新和维护。感谢群友们提供的帮助和反馈。\n\n\n可以在Github的项目<a href="https://github.com/ezmeo/blocktopograph/releases">release页面</a>下载。\n\n\n有账号的可以点一下Star~\n\n<i>欢迎在Github查看源代码，并参与更新维护（包括增强翻译）：</i>\n\n<a href="https://github.com/ezmeo/blocktopograph">github.com/ezmeo/blocktopograph</a>\n\n使用前请备份你的重要存档，以免发生意外。一点小问题都可能导致Minecraft无法加载整个存档→_→\n\n本应用支持MCPE 0.14.x ~ 26.7x的存档格式，更旧或者更新的版本【可能】不完全兼容。\n\n<i>免责声明</i>\n\n<b>此应用程序与Minecraft、Mojang AB和Microsoft无关。</b>\n\n这不是一个官方的而是一个饭制的APP。\n\nMinecraft是Mojang的一个商标。\n\n请注意：\n\n• 【这不是一个官方的MINECRAFT产品。并未经MOJANG批准并且与其无关。】\n\n• 【该APP“按原样”提供，不提供任何形式的保证。】\n\n\n<i>使用的库</i>\n\n• <a href="https://github.com/Clans/FloatingActionButton">FloatingActionButton</a> \n\n• <a href="https://github.com/ezmeo/blocktopograph/tree/main/tileview">Tileview，mithrilmania的版本库分支</a> \n\n• <a href="https://github.com/Amulet-Team/leveldb-mcpe">leveldb-mcpe</a> \n\n和 <a href="https://github.com/ezmeo/blocktopograph/tree/main/leveldb">android-leveldb，mithrilmania的版本库分支</a> \n\n\n\n"</string>
     <string name="app_changelog" formatted="false">
         版本: <xliff:g example="0.0.1" id="version">%1$s</xliff:g>
         <![CDATA[<br/><br/>
@@ -223,7 +223,7 @@
         注意，新版的Minecraft默认将世界放到它的私有存储区。
         因此，所有外部工具不能接入这些世界。
         您需要设置Minecraft使用“外部”的存储方式，方法是：\n\n
-        Minecraft→设置→档案→文件存储位置，将选项又“应用程序”改为“外部”。\n\n
+        Minecraft→设置→档案→文件存储位置，将选项由“应用程序”改为“外部”。\n\n
         然后，新创建的世界将能被Blocktopograph接入。您可以上网查询如何将之前的存档移动到外部。
     </string>
     <string name="create_world_title">创建平坦世界</string>

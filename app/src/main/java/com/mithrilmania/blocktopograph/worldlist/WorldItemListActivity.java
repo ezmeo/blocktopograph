@@ -41,6 +41,7 @@ import com.google.android.material.snackbar.Snackbar;
 import com.mithrilmania.blocktopograph.CreateWorldActivity;
 import com.mithrilmania.blocktopograph.Log;
 import com.mithrilmania.blocktopograph.R;
+import com.mithrilmania.blocktopograph.SettingsActivity;
 import com.mithrilmania.blocktopograph.World;
 import com.mithrilmania.blocktopograph.backup.WorldBackups;
 import com.mithrilmania.blocktopograph.util.IoUtil;
@@ -226,6 +227,7 @@ public class WorldItemListActivity extends AppCompatActivity {
         }
     }
 
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
@@ -240,65 +242,8 @@ public class WorldItemListActivity extends AppCompatActivity {
         Log.logFirebaseEvent(this, Log.CustomFirebaseEvent.MAINACT_MENU_OPEN, params);
 
         //some text pop-up dialogs, some with simple HTML tags.
-        int getid2 = item.getItemId();
-        if (getid2 == R.id.action_add_world_list) {
-            final EditText listPathText = new EditText(WorldItemListActivity.this);
-            listPathText.setHint(R.string.storage_path_here);
-            final EditText remarkText = new EditText(WorldItemListActivity.this);
-            remarkText.setHint(R.string.remark_here);
-            LinearLayout layout = new LinearLayout(this);
-            layout.setOrientation(LinearLayout.VERTICAL);
-            layout.setPadding(50, 30, 50, 0);
-            layout.addView(listPathText);
-            layout.addView(remarkText);
-
-            WorldItemListActivity activity = this;
-            new AlertDialog.Builder(WorldItemListActivity.this)
-                    .setTitle(R.string.add_world_list_directory)
-                    .setView(layout)
-                    .setPositiveButton(android.R.string.ok, (dialog, whichButton) -> {
-                        Editable pathEditable = listPathText.getText();
-                        String path = (pathEditable == null || pathEditable.toString().isEmpty()) ? null : pathEditable.toString();
-                        if (path == null) {
-                            return;//no path, no world
-                        }
-                        File worldListFolder = new File(path);
-                        File filePath2;
-                        if (path.contains("Android/data")) {
-                            String path2 = path.replace("Android/data", "Android/\u200Bdata");
-                            filePath2 = new File(path2);
-                            if (filePath2.exists()) {
-                                worldListFolder = filePath2;
-                                path = path2;
-                            }
-                        }
-                        if (worldListFolder.exists() && worldListFolder.canRead()) {
-                            String remark = remarkText.getText().toString();
-                            String oldNote = prefs.getNote(path);
-                            if (oldNote == null) {
-                                prefs.add(path, remark);
-//                                        Toast.makeText(activity, R.string.general_done, Toast.LENGTH_SHORT).show();
-                                new AlertDialog.Builder(activity)
-                                        .setTitle(R.string.general_done)
-                                        .setMessage(getString(R.string.add_world_list_directory_done, path, remark) + getString(R.string.list_directory_delete_tip))
-                                        .show();
-                                worldItemAdapter.loadWorldList();
-                            } else {
-                                prefs.removeByPath(path);
-//                                        Toast.makeText(activity, R.string.general_delete, Toast.LENGTH_SHORT).show();
-                                new AlertDialog.Builder(activity)
-                                        .setTitle(R.string.general_delete)
-                                        .setMessage(getString(R.string.add_world_list_directory_done, path, oldNote))
-                                        .show();
-                                worldItemAdapter.loadWorldList();
-                            }
-                        } else {
-                            Toast.makeText(activity, R.string.listpath_is_not_exist, Toast.LENGTH_SHORT).show();
-                        }
-
-                    }).show();
-            return true;
-        } else if (getid2 == R.id.action_open) {
+        int itemId = item.getItemId();
+        if (itemId == R.id.action_open) {
             if (worldItemAdapter.isDisabled()) {
                 Snackbar.make(getWindow().getDecorView(), R.string.no_read_write_access, Snackbar.LENGTH_SHORT).show();
                 return true;
@@ -382,67 +327,12 @@ public class WorldItemListActivity extends AppCompatActivity {
             //TODO: browse for custom located world file, not everybody understands filesystem paths
             //Then it also cannot find a world. --rbq2012.
             return true;
-        } else if (getid2 == R.id.action_about) {
-
-            android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(this);
-            TextView msg = new TextView(this);
-            msg.setEllipsize(TextUtils.TruncateAt.MARQUEE);
-            float dpi = getResources().getDisplayMetrics().density;
-            msg.setPadding((int) (19 * dpi), (int) (5 * dpi), (int) (14 * dpi), (int) (5 * dpi));
-            msg.setMaxLines(20);
-            msg.setMovementMethod(LinkMovementMethod.getInstance());
-            msg.setText(R.string.app_about);
-            builder.setView(msg)
-                    .setTitle(R.string.action_about)
-                    .setCancelable(true)
-                    .setNeutralButton(android.R.string.ok, null)
-                    .show();
-
-            return true;
-        } else if (getid2 == R.id.action_help) {
-            android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(this);
-            TextView msg = new TextView(this);
-            float dpi = getResources().getDisplayMetrics().density;
-            msg.setPadding((int) (19 * dpi), (int) (5 * dpi), (int) (14 * dpi), (int) (5 * dpi));
-            msg.setMaxLines(20);
-            msg.setMovementMethod(LinkMovementMethod.getInstance());
-            msg.setText(R.string.app_help);
-            builder.setView(msg)
-                    .setTitle(R.string.action_help)
-                    .setCancelable(true)
-                    .setNeutralButton(android.R.string.ok, null)
-                    .show();
-
+        }
+        else if (itemId == R.id.action_settings){
+            startActivity(new Intent(this, SettingsActivity.class));
             return true;
         }
-          else if (getid2 == R.id.action_changelog) {
-                android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(this);
-                TextView msg = new TextView(this);
-                float dpi = getResources().getDisplayMetrics().density;
-                msg.setPadding((int) (19 * dpi), (int) (5 * dpi), (int) (14 * dpi), (int) (5 * dpi));
-                msg.setMaxLines(20);
-                msg.setMovementMethod(LinkMovementMethod.getInstance());
-            PackageInfo info;
-            try {
-                info = getApplicationContext().getPackageManager().getPackageInfo(getApplicationContext().getPackageName(),0);
-            } catch (PackageManager.NameNotFoundException e) {
-                throw new RuntimeException(e);
-            }
-            String version_name = info.versionName;
-                String content = String.format(getResources().getString(R.string.app_changelog), version_name);
-                msg.setText(Html.fromHtml(content, Html.FROM_HTML_MODE_LEGACY));
-                builder.setView(msg)
-                        .setTitle(R.string.action_changelog)
-                        .setCancelable(true)
-                        .setNeutralButton(android.R.string.ok, null)
-                        .show();
-
-                return true;
-          }
-        else {
-            return false;
-        }
-
+        else {return false;}
     }
 
     @NonNull
@@ -451,12 +341,8 @@ public class WorldItemListActivity extends AppCompatActivity {
         int type, getid = item.getItemId();
         if (getid == R.id.action_open) {
             type = Log.ANA_PARAM_MAINACT_MENU_TYPE_OPEN;
-        } else if (getid == R.id.action_help) {
-            type = Log.ANA_PARAM_MAINACT_MENU_TYPE_HELP;
-        } else if (getid == R.id.action_about) {
-            type = Log.ANA_PARAM_MAINACT_MENU_TYPE_ABOUT;
-        } else if (getid == R.id.action_add_world_list) {
-            type = Log.ANA_PARAM_MAINACT_MENU_ADD_OPEN;
+        } else if (getid == R.id.action_settings) {
+            type = Log.ANA_PARAM_MAINACT_MENU_SETTINGS;
         } else {
             type = 0;
         }
@@ -534,6 +420,7 @@ public class WorldItemListActivity extends AppCompatActivity {
 //                            if (worldsFolder.exists()) {
 //                                saveFolders.add(worldsFolder);
 //                                marks.add(getString(R.string.world_mark_neteas));
+// 然而现在冈门游戏给存档加密了，空悲切
 //                            }
 //                        }
 //                        return false;

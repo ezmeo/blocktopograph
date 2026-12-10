@@ -12,6 +12,8 @@
 By *Proto Lambda* (Link removed, as he asked to), [@MithrilMania](https://github.com/MithrilMania),
 [@flagmaggot](https://github.com/flagmaggot), [@oO0oO0oO0o0o00](https://github.com/oO0oO0oO0o0o00), [@rukiroki](https://github.com/rukiroki) and many other community contributors, including translation.  
 
+This fork is the only one supporting **MCPE 26.70+** for now.
+
 ## Introduction
 
 This application is a Minecraft Bedrock Edition save‑editor for Android.
@@ -30,7 +32,7 @@ This application is a Minecraft Bedrock Edition save‑editor for Android.
 ## Roadmap
 
 - [x] Fully restore the original functionality to be compatible with the latest version.
-- [ ] Add entities, block entities, and the block list up to the latest version (26.7x).
+- [x] Add biomes, entities, block entities, and the block list up to the latest version (26.70).
 - [ ] Improve compatibility for custom blocks, items, entities, block entities, biomes, dimensions from addons.
 - [x] Provide multilingual support for the majority of resources.
 - [ ] Provide multilingual support for more resources.
@@ -139,7 +141,7 @@ LICENSE-head:
 
 ## Support
 
-For support, please open a [GitHub issue](https://github.com/ezmeo/blocktopograph/issues/new). We welcome bug reports, feature requests, and questions about using Blocktopograph.
+For support, please open a [GitHub issue](https://github.com/ezmeo/blocktopograph/issues/new/choose). We welcome bug reports, feature requests, and questions about using Blocktopograph.
 
 ## Contributing
 

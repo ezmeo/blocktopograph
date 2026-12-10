@@ -12,6 +12,8 @@
 由 *Proto Lambda*（链接已移除，应其要求）、[@MithrilMania](https://github.com/MithrilMania)、
 [@flagmaggot](https://github.com/flagmaggot)、[@oO0oO0oO0o0o00](https://github.com/oO0oO0oO0o0o00)、[@rukiroki](https://github.com/rukiroki) 以及众多社区贡献者（包括翻译工作）共同开发。
 
+此分支是目前唯一支持 **MCPE 26.70+** 的版本。
+
 ## 介绍
 
 本应用是一个Android端的Minecraft基岩版存档编辑器。
@@ -30,7 +32,7 @@
 ## 路线图
 
 - [x] 完全恢复原始功能，兼容最新版本。
-- [ ] 添加实体、方块实体和方块列表，支持至最新版本（26.7x）。
+- [x] 添加生物群系、实体、方块实体和方块列表，支持至最新版本（26.70）。
 - [ ] 兼容附加包添加的自定义方块、物品、实体、方块实体、生物群系、维度。
 - [x] 为大部分资源提供多语言支持。
 - [ ] 为更多资源提供多语言支持。
@@ -74,7 +76,7 @@
 - [ ] 导出存档（到本地 .zip、.mcworld，或是网盘？）
 - [ ] 地形编辑（基本的复制粘贴操作挺好的）
 - [ ] 结构导入（导入 Java 版 .nbt、.schematic、.litematic 结构或基岩版 .mcstructure 结构）
-- [ ] 结构到处（导出“保存到磁盘”的 .mcstructure 结构）
+- [ ] 结构导出（导出“保存到磁盘”的 .mcstructure 结构）
 
 欢迎大家来提建议！
 
@@ -132,7 +134,7 @@
 
 ## 支持
 
-如需支持，请提交 [GitHub Issue](https://github.com/ezmeo/blocktopograph/issues/new)。 我们欢迎 Bug 报告、功能请求以及关于使用 Blocktopograph 的问题。
+如需支持，请提交 [GitHub Issue](https://github.com/ezmeo/blocktopograph/issues/new/choose)。 我们欢迎 Bug 报告、功能请求以及关于使用 Blocktopograph 的问题。
 
 ## 贡献
 

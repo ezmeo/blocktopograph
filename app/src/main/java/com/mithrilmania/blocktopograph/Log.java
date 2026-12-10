@@ -15,10 +15,11 @@ public class Log {
 
     public static final String ANA_PARAM_CREATE_WORLD_TYPE = "cw_type";
     public static final String ANA_PARAM_MAINACT_MENU_TYPE = "mam_type";
-    public static final int ANA_PARAM_MAINACT_MENU_ADD_OPEN = 114;
+    public static final int ANA_PARAM_MAINACT_SETTINGS_ADD_OPEN = 114;
     public static final int ANA_PARAM_MAINACT_MENU_TYPE_OPEN = 123;
-    public static final int ANA_PARAM_MAINACT_MENU_TYPE_HELP = 130;
-    public static final int ANA_PARAM_MAINACT_MENU_TYPE_ABOUT = 199;
+    public static final int ANA_PARAM_MAINACT_MENU_SETTINGS = 150;
+    public static final int ANA_PARAM_MAINACT_SETTINGS_TYPE_HELP = 130;
+    public static final int ANA_PARAM_MAINACT_SETTINGS_TYPE_ABOUT = 199;
 
     private static final String LOG_TAG = "Blocktopo";
 

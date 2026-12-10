@@ -211,6 +211,7 @@ def generate_entities_json():
 def __main__():
     parse_list()
     upgrade_list_get_icons()
+    input("...")
     update_list_generate_icons()
     generate_entities_enum()
     #generate_entities_json()

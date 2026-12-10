@@ -300,10 +300,16 @@ public final class BedrockChunk extends Chunk {
         } else {
             biome = Biome.getBiome(getBiome(x, z) & 0xff);
         }
-        int noise = getNoise(x, z);
-        int r = 30 + (biome.color.red() / 5) + noise;
-        int g = 110 + (biome.color.green() / 5) + noise;
-        int b = 30 + (biome.color.blue() / 5) + noise;
+        int noise = getNoise(x, z), r, g, b;
+        if (biome.colorOverride) {
+            r = biome.color.red() + noise;
+            g = biome.color.green() + noise;
+            b = biome.color.blue() + noise;
+        } else {
+        r = 30 + (biome.color.red() / 5) + noise;
+        g = 110 + (biome.color.green() / 5) + noise;
+        b = 30 + (biome.color.blue() / 5) + noise;
+        }
         return ColorUtil.truncateRgb(r, g, b);
     }
 

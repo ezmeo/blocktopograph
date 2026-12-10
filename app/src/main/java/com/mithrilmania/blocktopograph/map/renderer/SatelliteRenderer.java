@@ -13,6 +13,7 @@ import com.mithrilmania.blocktopograph.minecraft.block.LegacyBlockRepr;
 import com.mithrilmania.blocktopograph.chunk.Chunk;
 import com.mithrilmania.blocktopograph.chunk.Version;
 import com.mithrilmania.blocktopograph.minecraft.Dimension;
+import com.mithrilmania.blocktopograph.minecraft.block.ListingBlock;
 
 
 public class SatelliteRenderer implements MapRenderer {
@@ -40,8 +41,9 @@ public class SatelliteRenderer implements MapRenderer {
 
             Block block = chunk.getBlock(x, y, z, 0);
             LegacyBlockRepr legacyBlock = block.getLegacyBlock();
-
-            if (legacyBlock == LegacyBlockRepr.B_0_0_AIR) continue;//skip air blocks
+            ListingBlock listingBlock = block.getListingBlock();
+            if (listingBlock == null || listingBlock == ListingBlock.B_0_AIR || listingBlock == ListingBlock.B_N158_AIR) continue;
+            //skip air blocks
 
             int color = block.getColor();
 

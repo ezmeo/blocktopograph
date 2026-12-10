@@ -17,10 +17,12 @@ public class Block implements Serializable {
     @NonNull
     private final LegacyBlockRepr legacyBlock;
 
-    private ListingBlock listingBlock;
+    private final ListingBlock listingBlock;
 
     @NonNull
     private final CompoundTag states;
+
+    private final boolean useLegacyColor;
 
     private final int version;
 
@@ -38,13 +40,17 @@ public class Block implements Serializable {
             legacyBlock = LegacyBlockRepr.guessBlockNew(blockType.name());
         }
         this.legacyBlock = legacyBlock;
+        this.listingBlock = ListingBlock.getBlock(blockType.name());
+        this.useLegacyColor = (listingBlock != null && listingBlock.getLegacy_id() >= 0);
     }
 
     Block(@NonNull BlockType blockType, @NonNull LegacyBlockRepr legacyBlock, int version) {
         this.blockType = blockType;
         this.states = new CompoundTag("states", new ArrayList<>());
+        this.useLegacyColor = true;
         this.version = version;
         this.legacyBlock = legacyBlock;
+        this.listingBlock = ListingBlock.getBlock(blockType.name());
     }
 
     @NonNull
@@ -69,10 +75,14 @@ public class Block implements Serializable {
         return legacyBlock;
     }
 
+    @NonNull
+    public ListingBlock getListingBlock() {
+        return listingBlock;
+    }
+
     public int getColor() {
-//        if (listingBlock != null)
-//            return listingBlock.getColor();
-        return legacyBlock.color;
+        if (useLegacyColor) return legacyBlock.color;
+        else return listingBlock.getColor();
     }
 
     @NonNull
